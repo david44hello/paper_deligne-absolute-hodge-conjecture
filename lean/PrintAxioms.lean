@@ -1,0 +1,44 @@
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+import AbsoluteHodge.Paper.Statements
+import RegistrySolution
+
+#check @DyadicSampling.sharp_dyadic_sampling
+#print axioms DyadicSampling.sharp_dyadic_sampling
+
+#check @AbsoluteHodge.thm_1_1_absolute_hodge_and_2adic
+#check @AbsoluteHodge.thm_1_2_weight_zero_hodge_tensors
+#check @AbsoluteHodge.thm_1_3_hodge_loci_equivariance_and_descent
+#check @AbsoluteHodge.thm_1_4_mumford_tate_conjugation
+#check @AbsoluteHodge.prop_5_1_paired_flag_generation
+
+#print axioms AbsoluteHodge.pullback_reduction_from_number_field
+#print axioms AbsoluteHodge.complex_conjugation_tate_twist_and_K0_reduction
+#print axioms AbsoluteHodge.wire_size_and_arrow_test_calculus
+#print axioms AbsoluteHodge.seed_intersection_det_and_height_budget
+#print axioms AbsoluteHodge.hodge_riemann_gram_rationality_criterion
+#print axioms AbsoluteHodge.shear_matrix_graph_isomorphism
+#print axioms AbsoluteHodge.short_graph_marker_threshold_arithmetic
+#print axioms AbsoluteHodge.dyadic_consecutive_determinant_rationality
+#print axioms AbsoluteHodge.odd_denominator_saturated_line_and_dr_lock
+#print axioms AbsoluteHodge.poincare_kunneth_weight_zero_tensor_bookkeeping
+#print axioms AbsoluteHodge.countable_orbit_implies_algebraic
+#print axioms AbsoluteHodge.hodge_locus_baire_maximality_bijection
+#print axioms AbsoluteHodge.finite_orbit_and_char0_galois_descent
+#print axioms AbsoluteHodge.mumford_tate_stabilizer_conjugation
+#print axioms AbsoluteHodge.block_diagonal_mt_factor_projection
+#print axioms AbsoluteHodge.kummer_path_difference_and_splitting
+#print axioms AbsoluteHodge.homogeneous_degree_taylor_separation
+#print axioms AbsoluteHodge.differential_operator_commutator_rigidity
+#print axioms AbsoluteHodge.griffiths_transversality_closure
+#print axioms AbsoluteHodge.specialization_and_flag_forcing_reconstruction
+#print axioms AbsoluteHodge.nv_absolute_hodge_input
+#print axioms AbsoluteHodge.nv_hodge_tensor_input
+#print axioms AbsoluteHodge.nv_hodge_loci_input
+#print axioms AbsoluteHodge.nv_mumford_tate_input
+#print axioms AbsoluteHodge.nv_paired_flag_input
+#print axioms AbsoluteHodge.thm_1_1_absolute_hodge_and_2adic
+#print axioms AbsoluteHodge.thm_1_2_weight_zero_hodge_tensors
+#print axioms AbsoluteHodge.thm_1_3_hodge_loci_equivariance_and_descent
+#print axioms AbsoluteHodge.thm_1_4_mumford_tate_conjugation
+#print axioms AbsoluteHodge.prop_5_1_paired_flag_generation

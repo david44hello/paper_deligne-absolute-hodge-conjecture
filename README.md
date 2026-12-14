@@ -1,21 +1,11 @@
-# Deligne's Absolute Hodge Conjecture Holds for All Smooth Projective Complex Varieties
+# A sharp sampling threshold for dyadic rationality
 
-**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
+How often must a 2-adic integer satisfy a short linear congruence to force rationality? At scale N, the integer coefficients a, b must be nonzero as a pair and both smaller in absolute value than 2^(3N). The test asks that a + bx vanish modulo 2^(10N).
 
-**Preprint links:**
-- Zenodo DOI (all versions): https://doi.org/10.5281/zenodo.25167382 (v1.01: https://doi.org/10.5281/zenodo.25167383)
-- Hexagon: https://hexagonmath.org/2612.01812 (`hexagon:2612.01812`)
+Lean proves a dichotomy for strictly increasing natural scales starting at least at two. If successive ratios are eventually below 7/3, passing all sufficiently late tests characterizes rationality. If every ratio exceeds 7/3, an injective family of irrational examples indexed by infinite binary sequences passes every test. Thus doubling the scale still detects rationality, while tripling it admits a continuum of irrational examples.
 
-## Abstract
+[Paper](https://doi.org/10.5281/zenodo.25167382) · [Statement](lean/RegistryChallenge.lean) · [Proof](lean/RegistrySolution.lean) · [Guide](lean/WHAT_TO_READ.md) · [How to verify](lean/README.md)
 
-We prove Deligne's Absolute Hodge Conjecture (Charles–Schnell Conjecture 25) for every smooth projective complex variety, together with simultaneous 2-adic étale compatibility. For every smooth projective variety X/C, every rational Hodge class on X, and every field automorphism sigma in Aut(C), the algebraic de Rham conjugate is the de Rham realization of a unique rational Hodge class on the conjugate variety X^sigma, which simultaneously coincides with the 2-adic étale conjugate. The theorem extends to all weight-zero rational Hodge tensors. As consequences, we establish full Aut(C)-equivariance and arbitrary-subfield descent of projected and total Hodge loci over every subfield k_0 of C (including k_0 = Q, settling Charles–Schnell Corollary 49), and prove Aut(C)-conjugation of algebraic de Rham Mumford–Tate groups together with 2-adic isomorphism.
+The single comparison extends the scalar argument in Step 3 of Theorem 4.1. The paper supplies the geometric argument for the original relations. The comparison makes no assertion about the Absolute Hodge Conjecture or the geometric origin of the irrational examples.
 
-## Files (`v1.01`)
-
-- `P_121A_v1.01.pdf` — First-version manuscript (31 pages, 4 figures; MD5 `700c31430c44aa66db53ecf6fdc8fe8e`).
-- `P_121A_v1.01.tex` — Complete standalone LaTeX source (all 4 TikZ figures embedded inline; MD5 `06ba599e4c9130206119d75533e7ca15`).
-- `cover_letter_121A_v1.00.pdf` — Sample 1-page cover letter (MD5 `d352dce3c62da31e1f3f83df6de8f93b`).
-
-## Rights
-
-All rights reserved. Copyright (C) 2026 Dave Goel.
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.

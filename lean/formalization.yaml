@@ -1,0 +1,91 @@
+version: v0.4
+project:
+  name: A sharp sampling threshold for dyadic rationality
+  description: >-
+    Lean proves a sharp 7/3 threshold in two strict regimes for the
+    short integer relations in Step 3 of Theorem 4.1. At scale N a nonzero
+    pair has height below 2^(3N) and its linear form vanishes modulo
+    2^(10N). For strictly increasing natural scales starting at least
+    at two, successive ratios eventually below 7/3 make eventual success
+    equivalent to rationality in the 2-adic integers. For every sequence
+    with all ratios above 7/3, an injective family of irrational 2-adic
+    integers indexed by infinite binary sequences passes every scale.
+    These sparse sampling and sharpness results extend the paper's
+    scalar argument. The comparison excludes the geometric construction
+    of the relations and the Absolute Hodge Conjecture.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.NT]
+  msc2020: [11J61]
+sources:
+- title: "Deligne's Absolute Hodge Conjecture Holds for All Smooth Projective Complex Varieties"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25167382
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25167382
+  relationship: adapts
+  note: >-
+    Version 1.01, Theorem 4.1, Step 3. Substituting n = 2i and N = Bi
+    gives the exact integral exponents of the test. The paper proves
+    the implication to rationality from consecutive samples. The sparse
+    threshold and the binary family are further arithmetic results.
+status:
+  completeness: partial
+  scope: >-
+    DyadicSampling.sharp_dyadic_sampling is the sole comparison. The
+    theorem has no geometric inputs. RegistryChallenge contains one
+    deliberate comparison placeholder. RegistrySolution and the separate
+    supporting library have no open proofs or custom axioms. The 30 mapped
+    declarations of AbsoluteHodge are outside the comparison. Its five
+    headline deductions take explicit input structures, including short
+    relations and comparison data for Theorem 1.1.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, OpenAI Codex developed the sparse
+      sampling theorem, proof and comparison package. Google Gemini
+      developed the supporting library. Separate sessions of OpenAI Codex
+      and Google Gemini reviewed the statement and scope independently of
+      the authoring sessions. No human proof review is claimed.
+fidelity:
+  divergences: >-
+    The scalar argument uses integer powers on the even subsequence of
+    the paper's indices. Lean bounds the valuation of each nonzero
+    denominator directly. The converse constructs primitive slopes with
+    odd denominators and uses compactness to realize nested congruences.
+    The injection is an existence result using classical choice. No
+    boundary assertion is made at equality or for general mixed gaps.
+    There is no claim that the irrational examples arise from Hodge
+    classes or motives.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  - Google Gemini
+  notes: >-
+    Independent sessions checked the scalar statement against the printed
+    exponents, the strict gap conditions, the binary family and the scope
+    of the geometric inputs.
+alignment:
+  namespace: DyadicSampling
+  statements:
+  - source: >-
+      Let N be any strictly increasing sequence of natural numbers with
+      N(0) at least two. A 2-adic integer x passes scale m if there are
+      integers a and b, not both zero, with max(|a|,|b|) strictly below
+      2^(3m) and a + bx divisible by 2^(10m) in the 2-adic integers.
+      If 3 N(i+1) < 7 N(i) for every sufficiently large i, then for each
+      such x, its image in the 2-adic field is rational if and only if x
+      passes N(i) for every sufficiently large i. If 7 N(i) < 3 N(i+1)
+      for every i, there exists an injection from all infinite binary
+      sequences into the 2-adic integers whose values are irrational
+      and pass N(i) for every i.
+    lean: DyadicSampling.sharp_dyadic_sampling
+    module: RegistryChallenge
+    status: proved
