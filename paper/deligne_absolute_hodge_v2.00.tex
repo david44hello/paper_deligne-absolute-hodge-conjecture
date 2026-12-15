@@ -1,0 +1,1536 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[protrusion=true,expansion=true,babel=false]{microtype}
+\microtypecontext{expansion=basictext}
+\usepackage{array,amsmath,amssymb,amsthm,booktabs,enumitem,graphicx,placeins}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,positioning}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\def\UrlBreaks{\do\/\do-\do_}
+\emergencystretch=1.2em
+\raggedbottom
+\renewcommand{\topfraction}{0.94}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.80}
+
+\definecolor{greenProved}{HTML}{15803D}
+\definecolor{greenProvedFill}{HTML}{86EFAC}
+\definecolor{greenPrior}{HTML}{059669}
+\definecolor{greenPriorFill}{HTML}{D1FAE5}
+\definecolor{redExcluded}{HTML}{DC2626}
+\definecolor{redExcludedFill}{HTML}{FCA5A5}
+\definecolor{grayOpen}{HTML}{E2E8F0}
+\definecolor{grayOpenEdge}{HTML}{64748B}
+\definecolor{blueAccent}{HTML}{1D4ED8}
+\definecolor{blueAccentFill}{HTML}{BFDBFE}
+\definecolor{amberAccent}{HTML}{D97706}
+\definecolor{amberAccentFill}{HTML}{FDE68A}
+\definecolor{inkDark}{HTML}{111827}
+\definecolor{inkMuted}{HTML}{4B5563}
+
+\hypersetup{
+  pdftitle={Deligne's Absolute Hodge Conjecture Holds for All Smooth Projective Complex Varieties},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheoremstyle{breakdef}%
+  {8pt plus 2pt minus 2pt}{8pt plus 2pt minus 2pt}{\normalfont}{}{\bfseries}{.}{\newline}{}
+\newtheoremstyle{breakit}%
+  {8pt plus 2pt minus 2pt}{8pt plus 2pt minus 2pt}{\itshape}{}{\bfseries}{.}{\newline}{}
+\theoremstyle{breakdef}
+\newtheorem{openquestion}[theorem]{Open Question}
+\theoremstyle{breakit}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Hdg}{Hdg}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\HL}{HL}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\MT}{MT}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Tot}{Tot}
+\DeclareMathOperator{\comp}{comp}
+\DeclareMathOperator{\covol}{covol}
+\DeclareMathOperator{\cosize}{cosize}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\size}{size}
+\DeclareMathOperator{\spmap}{sp}
+\DeclareMathOperator{\st}{st}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\lcm}{lcm}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\AAsp}{\mathbb{A}}
+\newcommand{\GG}{\mathbb{G}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\et}{\mathrm{\acute{e}t}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\prim}{\mathrm{prim}}
+\newcommand{\an}{\mathrm{an}}
+\newcommand{\chk}{\mathrm{chk}}
+\newcommand{\sh}{\mathrm{sh}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\seed}{\mathrm{seed}}
+\newcommand{\markw}{\mathrm{mark}}
+\newcommand{\samp}{\mathrm{samp}}
+\newcommand{\cold}{\mathrm{cold}}
+\newcommand{\hot}{\mathrm{hot}}
+\newcommand{\one}{\mathbf{1}}
+
+\title[Deligne's Absolute Hodge Conjecture]{Deligne's Absolute Hodge Conjecture Holds for All Smooth Projective Complex Varieties}
+\author[Dave Goel]{Dave Goel\\[6pt]\normalfont\footnotesize\NoCaseChange{First version: December 13, 2026. This version: December 15, 2026.}}
+\subjclass[2020]{Primary 14C30; Secondary 14D07, 14F20, 14F40, 11G35}
+\keywords{absolute Hodge classes, Hodge conjecture, Hodge loci, Mumford--Tate groups, arithmetic specialization, Galois conjugation}
+
+\begin{document}
+
+\begin{abstract}
+We prove Deligne's Absolute Hodge Conjecture in its algebraic de~Rham formulation (Charles--Schnell Conjecture~25) for every smooth projective complex variety, with simultaneous $2$-adic \'etale compatibility. Earlier results covered abelian varieties, motivated cycles, and automorphisms fixing $\overline{\QQ}$; arbitrary automorphisms of $\CC$ on general varieties remained open. For any smooth projective variety $X/\CC$, rational Hodge class $v$ on $X$, and $\sigma \in \Aut(\CC)$, we show that the algebraic de~Rham conjugate of $v$ comes from a unique rational Hodge class on the conjugate variety $X^\sigma$ matching its $2$-adic \'etale conjugate (odd primes remain open). Our proof combines the arithmetic specialization and dyadic group comparison theorems of OpenAI (December~11, 2026) with a two-embedding comparison over $\QQ(i)$. We extend this to all weight-zero Hodge tensors, deduce Hodge-locus descent over every subfield $k_0 \subset \CC$ including $\QQ$ (Charles--Schnell Corollary~49), and prove $\Aut(\CC)$-conjugation of algebraic de~Rham Mumford--Tate groups. To the extent permitted by Lean~4 (Mathlib), these results are formalized in Lean~4.\footnotemark[1]
+\end{abstract}
+
+\maketitle
+\setcounter{footnote}{1}
+\footnotetext[1]{Twenty supporting algebraic, dyadic, and Hodge-theoretic theorems, five consistency witnesses, and the five conditional headline deductions for Theorems~\ref{thm:abs-hodge}--\ref{thm:mt-conj} and Proposition~\ref{prop:paired-flags} are proved in Lean~4 (Mathlib), while the external geometric realizations and imported analytic specialization theorems remain proved in this paper. Checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32. Lean source:\\\url{https://github.com/david44hello/paper_deligne-absolute-hodge-conjecture}}
+
+\section{Introduction}\label{sec:intro}
+
+Let $X$ be a smooth projective variety over $\CC$, and fix an integer $p \ge 0$. We call a rational cohomology class $v \in H^{2p}(X(\CC), \QQ)(p)$ a \emph{Hodge class} when its image under Grothendieck's Betti--de~Rham comparison map $c_X$ lies in the algebraic Hodge filtration:
+\[
+  v \;\in\; \Hdg^p(X) \;:=\; H^{2p}_B(X, \QQ)(p) \cap F^0 H^{2p}_{\dR}(X/\CC)(p).
+\]
+Suppose $v$ is the class of a codimension-$p$ algebraic cycle $Z \subset X$. For any field automorphism $\sigma \in \Aut(\CC)$, base change sends $c_X(v)$ to the algebraic de~Rham class of the conjugate cycle $Z^\sigma$ on $X^\sigma$. Thus $\sigma_{\dR}(c_X(v))$ is again the de~Rham image of a rational Hodge class $v^\sigma \in \Hdg^p(X^\sigma)$, and at every prime $\ell$ we have
+\[
+  c_{X^\sigma}(v^\sigma) \;=\; \sigma_{\dR}\bigl(c_X(v)\bigr),
+  \qquad
+  \comp_{X^\sigma, \ell}(v^\sigma) \;=\; \sigma_{\et, \ell}\bigl(\comp_{X, \ell}(v)\bigr).
+\]
+
+Deligne introduced \emph{absolute Hodge classes} in \cite{DMOS82}, building on his Kuga--Satake construction for K3 surfaces in \cite{Del72}, to capture this conjugation invariance without assuming algebraicity. He proved that every rational Hodge class on an abelian variety is absolute Hodge, and he conjectured the same for every smooth projective complex variety. Outside abelian varieties, K3 Hodge tensors, and motivated cycles \cite{And96}, the general case stayed open for over forty years. In \cite[\S2.5]{CS11}, Charles and Schnell split the Clay Millennium Hodge Conjecture into two problems: Conjecture~25 asks whether every rational Hodge class on a smooth projective complex variety is absolute Hodge in the algebraic de~Rham sense of \cite[Definition~9]{CS11} (listed as ProofAtlas~\#71), while Conjecture~26 asks whether every absolute Hodge class is algebraic. In \cite[Remark~11]{CS11}, they also noted that compatibility between the de~Rham condition (\cite[Definition~9]{CS11}) and the $\ell$-adic \'etale condition (\cite[Definition~10]{CS11}) was open.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, >=Stealth, font=\small]
+  \draw[rounded corners=3.5pt, draw=grayOpenEdge, line width=0.55pt]
+    (0.00, 0.00) rectangle (16.00, 10.10);
+
+  \fill[greenPriorFill] (0.35, 9.60) rectangle (0.72, 9.86);
+  \fill[pattern=north east lines, pattern color=greenPrior!45] (0.35, 9.60) rectangle (0.72, 9.86);
+  \draw[greenPrior, line width=0.55pt] (0.35, 9.60) rectangle (0.72, 9.86);
+  \node[anchor=west, font=\scriptsize, text=inkDark] at (0.80, 9.73) {Previously known};
+
+  \fill[grayOpen, draw=grayOpenEdge, line width=0.55pt] (3.70, 9.60) rectangle (4.07, 9.86);
+  \node[anchor=west, font=\scriptsize, text=inkDark] at (4.15, 9.73) {Open (\textbf{?})};
+
+  \fill[greenProved, draw=inkDark, line width=0.55pt] (6.40, 9.60) rectangle (6.77, 9.86);
+  \node[anchor=west, font=\scriptsize, text=inkDark] at (6.85, 9.73) {This paper (Theorems~\ref{thm:abs-hodge}--\ref{thm:mt-conj})};
+
+  \def\xL{3.15}
+  \def\xM{8.35}
+  \def\xR{15.65}
+
+  \node[anchor=west, font=\scriptsize\bfseries, text=inkDark] at (0.30, 9.16)
+    {(a) Classical \& pre-2026: Deligne \cite{Del72,DMOS82}, Andr\'e \cite{And96}, KOU \cite{KOU23}};
+
+  \fill[greenPriorFill] (\xL, 7.10) rectangle (\xR, 7.55);
+  \fill[pattern=north east lines, pattern color=greenPrior!32] (\xL, 7.10) rectangle (\xR, 7.55);
+  \fill[greenPriorFill] (\xL, 7.55) rectangle (\xR, 8.00);
+  \fill[pattern=north east lines, pattern color=greenPrior!32] (\xL, 7.55) rectangle (\xR, 8.00);
+  \fill[grayOpen]  (\xL, 8.00) rectangle (\xR, 8.92);
+
+  \draw[inkDark, line width=0.6pt] (\xL, 7.10) rectangle (\xR, 8.92);
+  \draw[greenPrior, line width=0.6pt] (\xL, 7.55) -- (\xR, 7.55);
+  \draw[greenPrior, line width=0.65pt] (\xL, 8.00) -- (\xR, 8.00);
+
+  \node[anchor=east, font=\tiny, align=right, text=inkDark] at (3.02, 8.46) {All smooth\\[-1pt]proj.\ $X/\CC$};
+  \node[anchor=east, font=\tiny, align=right, text=inkDark] at (3.02, 7.775) {Motivated /\\[-1pt]monodromy};
+  \node[anchor=east, font=\tiny, align=right, text=inkDark] at (3.02, 7.325) {Abelian / K3};
+
+  \node[font=\scriptsize, text=greenProved, fill=white, fill opacity=0.86, text opacity=1, inner sep=1.3pt, rounded corners=1.5pt]
+    at (9.40, 7.325) {Deligne \cite{Del72,DMOS82}: full $\Aut(\CC)$, all $\ell$, tensors \& Mumford--Tate};
+  \node[font=\scriptsize, text=greenProved, fill=white, fill opacity=0.86, text opacity=1, inner sep=1.3pt, rounded corners=1.5pt]
+    at (9.40, 7.775) {Motivated cycles \cite{And96}; monodromy Hodge loci \cite{KOU23}};
+  \node[font=\scriptsize, text=inkDark] at (9.40, 8.46) {\textbf{?} \ General smooth projective $X/\CC$ open under all $\Aut(\CC)$};
+
+  \node[anchor=west, font=\scriptsize\bfseries, text=inkDark] at (0.30, 6.72)
+    {(b) Zhang--Yang (December 2026) \cite{ZY26}: $\Aut(\CC/\overline{\QQ})$ de~Rham invariance for all $X/\CC$};
+
+  \fill[greenPriorFill] (\xL, 4.54) rectangle (\xR, 4.96);
+  \fill[pattern=north east lines, pattern color=greenPrior!32] (\xL, 4.54) rectangle (\xR, 4.96);
+  \fill[greenPriorFill] (\xL, 4.96) rectangle (\xR, 5.38);
+  \fill[pattern=north east lines, pattern color=greenPrior!32] (\xL, 4.96) rectangle (\xR, 5.38);
+
+  \fill[greenPriorFill] (\xL, 5.80) rectangle (\xM, 6.50);
+  \fill[pattern=north east lines, pattern color=greenPrior!32] (\xL, 5.80) rectangle (\xM, 6.50);
+  \fill[grayOpen] (\xM, 5.80) rectangle (\xR, 6.50);
+  \fill[grayOpen] (\xL, 5.38) rectangle (\xR, 5.80);
+
+  \draw[inkDark, line width=0.6pt] (\xL, 4.54) rectangle (\xR, 6.50);
+  \draw[greenPrior, line width=0.6pt] (\xL, 4.96) -- (\xR, 4.96);
+  \draw[inkDark, line width=0.65pt] (\xL, 5.38) -- (\xR, 5.38);
+  \draw[grayOpenEdge, dashed, line width=0.55pt] (\xM, 5.80) -- (\xR, 5.80);
+  \draw[greenPrior, line width=0.65pt] (\xL, 5.80) -- (\xM, 5.80);
+  \draw[greenPrior, line width=0.85pt] (\xM, 5.80) -- (\xM, 6.50);
+
+  \node[anchor=east, font=\tiny, align=right, text=inkDark] at (3.02, 5.94) {All smooth\\[-1pt]proj.\ $X/\CC$};
+  \node[anchor=east, font=\tiny, align=right, text=inkDark] at (3.02, 5.17) {Motivated /\\[-1pt]monodromy};
+  \node[anchor=east, font=\tiny, align=right, text=inkDark] at (3.02, 4.75) {Abelian / K3};
+
+  \node[font=\scriptsize, text=greenProved, fill=white, fill opacity=0.86, text opacity=1, inner sep=1.2pt, rounded corners=1.5pt]
+    at (9.40, 4.75) {Deligne \cite{Del72,DMOS82}};
+  \node[font=\scriptsize, text=greenProved, fill=white, fill opacity=0.86, text opacity=1, inner sep=1.2pt, rounded corners=1.5pt]
+    at (9.40, 5.17) {Andr\'e \cite{And96} \& KOU \cite{KOU23}};
+  \node[font=\scriptsize, text=greenProved, fill=white, fill opacity=0.88, text opacity=1, inner sep=1.4pt, rounded corners=1.5pt, align=center]
+    at (5.75, 6.15) {Zhang--Yang \cite{ZY26}:\\[-1pt]$\Aut(\CC/\overline{\QQ})$ de~Rham};
+  \node[font=\scriptsize, text=inkDark, align=center]
+    at (12.00, 6.15) {\textbf{?} \ Open \cite[p.~19]{ZY26}:\\[-1pt]$\sigma$ moving $\overline{\QQ}$ \& descent to $\QQ$};
+  \node[font=\scriptsize, text=inkDark]
+    at (9.40, 5.59) {\textbf{?} \ Simultaneous $2$-adic \'etale compatibility open across all $\Aut(\CC)$ \cite[Rem.~11]{CS11}};
+
+  \node[anchor=west, font=\scriptsize\bfseries, text=greenProved] at (0.30, 4.18)
+    {(c) This paper (Theorems~\ref{thm:abs-hodge}--\ref{thm:mt-conj}): full $\Aut(\CC)$ de~Rham \& simultaneous $2$-adic compatibility};
+
+  \fill[greenPriorFill] (\xL, 1.74) rectangle (\xR, 2.16);
+  \fill[pattern=north east lines, pattern color=greenPrior!32] (\xL, 1.74) rectangle (\xR, 2.16);
+  \fill[greenPriorFill] (\xL, 2.16) rectangle (\xR, 2.58);
+  \fill[pattern=north east lines, pattern color=greenPrior!32] (\xL, 2.16) rectangle (\xR, 2.58);
+
+  \fill[greenPriorFill] (\xL, 3.04) rectangle (\xM, 3.96);
+  \fill[pattern=north east lines, pattern color=greenPrior!32] (\xL, 3.04) rectangle (\xM, 3.96);
+  \fill[greenProved] (\xM, 3.04) rectangle (\xR, 3.96);
+  \fill[greenProved] (\xL, 2.58) rectangle (\xR, 3.04);
+
+  \draw[inkDark, line width=0.7pt] (\xL, 1.74) rectangle (\xR, 3.96);
+  \draw[greenPrior, line width=0.6pt] (\xL, 2.16) -- (\xR, 2.16);
+  \draw[inkDark, line width=0.75pt] (\xL, 2.58) -- (\xR, 2.58);
+  \draw[white, dashed, line width=0.6pt] (\xM, 3.04) -- (\xR, 3.04);
+  \draw[inkDark, line width=0.7pt] (\xL, 3.04) -- (\xM, 3.04);
+  \draw[inkDark, line width=0.85pt] (\xM, 3.04) -- (\xM, 3.96);
+
+  \node[anchor=east, font=\tiny, align=right, text=inkDark] at (3.02, 3.27) {All smooth\\[-1pt]proj.\ $X/\CC$};
+  \node[anchor=east, font=\tiny, align=right, text=inkDark] at (3.02, 2.37) {Motivated /\\[-1pt]monodromy};
+  \node[anchor=east, font=\tiny, align=right, text=inkDark] at (3.02, 1.95) {Abelian / K3};
+
+  \node[font=\scriptsize, text=greenProved, fill=white, fill opacity=0.86, text opacity=1, inner sep=1.2pt, rounded corners=1.5pt]
+    at (9.40, 1.95) {Deligne \cite{Del72,DMOS82}};
+  \node[font=\scriptsize, text=greenProved, fill=white, fill opacity=0.86, text opacity=1, inner sep=1.2pt, rounded corners=1.5pt]
+    at (9.40, 2.37) {Andr\'e \cite{And96} \& KOU \cite{KOU23}};
+  \node[font=\scriptsize, text=greenProved, fill=white, fill opacity=0.88, text opacity=1, inner sep=1.4pt, rounded corners=1.5pt, align=center]
+    at (5.75, 3.50) {Zhang--Yang \cite{ZY26}:\\[-1pt]$\Aut(\CC/\overline{\QQ})$ de~Rham};
+  \node[font=\fontsize{6.4}{7.2}\selectfont\bfseries, text=white, align=center]
+    at (12.00, 3.50) {Full $\Aut(\CC)$ de~Rham (Conj.~25),\\[-0.5pt]$k_0$-descent to $\QQ$ (Cor.~49),\\[-0.5pt]weight-$0$ tensors \& Mumford--Tate};
+  \node[font=\scriptsize\bfseries, text=white]
+    at (9.40, 2.81) {Simultaneous $2$-adic \'etale compatibility across all $\Aut(\CC)$ (Theorem~\ref*{thm:abs-hodge}(2))};
+
+  \draw[inkDark, line width=0.65pt] (\xL, 1.44) -- (\xR, 1.44);
+  \draw[inkDark, line width=0.65pt] (\xL, 1.36) -- (\xL, 1.52);
+  \draw[inkDark, line width=0.65pt] (\xM, 1.36) -- (\xM, 1.52);
+  \draw[inkDark, line width=0.65pt] (\xR, 1.36) -- (\xR, 1.52);
+  \node[font=\scriptsize, text=inkDark] at (5.75, 1.12)
+    {$\sigma \in \Aut(\CC/\overline{\QQ})$ (fixes $\overline{\QQ}$; $\overline{\QQ}$-descent)};
+  \node[font=\scriptsize\bfseries, text=greenProved] at (12.00, 1.12)
+    {$\sigma \in \Aut(\CC)$ moving $\overline{\QQ}$ (descent to $\QQ$)};
+  \node[font=\scriptsize, text=inkMuted] at (9.40, 0.80)
+    {Horizontal axis: action of $\sigma \in \Aut(\CC)$ via $1 \to \Aut(\CC/\overline{\QQ}) \to \Aut(\CC) \to \Gal(\overline{\QQ}/\QQ) \to 1$};
+
+  \draw[grayOpenEdge, line width=0.4pt] (0.30, 0.52) -- (15.70, 0.52);
+  \node[font=\scriptsize, text=inkMuted, align=center] at (8.00, 0.26)
+    {\emph{Still open:} odd-prime compatibility ($\ell > 2$, Open Question~\ref{oq:odd-primes}) and algebraicity (Conjecture~\ref{conj:alg} / \cite[Conj.~26]{CS11}).};
+\end{tikzpicture}
+\caption{Three-stage progression across the variety hierarchy and the action of $\Aut(\CC)$ on $\overline{\QQ}$. \emph{Stage~(a):} Deligne \cite{Del72,DMOS82} (abelian varieties and K3 Hodge tensors), Andr\'e \cite{And96} (motivated cycles), and Klingler--Otwinowska--Urbanik \cite{KOU23} (Hodge loci under a monodromy criterion) leave general smooth projective $X/\CC$ open. \emph{Stage~(b):} Zhang--Yang \cite{ZY26} established algebraic de~Rham invariance under $\Aut(\CC/\overline{\QQ})$ and $\overline{\QQ}$-descent for all $X/\CC$, leaving automorphisms moving $\overline{\QQ}$, descent to $\QQ$, and $2$-adic compatibility open. \emph{Stage~(c):} Theorems~\ref{thm:abs-hodge}--\ref{thm:mt-conj} establish full $\Aut(\CC)$ de~Rham invariance (Conjecture~25), $k_0$-descent down to $\QQ$ (Corollary~49), weight-zero tensors, Mumford--Tate ($\MT$) conjugation, and simultaneous $2$-adic compatibility across all of $\Aut(\CC)$.}
+\label{fig:overview}
+\end{figure}
+
+Absolute Hodge classes control the arithmetic of Hodge loci and Mumford--Tate groups. Recall that the \emph{Mumford--Tate group} $\MT(X) \subset \GL(H^*_B(X, \QQ) \oplus \QQ(1))$ is the $\QQ$-algebraic stabilizer of all weight-zero rational Hodge tensors on $X$. Cattani, Deligne, and Kaplan \cite{CDK95} proved that Hodge loci in smooth projective families over $\CC$ are countable unions of closed complex algebraic subvarieties. Voisin \cite{Voi07,Voi13} studied their fields of definition and $\Aut(\CC)$-conjugates. Charles and Schnell proved in \cite[Corollary~49]{CS11} that Conjecture~25 implies $\QQ$-descent of Hodge loci, and Klingler, Otwinowska, and Urbanik \cite{KOU23} obtained field-of-definition results under a monodromy hypothesis. From the arithmetic tensor-comparison methods of \cite{M,Z}, Zhang and Yang \cite[\S6.4]{ZY26} deduced $\Aut(\CC/\overline{\QQ})$-invariance of rational Hodge classes and $\overline{\QQ}$-descent of projected Hodge loci. On page~19 of \cite{ZY26}, they identified the remaining obstruction for automorphisms $\sigma \in \Aut(\CC)$ that move $\overline{\QQ}$: we must compare the conjugate of the algebraic de~Rham class across two distinct complex embeddings of a number field.
+
+We clear that obstruction in this paper. We apply the arithmetic specialization theorem and dyadic group comparison of \cite[Theorems~12.12, 15.3, and~15.5]{Z} (OpenAI, December~11, 2026) to $H^{2p}(Y)(p)$ with its mod-$4$ arithmetic level over a number field; we quote all imported statements from \cite{Z} verbatim in Appendix~\ref{subsec:app-Z-summary}. We prove Deligne's Absolute Hodge Conjecture (Charles--Schnell Conjecture~25) for all smooth projective $X/\CC$ and all $\sigma \in \Aut(\CC)$, with $2$-adic \'etale compatibility (\cite[Remark~11]{CS11} at $\ell = 2$). We then extend this to all weight-zero rational Hodge tensors, establish $\Aut(\CC)$-equivariance and $k_0$-descent of Hodge loci over every subfield $k_0 \subset \CC$ including $k_0 = \QQ$ (Charles--Schnell Corollary~49), and prove Mumford--Tate conjugation:
+\[
+  \sigma\bigl(\MT(X)_{\dR}\bigr) \;=\; \MT(X^\sigma)_{\dR},
+  \qquad
+  \MT(X)_{\QQ_2} \;\cong\; \MT(X^\sigma)_{\QQ_2}.
+\]
+We summarize the progression from earlier results to our theorems in Figure~\ref{fig:overview} and Table~\ref{tab:comparison}.
+
+\begin{table}[!t]
+\centering
+\caption{Comparison of earlier milestones and the theorems proved in this paper.}
+\label{tab:comparison}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{6.1cm}@{}}
+\toprule
+\textbf{Problem} & \textbf{Previously known} & \textbf{This paper} \\
+\midrule
+De~Rham absolute Hodge (Conj.~25) &
+  Abelian varieties \cite{DMOS82}, motivated cycles \cite{And96}; all $X/\CC$ only for $\Aut(\CC/\overline{\QQ})$ \cite{ZY26} &
+  \textbf{All smooth projective $X/\CC$ and all $\sigma \in \Aut(\CC)$} (Theorem~\ref{thm:abs-hodge}(1)) \\
+Simultaneous $\ell$-adic compatibility &
+  Algebraic cycles and abelian varieties \cite{DMOS82}; open in general \mbox{\cite[Rem.~11]{CS11}} &
+  \textbf{Simultaneous $2$-adic compatibility} $v^\sigma = \sigma_{\et,2}(v)$ for all $X/\CC$ (Theorem~\ref{thm:abs-hodge}(2)) \\
+Weight-zero Hodge tensors &
+  Abelian varieties and K3 tensors \cite{Del72,DMOS82}; $\Aut(\CC/\overline{\QQ})$ via \cite{ZY26}; open for $\sigma$ moving $\overline{\QQ}$ &
+  \textbf{All mixed tensor constructions} with de~Rham and $2$-adic matching (Theorem~\ref{thm:tensors}) \\
+Hodge-locus descent (Cor.~49) &
+  $\CC$-algebraic \cite{CDK95}; monodromy criterion \cite{KOU23}; $\overline{\QQ}$-descent \cite{ZY26} &
+  \textbf{Full $\Aut(\CC)$-equivariance and $k_0$-descent for every $k_0 \subset \CC$, incl.\ $\QQ$} (Theorem~\ref{thm:hodge-loci}) \\
+Mumford--Tate conjugation &
+  Abelian varieties \cite{DMOS82}; $\Aut(\CC)$-invariance of $\dim\MT(X)$ open in general &
+  \textbf{Full conjugation} $\sigma(\MT(X)_{\dR}) = \MT(X^\sigma)_{\dR}$, $\MT(X)_{\QQ_2} \cong \MT(X^\sigma)_{\QQ_2}$, invariant $\dim$ (Theorem~\ref{thm:mt-conj}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Main Results}\label{subsec:theorems}
+
+We state our four main theorems using the standard Betti, algebraic de~Rham, and $2$-adic \'etale realizations summarized in Section~\ref{subsec:conventions}.
+
+\begin{theorem}[Deligne's Absolute Hodge Conjecture and Simultaneous $2$-Adic Compatibility]\label{thm:abs-hodge}
+Let $X$ be a smooth projective variety over $\CC$, let $p \ge 0$ be an integer, and let $v \in \Hdg^p(X) = H^{2p}_B(X, \QQ)(p) \cap F^0 H^{2p}_{\dR}(X/\CC)(p)$ be a rational Hodge class. Then for every $\sigma \in \Aut(\CC)$, there exists a unique rational Hodge class
+\[
+  v^\sigma \;\in\; \Hdg^p(X^\sigma) \;=\; H^{2p}_B(X^\sigma, \QQ)(p) \cap F^0 H^{2p}_{\dR}(X^\sigma/\CC)(p)
+\]
+satisfying both:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \textup{(Algebraic de~Rham absolute Hodge; Charles--Schnell Conjecture~25 \cite[Def.~9 \& Conj.~25]{CS11}):}
+\[
+  c_{X^\sigma}(v^\sigma) \;=\; \sigma_{\dR}\bigl(c_X(v)\bigr) \;\in\; H^{2p}_{\dR}(X^\sigma/\CC)(p).
+\]
+\item \textup{(Simultaneous $2$-adic \'etale absolute Hodge \cite[Def.~10 \& Rem.~11 at $\ell = 2$]{CS11}):}
+\[
+  \comp_{X^\sigma, 2}(v^\sigma) \;=\; \sigma_{\et, 2}\bigl(\comp_{X, 2}(v)\bigr) \;\in\; H^{2p}_{\et}(X^\sigma, \QQ_2(p)).
+\]
+\end{enumerate}
+Assertion~\textup{(1)} alone fixes $v^\sigma$ uniquely because $c_{X^\sigma}$ is injective. Also, suppose $X$ is defined over an arbitrary subfield $E \subset \CC$ and $u \in H^{2p}_{\dR}(X/E)(p)$ is a Hodge class at one embedding $\iota_1 : E \hookrightarrow \CC$. Then $u$ is absolute Hodge in the sense of \cite[Definition~9]{CS11} across all embeddings $\iota_2 : E \hookrightarrow \CC$, and its $2$-adic comparison class in $H^{2p}_{\et}(X_{\overline{E}}, \QQ_2(p))$ is absolute Hodge at $\ell = 2$ in the sense of \cite[Definition~10]{CS11}.
+\end{theorem}
+
+\begin{theorem}[All Weight-Zero Rational Hodge Tensors]\label{thm:tensors}
+Let $X_1, \dots, X_m$ be smooth projective complex varieties. Consider any weight-zero tensor construction
+\[
+  T \;=\; \biggl(\bigotimes_{a=1}^A H^{r_a}(X_{i_a}) \;\otimes\; \bigotimes_{b=1}^B H^{s_b}(X_{j_b})^\vee\biggr)(n),
+  \qquad
+  \sum_{a=1}^A r_a - \sum_{b=1}^B s_b = 2n.
+\]
+For every rational Hodge tensor $t \in T_B(\QQ) \cap F^0 T_{\dR}$ and every $\sigma \in \Aut(\CC)$, there exists a unique rational Hodge tensor $t^\sigma \in T^\sigma_B(\QQ) \cap F^0 T^\sigma_{\dR}$ satisfying $c_{T^\sigma}(t^\sigma) = \sigma_{\dR}(c_T(t))$ and $\comp_{T^\sigma, 2}(t^\sigma) = \sigma_{\et, 2}(\comp_{T, 2}(t))$.
+\end{theorem}
+
+\begin{theorem}[$\Aut(\CC)$-Equivariance and Arbitrary-Subfield Descent of Hodge Loci]\label{thm:hodge-loci}
+Let $f : \mathcal{X} \to S$ be a smooth projective morphism of smooth complex algebraic varieties, fix $p \ge 0$, and let $\pi : \Tot(\mathcal{H}) \to S$ be the total space of $\mathcal{H} := \mathcal{H}^{2p}_{\dR}(\mathcal{X}/S)(p)$. An irreducible component of the total rational Hodge locus $\HL_p(\mathcal{X}/S) \subset \Tot(\mathcal{H})$ is a maximal irreducible closed algebraic subvariety $W \subset \Tot(\mathcal{H})$ contained in $\HL_p(\mathcal{X}/S)$. Its closed image $Z = \pi(W) \subseteq S$ is a projected Hodge locus component; the zero section maps onto $S$, and images of distinct components upstairs can be nested downstairs.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item For every $\sigma \in \Aut(\CC)$, the assignment $W \mapsto W^\sigma$ maps the irreducible components of $\HL_p(\mathcal{X}/S)$ bijectively onto those of $\HL_p(\mathcal{X}^\sigma/S^\sigma)$ inside $\Tot(\mathcal{H}^\sigma)$, with
+\[
+  \pi^\sigma(W^\sigma) \;=\; \pi(W)^\sigma.
+\]
+\item Suppose $f : \mathcal{X} \to S$ is defined over a subfield $k_0 \subset \CC$, including $k_0 = \QQ$. Every irreducible component $W \subset \Tot(\mathcal{H})$ of $\HL_p(\mathcal{X}/S)$ and its projection $Z = \pi(W) \subseteq S$ have finite $\Aut(\CC/k_0)$-orbits, so each descends to a finite extension of $k_0$ in $\overline{k_0}$. Every finite $\Aut(\CC/k_0)$-stable union of such components, such as a full orbit union, descends to a closed $k_0$-subvariety of $\Tot(\mathcal{H})$ or $S$, without odd-prime lattice or denominator hypotheses. Thus \cite[Corollary~49]{CS11} holds over every subfield $k_0 \subset \CC$ and every smooth base $S$. The same statements hold for all weight-zero relative tensor constructions.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[$\Aut(\CC)$-Conjugation of Mumford--Tate Groups]\label{thm:mt-conj}
+Let $X$ be a smooth projective variety over $\CC$ of dimension $d$. Form the joint cohomology and Mumford--Tate group
+\[
+  H_X \;:=\; \bigoplus_{j=0}^{2d} H^j(X) \oplus \QQ(1),
+  \qquad
+  \MT(X) \;:=\; \MT(H_X) \;\subset\; \GL\bigl(H_{X, B}(\QQ)\bigr),
+\]
+with algebraic de~Rham realization $\MT(X)_{\dR} := c_X \MT(X)_{\CC} c_X^{-1} \subset \GL(H_{X, \dR})$. For every $\sigma \in \Aut(\CC)$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item We have $\sigma(\MT(X)_{\dR}) = \MT(X^\sigma)_{\dR}$ as algebraic subgroups of $\GL(H_{X^\sigma, \dR})$.
+\item Conjugation by $\sigma_{\et, 2}$ restricts to an isomorphism of $\QQ_2$-algebraic groups $\MT(X)_{\QQ_2} \xrightarrow{\;\sim\;} \MT(X^\sigma)_{\QQ_2}$. Consequently, $\dim \MT(X^\sigma) = \dim \MT(X)$ and $\MT(X)_{\CC} \cong \MT(X^\sigma)_{\CC}$ over $\CC$. The same assertions hold for $\MT(H^j(X))$ in every degree $j$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope of the results]\label{rem:scope}
+We prove the algebraic de~Rham Absolute Hodge Conjecture (Charles--Schnell Conjecture~25 \cite[\S2.5]{CS11}) and $2$-adic \'etale compatibility (\cite[Definition~10 and Remark~11]{CS11} at $\ell = 2$) for all smooth projective complex varieties. We make no claim on the algebraicity of Hodge classes (\cite[Conjecture~26]{CS11}), nor on odd primes $\ell > 2$, since \cite{Z} works on dyadic wires at $\ell = 2$.
+\end{remark}
+
+\subsection{Realization and Tate Twist Conventions}\label{subsec:conventions}
+
+We fix $K_0 := \QQ(i) \subset \CC$ and $k := \overline{\QQ} \subset \CC$. For a smooth projective variety $X/\CC$, an integer $m \ge 0$, and $r \in \ZZ$, we use the standard twisted Betti, algebraic de~Rham, and $2$-adic \'etale realizations:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Betti and de~Rham.} We set $\ZZ_B(1) := (2\pi i)\ZZ \subset \CC$, $\QQ_B(r) := (2\pi i)^r \QQ$, and $H^m_B(X, \QQ)(r) := H^m(X(\CC), \QQ) \otimes_{\QQ} \QQ_B(r)$. On $H^m_{\dR}(X/\CC)(r) := \mathbb{H}^m(X, \Omega^\bullet_{X/\CC})$, we shift the Hodge filtration by $F^j(H^m_{\dR}(X/\CC)(r)) := F^{j+r} H^m_{\dR}(X/\CC)$. Under Grothendieck's comparison isomorphism \cite{Gro66},
+\[
+  c_X \;:\; H^m_B(X, \QQ)(r) \otimes_{\QQ} \CC \;\xrightarrow{\;\sim\;}\; H^m_{\dR}(X/\CC)(r),
+\]
+we absorb $(2\pi i)^r$ into $H^m_B(X, \QQ)(r)$ so that algebraic cycle classes map to their algebraic de~Rham classes.
+\item \emph{$2$-adic \'etale.} We set $\ZZ_2(1) := \varprojlim_n \mu_{2^n}(\CC)$, $\ZZ_2(-r) := \Hom_{\ZZ_2}(\ZZ_2(1)^{\otimes r}, \ZZ_2)$ for $r > 0$, and $\QQ_2(r) := \ZZ_2(r) \otimes_{\ZZ_2} \QQ_2$. Identifying $2\pi i \bmod 2^n(2\pi i)$ with $\exp(2\pi i / 2^n)$, we have Artin's comparison isomorphism \cite[Exp.~XI, Theorem~4.4(iii)]{SGA4}:
+\[
+  \comp_{X, 2} \;:\; H^m_B(X, \QQ)(r) \otimes_{\QQ} \QQ_2 \;\xrightarrow{\;\sim\;}\; H^m_{\et}(X, \QQ_2(r)),
+\]
+which is integral on torsion-free quotients $H^m_B(X, \ZZ)(r)/\tors \otimes_{\ZZ} \ZZ_2 \xrightarrow{\sim} H^m_{\et}(X, \ZZ_2(r))/\tors$.
+\item \emph{Action of $\Aut(\CC)$.} For $\sigma \in \Aut(\CC)$, we put $X^\sigma := X \times_{\Spec\CC, \sigma} \Spec\CC$ with projection $\tilde{\sigma} : X^\sigma \to X$. Base change gives a $\sigma$-semilinear isomorphism $\sigma_{\dR} : H^m_{\dR}(X/\CC)(r) \xrightarrow{\sim} H^m_{\dR}(X^\sigma/\CC)(r)$ preserving $F^\bullet$, and a $\QQ_2$-linear isomorphism $\sigma_{\et, 2} : H^m_{\et}(X, \QQ_2(r)) \xrightarrow{\sim} H^m_{\et}(X^\sigma, \QQ_2(r))$. We write $\sigma(c_X(v)) := \sigma_{\dR}(c_X(v))$, and we identify $\sigma_{\et, 2}(v)$ with $\comp_{X^\sigma, 2}^{-1}(\sigma_{\et, 2}(\comp_{X, 2}(v)))$. For $Y$ over $E \subset \CC$ and $\iota : E \hookrightarrow \CC$, we write $Y_\iota := Y \times_{\Spec E, \iota} \Spec\CC$ and $c_\iota := c_{Y_\iota}$.
+\end{enumerate}
+
+\subsection{Overview of the Proof}\label{subsec:roadmap}
+
+We prove Theorem~\ref{thm:abs-hodge} in three stages, and then we deduce Theorems~\ref{thm:tensors}--\ref{thm:mt-conj}.
+
+\emph{Stage~1: Reduction to two embeddings fixing $\QQ(i)$ (Sections~\ref{sec:reduction}--\ref{sec:comparison}).} We pull $v$ back from a variety $Y$ over a number field using \cite[Corollary~4.2]{ZY26}, and we check complex conjugation directly in Appendix~\ref{app:complex-conj}. We thereby reduce Theorem~\ref{thm:abs-hodge} to comparing two complex fibers of a single variety $Y/F$:
+\[
+  Y_1 := Y \times_{F, \iota_1} \CC,
+  \qquad
+  Y_2 := Y \times_{F, \iota_2} \CC \cong Y_1^\sigma,
+\]
+where $\iota_1, \iota_2 : F \hookrightarrow \CC$ agree on $K_0 = \QQ(i)$. Although $Y_1$ and $Y_2$ share an algebraic de~Rham space $V_{\dR}(F)$ and a common $2$-adic \'etale space $H^{2p}_{\et}(Y_k, \QQ_2(p))$, we have no canonical Betti-to-Betti map between $V_1 = H^{2p}_B(Y_1, \QQ)(p)$ and $V_2 = H^{2p}_B(Y_2, \QQ)(p)$. In Section~\ref{sec:comparison}, we establish a two-embedding comparison theorem (Theorem~\ref{thm:two-emb}) directly over $K_0 = \QQ(i)$. We build the ambient hypersurface seeds of \cite{Z} over $\QQ$ and treat $\mathcal{B} = \Spec F$ as a zero-dimensional base over $K_0$. We thus equate a numerical invariant of filtered lattices modulo $2^k$ across $Y_1$ and $Y_2$, with no unspecified template field.
+
+\emph{Stage~2: Rationality of the $2$-adic conjugate (Section~\ref{sec:short-graph}).} Let $w = \tau_2(v) \in \Lambda_2 \otimes \ZZ_2$ be the $2$-adic transport of an integral Hodge class $v \in \Hdg^p(Y_1, \ZZ)$. By \cite[Theorem~15.3]{Z}, we already have $w \in \Hdg^p(Y_2) \otimes_{\QQ} \QQ_2$. We must show that the coordinates of $w$ in a rational Hodge basis are rational numbers rather than transcendental $2$-adic integers. We pair $w$ with integral Hodge functionals $\ell : \Lambda_2 \to \ZZ$ and reduce the question to proving $\alpha = \ell(w) \in \QQ$. From Theorem~\ref{thm:two-emb}, we transport the map $1 \mapsto v$ from $Y_1$ to $Y_2$, and we obtain short integer relations $a_n + b_n \alpha \equiv 0 \pmod{2^{5Bn}}$ with $\max(|a_n|, |b_n|) < 2^{3Bn/2}$ for all large $n$. We then compare the $2$-adic divisibility ($5Bn$) against the Archimedean upper bound ($3Bn + \tfrac{3}{2}B + 1$) on consecutive $2 \times 2$ determinants $\Delta_n = a_n b_{n+1} - a_{n+1} b_n$. We conclude that $\Delta_n = 0$ for all large $n$, so $\alpha \in \QQ$ and $w \in \Hdg^p(Y_2)$ (Theorem~\ref{thm:dyadic-rat}).
+
+\emph{Stage~3: Matching the de~Rham conjugate via an active flag (Section~\ref{sec:main-proofs}).} Even once we know $w \in \Hdg^p(Y_2)$, we do not yet have $c_2(w) = \sigma u$ (where $u = c_1(v)$), since the ordinary Hodge filtration gives jump index~$0$ to every rational Hodge class and cannot separate $w$ from other classes in $\Hdg^p(Y_2)$. We therefore pass to $W = V \oplus \one$. Using Proposition~\ref{prop:paired-flags} (proved in Appendix~\ref{app:paired-flags} from a rational Kummer splitting at $\zeta = -1$), we construct an auxiliary algebraic filtration that isolates the line $F \cdot (u, 1) \subset V_{\dR} \oplus F$ at both $\iota_1$ and $\iota_2$. On the saturated graph lines $L_1 = \QQ(v, 1)$ and $L_2 = \QQ(w, 1)$, we get a strict positive jump $+2\eta_1 > 0$ in residue size at $\iota_1$. By Theorem~\ref{thm:two-emb}, we obtain the exact same residue size at $\iota_2$. Hence $(w, 1)$ lies in the conjugate line $\CC(c_2^{-1}(\sigma u), 1)$, and we conclude that $c_2(w) = \sigma u$ (Theorem~\ref{thm:dr-match}).
+
+\section{Reduction to Two Embeddings Fixing \texorpdfstring{$\QQ(i)$}{Q(i)}}\label{sec:reduction}
+
+We reduce Theorem~\ref{thm:abs-hodge} in two steps. We first pass from an arbitrary smooth projective variety $X/\CC$ to a variety $Y/E$ over a number field $E \subset \CC$. We then check complex conjugation directly and reduce from arbitrary $\sigma \in \Aut(\CC)$ to $\sigma \in \Aut(\CC/K_0)$ with $K_0 = \QQ(i)$.
+
+\subsection{Pullback from a Number Field}\label{subsec:pullback}
+
+\begin{proposition}[Reduction to Varieties over Number Fields]\label{prop:red-nf}
+Suppose Theorem~\ref{thm:abs-hodge} holds whenever $X = Y_{\iota_1}$ comes by base change from a smooth projective variety $Y$ over a number field $E \subset \CC$ with inclusion $\iota_1 : E \hookrightarrow \CC$. Then Theorem~\ref{thm:abs-hodge} holds for every smooth projective $X/\CC$, every $p \ge 0$, every $v \in \Hdg^p(X)$, and every $\sigma \in \Aut(\CC)$.
+\end{proposition}
+
+\begin{proof}
+Fix a smooth projective variety $X/\CC$ and a class $v \in \Hdg^p(X)$. We apply \cite[Corollary~4.2]{ZY26}, which spreads $X$ over a smooth quasi-projective $\overline{\QQ}$-variety $T$ with $\overline{\QQ}$-generic point $x \in T(\CC)$, descends the projected Hodge locus through $(x, Nv)$ to $\overline{\QQ}$ via \cite[\S\S4--7]{M}, passes to a finite \'etale cover over $\overline{\QQ}$ trivializing the monodromy orbit of $v$, and lifts $v$ along a smooth projective compactification via Deligne's global invariant cycle argument \cite[Corollary~4.1.2]{Del71}. We obtain a number field $E \subset \CC$ with inclusion $\iota_1 : E \hookrightarrow \CC$, a smooth projective variety $Y/E$, a class $w_0 \in \Hdg^p(Y_{\iota_1})$, and a morphism of complex varieties
+\[
+  \jmath \;:\; X \;\longrightarrow\; Y_{\iota_1}
+\]
+satisfying $\jmath^*_B(w_0) = v$ in $H^{2p}_B(X, \QQ)(p)$.
+
+Fix $\sigma \in \Aut(\CC)$ and set $\iota_2 := \sigma \circ \iota_1 : E \hookrightarrow \CC$. Base change of $\jmath$ along $\Spec\sigma$ yields a morphism of smooth projective varieties
+\[
+  \jmath^\sigma \;:\; X^\sigma \;\longrightarrow\; (Y_{\iota_1})^\sigma \;\cong\; Y_{\iota_2}.
+\]
+By hypothesis applied to $(Y_{\iota_1}, w_0, \sigma)$, there exists a unique class $w_0^\sigma \in \Hdg^p(Y_{\iota_2})$ obeying
+\[
+  c_{\iota_2}(w_0^\sigma) \;=\; \sigma_{\dR}\bigl(c_{\iota_1}(w_0)\bigr),
+  \qquad
+  \comp_{Y_{\iota_2}, 2}(w_0^\sigma) \;=\; \sigma_{\et, 2}\bigl(\comp_{Y_{\iota_1}, 2}(w_0)\bigr).
+\]
+We set
+\[
+  v^\sigma \;:=\; (\jmath^\sigma)^*_B(w_0^\sigma) \;\in\; H^{2p}_B(X^\sigma, \QQ)(p).
+\]
+Since $\jmath^\sigma$ is algebraic, pullback respects weight-zero rational Hodge structures and commutes with both comparisons. Hence $v^\sigma \in \Hdg^p(X^\sigma)$. By functoriality of algebraic de~Rham base change under $\sigma$, we have
+\begin{align*}
+  c_{X^\sigma}(v^\sigma)
+  &\;=\; (\jmath^\sigma)^*_{\dR}\bigl(c_{\iota_2}(w_0^\sigma)\bigr)
+  \;=\; (\jmath^\sigma)^*_{\dR}\bigl(\sigma_{\dR}(c_{\iota_1}(w_0))\bigr) \\
+  &\;=\; \sigma_{\dR}\bigl(\jmath^*_{\dR}(c_{\iota_1}(w_0))\bigr)
+  \;=\; \sigma_{\dR}\bigl(c_X(v)\bigr).
+\end{align*}
+By functoriality of $2$-adic \'etale base change, we also have
+\begin{align*}
+  \comp_{X^\sigma, 2}(v^\sigma)
+  &\;=\; (\jmath^\sigma)^*_{\et, 2}\bigl(\comp_{Y_{\iota_2}, 2}(w_0^\sigma)\bigr)
+  \;=\; (\jmath^\sigma)^*_{\et, 2}\bigl(\sigma_{\et, 2}(\comp_{Y_{\iota_1}, 2}(w_0))\bigr) \\
+  &\;=\; \sigma_{\et, 2}\bigl(\comp_{X, 2}(v)\bigr).
+\end{align*}
+Uniqueness of $v^\sigma$ holds because $c_{X^\sigma}$ is injective on $H^{2p}_B(X^\sigma, \QQ)(p)$.
+\end{proof}
+
+\subsection{Complex Conjugation and Reduction to \texorpdfstring{$\Aut(\CC/K_0)$}{Aut(C/K0)}}\label{subsec:complex-conj}
+
+\begin{proposition}[Complex Conjugation and Arbitrary-Subfield Clause]\label{prop:complex-conj}
+Theorem~\ref{thm:abs-hodge} holds for complex conjugation $c_\infty \in \Aut(\CC)$ on every smooth projective variety $X/\CC$ and every $v \in \Hdg^p(X)$. In Proposition~\ref{prop:red-nf}, we may therefore assume $Y$ is defined over a finite Galois number field $E/\QQ$ containing $K_0 = \QQ(i)$ and $\sigma \in \Aut(\CC/K_0)$ fixes~$i$. Once assertions~\textup{(1)} and~\textup{(2)} of Theorem~\ref{thm:abs-hodge} hold for all $\sigma \in \Aut(\CC)$, the final arbitrary-subfield clause of Theorem~\ref{thm:abs-hodge} also follows.
+\end{proposition}
+
+On any smooth projective variety $X/\CC$, complex conjugation acts by the antiholomorphic diffeomorphism $F_\infty : X^{c_\infty}(\CC) \xrightarrow{\sim} X(\CC)$, which preserves $H^{p,p}$ and multiplies both $(2\pi i)^p$ and $\mu_{2^n}^{\otimes p}$ by $(-1)^p$. Given any $\sigma \in \Aut(\CC)$, either $\sigma$ or $c_\infty \circ \sigma$ fixes~$i$, so we reduce Theorem~\ref{thm:abs-hodge} to $\Aut(\CC/K_0)$. We give the direct sign check and the transcendence-basis proof of the arbitrary-subfield clause in Appendix~\ref{app:complex-conj}.
+
+\section{Two-Embedding Arithmetic Comparison over \texorpdfstring{$K_0 = \QQ(i)$}{K0 = Q(i)}}\label{sec:comparison}
+
+\subsection{The Two-Embedding Interface to \texorpdfstring{\cite{Z}}{[Z]}}\label{subsec:two-emb-stmt}
+
+The packaged comparison theorem \cite[Theorem~11.4]{Z} fixes an unspecified template field $E$ over which its reference families are defined, so arbitrary embeddings $\iota_1, \iota_2 : F \hookrightarrow \CC$ need not agree on $E$. We bypass this barrier by building those reference families (\emph{seeds} and \emph{shuttles}) over $\QQ$ and working directly from \cite[\S12.8 and Theorem~12.12]{Z} over $K_0 = \QQ(i)$.
+
+Conceptually, \cite[\S\S11--12]{Z} assigns to every filtered Betti lattice $(\Lambda; F, G)$ a normalized log-volume invariant $\size \in [0, s(A)]$ on a finite $2$-adic quotient $\Lambda / 2^M \Lambda$ (a \emph{wire} $A$) at an infinite nonstandard integer scale $\kappa$ (writing $\st$ for the standard part). The extreme anchors are $\cold_A$ (size~$0$) and $\hot_A$ (full wire entropy $s(A)$). Here $G$ is the ordinary (\emph{dormant}) Hodge filtration and $F$ is an auxiliary (\emph{active}) filtration. Two properties drive Sections~\ref{sec:short-graph}--\ref{sec:main-proofs}:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Detecting morphisms (arrows).} A homomorphism $f : A \to B$ is an \emph{arrow} $f : x \to y$ when pushing $x$ forward along $f$ does not inflate $y$; numerically (\cite[(11.1)]{Z}),
+\begin{equation}\label{eq:Z11.1}
+  f : x \to y \;\Longleftrightarrow\; \size(f_! x \vee y) = \size(y),
+\end{equation}
+where $f_! x$ is the pushforward quotient residue of $x \otimes \cold_B$ along $[f, 1]$.
+\item \emph{Reading off active-flag jumps.} On a digit band $[a, b] \supseteq [-b_0, b_0]$, the complex wire of a rank-$n_\Lambda$ lattice $\Lambda$ is $A = (2^{-j}\Lambda/2^{-i}\Lambda)^{\oplus 2}$ ($i = \lfloor a\log_2\kappa\rfloor$, $j = \lfloor b\log_2\kappa\rfloor$) with entropy $s(A) := \st(\log|A|/\log\kappa)$. By \cite[Proposition~11.2]{Z}, for a generic exponent $\beta \in (0, 1)$, there is an active length $\eta \in [1 - \st\beta, 1]$ such that the measurement object $L(\Lambda; F, G)$ has size
+\begin{equation}\label{eq:Z11.4}
+  \size L(\Lambda; F, G) \;=\; 2\biggl(b n_\Lambda - \st\!\left(\frac{\log \covol(\Lambda)}{\log\kappa}\right) + \eta h(F) + (1 - \eta) h(G)\biggr),
+\end{equation}
+where $h(F) := \sum_q q \dim \Gr_F^q$ and $h(G) := \sum_q q \dim \Gr_G^q$ record the weighted jump degrees.
+\end{enumerate}
+Appendix~\ref{subsec:app-Z-summary} collects the complete definitions, wire calculus (\cite[Proposition~11.1]{Z}), marker criterion (\cite[Proposition~11.2(v)]{Z}), and verbatim statements of \cite[\S11.3, Theorems~12.12, 15.3, and~15.5]{Z}.
+
+We fix $K_0 = \QQ(i)$ and global embeddings $\bar{\iota}_1, \bar{\iota}_2 : k = \overline{\QQ} \hookrightarrow \CC$ fixing $K_0$, with $\bar{\iota}_1$ the inclusion. We work with finite diagrams of point systems over a number field $F \supset K_0$, realized at $\iota_j := \bar{\iota}_j|_F$. We build these systems from smooth affine cohomology generators by sums, tensor products, Tate twists, and subquotients with a common $2$-adic \'etale realization, together with active flags generated by finite algebraic arc diagrams as in Appendix~\ref{app:paired-flags}. By a \emph{test}, we mean a bounded finite composition of wire operations returning a size, with all finite-level subgroups and homomorphisms fixed on the common arithmetic $2$-adic fibers before we choose embeddings (these instructions may depend on the scale $\kappa$, as in \cite[\S11.3, p.~77]{Z}).
+
+\begin{remark}[Two-layer separation in \texorpdfstring{\cite[\S12.8]{Z}}{[Z, Section 12.8]}]\label{rem:two-layer}
+We use rational Betti presentations of the geometric objects ($\one$, $V$, $W = V \oplus \one$) only when we build their specializing disks from seeds. The final wire test runs afterwards on the trivialized finite \'etale fiber: we may supply any $\kappa$-dependent finite-wire homomorphism or subgroup defined arithmetically, with no rational Betti presentation of the tested map needed at the second embedding. We verify the stage separation, constant packet mass, and height/slope budgets of \cite[\S12.8 and \S13.3]{Z} in Appendix~\ref{subsec:app-spec-proof}.
+\end{remark}
+
+\begin{theorem}[Two-Embedding Arithmetic Comparison]\label{thm:two-emb}
+For fixed diagrams as above, multiplicity $N = 1$, and any positive infinite integer scale $\kappa$ with $\rho = \log\kappa$, fix a bounded finite list of tests on bounded digit bands \textup{(}possibly with $\kappa$-dependent $\Gal(k/F)$-invariant finite-level wire instructions\textup{)}. Then there exist simultaneous measurement backgrounds at $\iota_1$ and $\iota_2$ \textup{(}more generally, at selected lifts $\tilde{\iota}_1, \tilde{\iota}_2$ extending $\iota_1, \iota_2$ to the trivializing data field\textup{)}, obeying \cite[Propositions~11.1--11.2 and Lemma~12.8]{Z}, such that every prescribed test $\mathcal{T}$ has equal output size at both embeddings:
+\[
+  \size_{\iota_1}(\mathcal{T}) \;=\; \size_{\iota_2}(\mathcal{T}),
+  \qquad
+  \eta_1, \eta_2 \;\ge\; 1 - \st\beta \;>\; 0.
+\]
+Thus the arrow test \eqref{eq:Z11.1} transports between $\iota_1$ and $\iota_2$, and the residue size of any prescribed arithmetic subgroup agrees at both embeddings, without assuming $\eta_1 = \eta_2$ a priori.
+\end{theorem}
+
+\subsection{Why \texorpdfstring{$\QQ$}{Q}-Seeds and \texorpdfstring{$\mathcal{B} = \Spec F$}{B = Spec F} Clear the Template-Field Barrier}\label{subsec:spec-F}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, >=Stealth, font=\small]
+  \draw[rounded corners=3.5pt, draw=grayOpenEdge, line width=0.55pt]
+    (0.00, 0.00) rectangle (15.80, 8.20);
+
+  \node[anchor=west, font=\scriptsize\bfseries, text=inkDark] at (0.30, 7.82)
+    {(a) Common $\QQ$-defined punctured shuttle $L_{\sh}(\CC) \setminus \Delta_{\sh}(\CC)$ (identical across both packets)};
+
+  \draw[rounded corners=6pt, fill=grayOpen!35, draw=grayOpenEdge, line width=0.55pt]
+    (0.45, 4.95) rectangle (15.35, 7.50);
+
+  \foreach \cx/\cy in {4.35/6.25, 5.65/6.65, 7.15/6.72, 8.55/6.35, 7.75/5.68, 6.00/5.62} {
+    \fill[greenProvedFill, fill opacity=0.45] (\cx, \cy) circle (0.60);
+    \draw[greenPrior, dashed, line width=0.45pt] (\cx, \cy) circle (0.60);
+  }
+
+  \draw[greenProved, line width=1.25pt]
+    plot[smooth cycle, tension=0.65] coordinates {(4.35,6.25) (5.65,6.65) (7.15,6.72) (8.55,6.35) (7.75,5.68) (6.00,5.62)};
+
+  \foreach \vx/\vy in {5.65/6.65, 7.15/6.72, 8.55/6.35, 7.75/5.68, 6.00/5.62} {
+    \filldraw[fill=blueAccent, draw=white, line width=0.4pt] (\vx, \vy) circle (2.2pt);
+  }
+
+  \filldraw[fill=greenProved, draw=inkDark, line width=0.7pt] (4.35, 6.25) circle (3.8pt);
+  \node[anchor=east, font=\scriptsize\bfseries, text=greenProved, align=right] at (3.65, 6.25)
+    {$Y_{\chk} \in \mathcal{P}^\circ(\QQ)$\\[-1pt]{\tiny $w = 1$, $\Gal(k/\QQ)$-fixed}\\[-1pt]{\tiny checkpoint cycle}};
+
+  \foreach \px/\py in {6.55/6.18, 9.75/6.80, 9.60/5.58, 10.95/6.22} {
+    \draw[redExcluded, line width=1.2pt] (\px-0.10, \py-0.10) -- (\px+0.10, \py+0.10);
+    \draw[redExcluded, line width=1.2pt] (\px-0.10, \py+0.10) -- (\px+0.10, \py-0.10);
+  }
+  \node[anchor=east, font=\scriptsize, text=blueAccent, align=right] at (15.10, 7.08)
+    {$K_0 = \QQ(i)$ vertices \& flat disks ($r > 4$)};
+  \node[anchor=east, font=\scriptsize, text=redExcluded, align=right] at (15.10, 6.22)
+    {Deleted $\QQ$-divisor $\Delta_{\sh}(\CC)$\\[-1pt]{\tiny identical at every embedding}};
+  \node[anchor=east, font=\scriptsize, text=inkMuted] at (15.10, 5.32)
+    {Ambient seed $\mathcal{P}^\circ_{\QQ} \subset |\mathcal{O}_{\PP^d\times\PP^1}(D,D)|_{\QQ}$};
+
+  \node[anchor=west, font=\scriptsize\bfseries, text=inkDark] at (0.30, 4.54)
+    {(b) Zero-dimensional $K_0$-base $\mathcal{B} = \Spec F$ evaluating $b \in \mathcal{B}(F)$ at $\iota_1, \iota_2$ into two sampling disks};
+
+  \filldraw[fill=inkDark, draw=inkDark] (7.90, 3.98) circle (3.2pt);
+  \node[anchor=west, font=\scriptsize\bfseries, text=inkDark] at (8.18, 3.98)
+    {Call center $b \in \mathcal{B}(F)$ \ ($\mathcal{B} = \Spec F / K_0$)};
+
+  \begin{scope}[shift={(4.05, 2.02)}]
+    \fill[blueAccentFill!45] (0,0) circle (1.44);
+    \draw[blueAccent, line width=0.95pt] (0,0) circle (1.44);
+    \fill[greenPriorFill] (0,0) circle (0.94);
+    \draw[greenProved, dashed, line width=0.8pt] (0,0) circle (0.94);
+    \filldraw[fill=blueAccent, draw=inkDark] (0,0) circle (2.4pt);
+    \node[font=\fontsize{5.4}{6.2}\selectfont\bfseries, text=blueAccent] at (0, -0.42) {$z_1 = \iota_1(z)$};
+    \node[font=\fontsize{5.4}{6.2}\selectfont, text=greenProved] at (0, 0.36) {$|w|=e^{-C\kappa}$};
+    \node[font=\fontsize{5.6}{6.4}\selectfont, text=blueAccent] at (0, 1.18) {$|s|=e^{-\kappa^\beta}$};
+    \node[anchor=east, font=\scriptsize, text=blueAccent, align=right] at (-1.58, 0.10)
+      {\textbf{Packet 1 ($\iota_1$)}\\[-1pt]fiber $Y_1$\\[-1pt]{\tiny $\delta = 1/[F:\QQ]$}};
+  \end{scope}
+
+  \begin{scope}[shift={(11.75, 2.02)}]
+    \fill[amberAccentFill!45] (0,0) circle (1.44);
+    \draw[amberAccent, line width=0.95pt] (0,0) circle (1.44);
+    \fill[greenPriorFill] (0,0) circle (0.94);
+    \draw[greenProved, dashed, line width=0.8pt] (0,0) circle (0.94);
+    \filldraw[fill=amberAccent, draw=inkDark] (0,0) circle (2.4pt);
+    \node[font=\fontsize{5.4}{6.2}\selectfont\bfseries, text=amberAccent] at (0, -0.42) {$z_2 = \iota_2(z)$};
+    \node[font=\fontsize{5.4}{6.2}\selectfont, text=greenProved] at (0, 0.36) {$|w|=e^{-C\kappa}$};
+    \node[font=\fontsize{5.6}{6.4}\selectfont, text=amberAccent] at (0, 1.18) {$|s|=e^{-\kappa^\beta}$};
+    \node[anchor=west, font=\scriptsize, text=amberAccent, align=left] at (1.58, 0.10)
+      {\textbf{Packet 2 ($\iota_2$)}\\[-1pt]fiber $Y_2 \cong Y_1^\sigma$\\[-1pt]{\tiny $\delta = 1/[F:\QQ]$}};
+  \end{scope}
+
+  \draw[->, line width=0.95pt, draw=blueAccent] (7.74, 3.90) -- (5.44, 2.86)
+    node[pos=0.58, above left=-1pt, font=\scriptsize, text=blueAccent] {$\iota_1$};
+  \draw[->, line width=0.95pt, draw=amberAccent] (8.06, 3.90) -- (10.36, 2.86)
+    node[pos=0.64, above right=-1pt, font=\scriptsize, text=amberAccent] {$\iota_2 = \sigma|_F$};
+
+  \draw[<->, dashed, line width=1.05pt, draw=greenProved] (5.66, 1.88) -- (10.14, 1.88);
+  \node[font=\scriptsize\bfseries, text=greenProved, align=center]
+    at (7.90, 2.34) {Equal measured sizes\\[-1pt]{\tiny (Theorem~\ref{thm:two-emb}, via \cite[Thm.~12.12]{Z})}};
+
+  \node[font=\tiny, text=inkMuted] at (7.90, 0.28)
+    {Bridge pencils ($w \mapsto w^e$, $w = 1 \mapsto Y_{\chk}$) map both sampling disks into $\mathcal{P}^\circ_{\QQ}$ with constant packet mass $\delta = 1/[F:\QQ]$.};
+\end{tikzpicture}
+\caption{Geometric idea of two-embedding specialization over $K_0 = \QQ(i)$ (Theorem~\ref{thm:two-emb}), where $Y_1 = Y_{\iota_1}$ and $Y_2 = Y_{\iota_2} \cong Y_1^\sigma$ are the conjugate complex fibers of $Y/F$. \emph{Panel~(a):} Because the ambient hypersurface seed, checkpoint $Y_{\chk}$, and shuttle $L_{\sh} \setminus \Delta_{\sh}$ descend to $\QQ$, the complex punctured shuttle is identical across both packets. \emph{Panel~(b):} Viewing $\mathcal{B} = \Spec F$ as a smooth affine zero-dimensional base over $K_0$ causes one call center $b \in \mathcal{B}(F)$ to evaluate under $\iota_1$ and $\iota_2$ into two sampling disks of constant packet mass $\delta = 1/[F:\QQ]$, equating measured wire sizes across $Y_1$ and $Y_2$.}
+\label{fig:bridge}
+\end{figure}
+
+We apply \cite[Theorem~12.12]{Z} directly over $K_0 = \QQ(i)$ using two geometric steps (Figure~\ref{fig:bridge}). We reduce every smooth affine generator to a hypersurface seed over the $\QQ$-open locus $\mathcal{P}^\circ \subset |\mathcal{O}_{\PP^d \times \PP^1}(D, D)|_{\QQ}$ whose checkpoint $Y_{\chk}$, generating cycle vector, shuttle line $L_{\sh}$, and discriminant divisor $\Delta_{\sh}$ all descend to $\QQ \subset K_0$. Consequently, we get the exact same complex punctured shuttle $L_{\sh}(\CC) \setminus \Delta_{\sh}(\CC)$ at every embedding in both packets.
+
+Next, after forming the finitely many bridge pencils over $F$, we view
+\[
+  \mathcal{B} := \Spec F,
+  \qquad
+  T := T_F \;\longrightarrow\; \mathcal{B} \times_{K_0} \AAsp^1_{K_0} \;\cong\; \AAsp^1_{s, F}
+\]
+as smooth affine schemes over $K_0$. Even though $\mathcal{B}_{\CC}$ is a finite set of $[F : K_0]$ points rather than connected, \cite[\S12.8 and \S\S13.2--13.6]{Z} never ask for geometric connectedness of $\mathcal{B}$. We write $F = K_0[z]/(f_F(z))$ and evaluate the single $F$-point $b \in \mathcal{B}(F)$ at $\iota_1$ and $\iota_2$ to obtain $z_1 = \iota_1(z)$ and $z_2 = \iota_2(z)$. We thereby realize both $Y_1$ and $Y_2$ inside one $K_0$-family with constant packet mass $\delta = 1/[F:\QQ]$. We verify the $\QQ$-seed, fixed shuttle, non-connected base $\mathcal{B}$, and specializing disks in Appendix~\ref{app:Z-spec}, which completes the proof of Theorem~\ref{thm:two-emb}.
+
+\section{Rationality of the Dyadic Conjugate}\label{sec:short-graph}
+
+We now work over a number field $F \subset \CC$ containing $K_0 = \QQ(i)$, with embeddings $\iota_1, \iota_2 : F \hookrightarrow \CC$ fixing $K_0$, where $\iota_1$ is the inclusion and $\iota_2 = \sigma|_F$ for $\sigma \in \Aut(\CC/K_0)$. Let $Y/F$ be smooth projective, fix $p \ge 0$, and set $Y_j := Y \times_{F, \iota_j} \CC$ ($j = 1, 2$). We write
+\[
+  V_j := H^{2p}_B(Y_j, \QQ)(p),
+  \qquad
+  \Lambda_j := H^{2p}_B(Y_j, \ZZ)(p)/\tors \subset V_j,
+  \qquad
+  \Hdg^p(Y_j) := V_j \cap F^0 V_{j, \CC},
+\]
+and $\Hdg^p(Y_j, \ZZ) := \Lambda_j \cap \Hdg^p(Y_j)$. On $V_{\dR} := H^{2p}_{\dR}(Y/F)$, we take the shifted Hodge filtration $F^0 V_{\dR} = F^p H^{2p}_{\dR}(Y/F)$, and we write $c_j : V_j \otimes_{\QQ} \CC \xrightarrow{\sim} V_{\dR} \otimes_{F, \iota_j} \CC$ for the Betti--de~Rham comparison maps. We fix $k = \overline{\QQ} \subset \CC$ with $\bar{\iota}_1 := \id|_k$ and $\bar{\iota}_2 := \sigma|_k$, restricting them to every finite extension $F'/F$. By Artin comparison \cite[Exp.~XI, Theorem~4.4(iii)]{SGA4} and base change between $\CC$ and $k$, we have canonical $\ZZ_2$-isomorphisms
+\[
+  \comp_{Y_j, 2} : \Lambda_j \otimes_{\ZZ} \ZZ_2 \;\xrightarrow{\;\sim\;}\; H^{2p}_{\et}(Y_k, \ZZ_2(p))/\tors
+  \qquad (j = 1, 2).
+\]
+For $v \in \Lambda_1$, we set $v_{\et} := \comp_{Y_1, 2}(v)$ and define the dyadic transport map
+\[
+  \tau_2 := \comp_{Y_2, 2}^{-1} \circ \comp_{Y_1, 2} : \Lambda_1 \otimes_{\ZZ} \ZZ_2 \;\xrightarrow{\;\sim\;}\; \Lambda_2 \otimes_{\ZZ} \ZZ_2,
+\]
+which agrees with $\sigma_{\et, 2}$ on $\Lambda_1 \otimes_{\ZZ} \ZZ_2$.
+
+\begin{theorem}[Rationality of the Dyadic Conjugate]\label{thm:dyadic-rat}
+Let $v \in \Hdg^p(Y_1, \ZZ)$ be an integral weight-zero Hodge class on $Y_1$. After enlarging $F$ finitely, $\Gal(k/F)$ fixes $v_{\et} = \comp_{Y_1, 2}(v)$, and its dyadic transport $w := \tau_2(v) \in \Lambda_2 \otimes_{\ZZ} \ZZ_2$ lies in the rational Hodge subspace:
+\[
+  w \;\in\; \Hdg^p(Y_2) \cap (\Lambda_2 \otimes_{\ZZ} \ZZ_2).
+\]
+\end{theorem}
+
+The proof works in three short steps. By \cite[Theorem~15.3]{Z}, we already have $w \in \Hdg^p(Y_2) \otimes_{\QQ} \QQ_2$; we polarize $\Hdg^p(Y_2)$ and reduce the rationality of $w$ to showing that $\alpha = \ell(w) \in \ZZ_2$ is rational for every integral Hodge functional $\ell : \Lambda_2 \to \ZZ$. We then transport the map $1 \mapsto v$ from $Y_1$ to $Y_2$ using Theorem~\ref{thm:two-emb}, obtaining an arrow $M_\alpha$ on $[-B, 4B]$ at scale $\kappa = 2^n$; from the marker test \cite[Proposition~11.2(v)]{Z}, we get short integer relations $a_n + b_n \alpha \equiv 0 \pmod{2^{5Bn}}$ with $\max(|a_n|, |b_n|) < 2^{3Bn/2}$. For $n \ge 2$, the $2$-adic lower bound $5Bn$ strictly exceeds the Archimedean upper bound $3Bn + \tfrac{3}{2}B + 1$ on consecutive determinants $\Delta_n = a_n b_{n+1} - a_{n+1} b_n$, so we conclude $\Delta_n = 0$ and $\alpha \in \QQ$ (Figure~\ref{fig:short-graph}).
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, >=Stealth, font=\small]
+  \draw[rounded corners=3.5pt, draw=grayOpenEdge, line width=0.55pt]
+    (0.00, 0.00) rectangle (15.80, 9.45);
+
+  \node[anchor=west, font=\scriptsize\bfseries, text=inkDark] at (0.35, 9.05)
+    {(a) Short-graph marker wire on the digit band $[-B, 4B]$ (scale $\kappa = 2^n$)};
+
+  \fill[grayOpen] (2.65, 6.76) rectangle (4.60, 7.64);
+  \fill[greenPriorFill] (4.60, 6.76) rectangle (12.40, 7.64);
+  \draw[inkDark, line width=0.7pt] (2.65, 6.76) rectangle (12.40, 7.64);
+  \draw[inkDark, line width=1.1pt] (4.60, 6.54) -- (4.60, 7.78);
+  \draw[redExcluded, dashed, line width=0.95pt] (5.575, 6.54) -- (5.575, 7.98);
+  \draw[redExcluded, line width=0.75pt] (2.65, 7.76) -- (2.65, 8.04);
+  \draw[redExcluded, line width=0.75pt] (5.575, 7.76) -- (5.575, 8.04);
+  \draw[<->, redExcluded, line width=0.85pt] (2.67, 7.92) -- (5.555, 7.92);
+  \node[anchor=west, font=\scriptsize, text=redExcluded] at (2.60, 8.32)
+    {marker threshold width $\tfrac{3}{2}B = w_{\markw} - a_* + \epsilon$ (from $-B$ to $+B/2$, $\epsilon = B/2$)};
+
+  \draw[->, inkDark, line width=0.6pt] (1.80, 6.54) -- (13.35, 6.54) node[right, font=\scriptsize] {band coord.};
+  \foreach \u/\lab in {-1/{$-B$}, 0/{$0$}, 1/{$B$}, 2/{$2B$}, 3/{$3B$}, 4/{$4B$}} {
+    \pgfmathsetmacro{\xx}{4.60 + 1.95*\u}
+    \draw[inkDark, line width=0.5pt] (\xx, 6.46) -- (\xx, 6.62);
+    \node[below, font=\scriptsize, text=inkDark] at (\xx, 6.43) {\lab};
+  }
+  \node[below, font=\tiny, text=redExcluded] at (5.575, 6.44) {$\tfrac{B}{2}$};
+
+  \node[font=\scriptsize, text=inkMuted] at (3.625, 7.20) {cold ($<0$)};
+  \node[font=\scriptsize, text=greenProved, align=center] at (9.15, 7.20)
+    {unit marker $\one_{[-B,4B]}$\\[1pt]$\size = 8B < 10B = s(A_1)$};
+
+  \node[anchor=west, font=\scriptsize\bfseries, text=inkDark] at (0.35, 5.65)
+    {(b) Consecutive determinant vanishing ($B = 1$): $2$-adic lower bound $5n$ vs.\ Archimedean ceiling};
+
+  \begin{scope}[shift={(1.55, 0.72)}]
+    \fill[greenProvedFill!55] (3.10, 0.9775) -- (9.30, 2.3575) -- (9.30, 3.450) -- (3.10, 1.150) -- cycle;
+    \fill[redExcludedFill!45] (0.00, 0.000)  -- (9.30, 0.000)  -- (9.30, 2.3575) -- (0.00, 0.2875) -- cycle;
+
+    \draw[->, inkDark, line width=0.7pt] (0,0) -- (9.70, 0) node[right, font=\scriptsize] {$n$};
+    \draw[->, inkDark, line width=0.7pt] (0,0) -- (0, 3.95) node[above, font=\scriptsize] {$\log_2(\cdot)$ ($B=1$)};
+
+    \foreach \nn in {1,2,3,4,5,6} {
+      \pgfmathsetmacro{\xx}{1.55*\nn}
+      \draw[inkDark, line width=0.5pt] (\xx, -0.07) -- (\xx, 0.07);
+      \node[below, font=\scriptsize, text=inkDark] at (\xx, -0.08) {$\nn$};
+    }
+    \foreach \yy in {5,10,15,20,25,30} {
+      \pgfmathsetmacro{\yval}{0.115*\yy}
+      \draw[inkDark, line width=0.5pt] (-0.08, \yval) -- (0.08, \yval);
+      \node[left, font=\scriptsize, text=inkDark] at (-0.10, \yval) {$\yy$};
+    }
+
+    \draw[grayOpenEdge, dashed, line width=0.65pt] (3.10, 0) -- (3.10, 3.12);
+    \node[anchor=east, font=\scriptsize, text=inkDark] at (3.00, 2.95) {$n \ge 2$: $\Delta_n = 0$};
+
+    \draw[greenProved, line width=1.6pt] (0.00, 0.000) -- (9.30, 3.450);
+    \draw[redExcluded, dashed, dash pattern=on 5pt off 2.5pt, line width=1.6pt] (0.00, 0.2875) -- (9.30, 2.3575);
+
+    \filldraw[fill=white, draw=inkDark, line width=0.85pt] (1.9375, 0.71875) circle (2.8pt);
+    \draw[inkMuted, line width=0.5pt] (1.84, 0.84) -- (1.42, 1.38);
+    \node[anchor=south east, font=\scriptsize, text=inkDark, inner sep=1pt] at (1.58, 1.38) {$n = \tfrac{5}{4}$};
+
+    \node[anchor=west, font=\scriptsize\bfseries, text=greenProved, align=left] at (9.48, 3.42)
+      {$\ord_2(\Delta_n) \ge 5Bn$\\[-1pt]{\scriptsize (solid: $2$-adic bound)}};
+    \node[anchor=west, font=\scriptsize\bfseries, text=redExcluded, align=left] at (9.48, 2.18)
+      {$\log_2|\Delta_n| < 3Bn + \tfrac{3}{2}B + 1$\\[-1pt]{\scriptsize (dashed: Archimedean)}};
+
+    \draw[<->, greenProved, line width=0.9pt] (7.75, 2.04) -- (7.75, 2.84);
+    \node[anchor=west, font=\tiny\bfseries, text=greenProved] at (7.86, 2.44) {$\mathrm{gap} > 0$};
+
+    \node[font=\scriptsize\bfseries, text=greenProved, fill=white, draw=greenPrior, line width=0.5pt,
+          rounded corners=2pt, inner sep=2.5pt, align=center] at (5.35, 3.85)
+      {For $n \ge 2$: $\mathrm{gap} = 2Bn - \tfrac{3}{2}B - 1 > 0 \;\implies\; \Delta_n = 0$\\[-0.5pt]{\scriptsize $\implies\; \ord_2(a + b\alpha) \ge \tfrac{7}{2}Bn \to \infty \;\implies\; \alpha \in \QQ$}};
+
+    \node[font=\scriptsize, text=redExcluded] at (6.05, 0.78) {Archimedean ceiling region ($B=1$)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Quantitative mechanism of the short-graph marker rationality proof (Theorem~\ref{thm:dyadic-rat}). \emph{Panel~(a):} On $[-B, 4B]$ with scale $\kappa = 2^n$, the unit marker $\one_{[-B,4B]}$ has size $8B < 10B = s(A_1)$ (not hot), forcing a short relation $a_n + b_n\alpha \equiv 0 \pmod{2^{5Bn}}$ below threshold width $w_{\markw} - a_* + \epsilon = \tfrac{3}{2}B$ (i.e., $\max(|a_n|,|b_n|) < 2^{3Bn/2}$) by \cite[Proposition~11.2(v)]{Z}. \emph{Panel~(b):} Plotted at $B = 1$, for every $n \ge \max(n_0, 2)$ and $B \ge 1$, the $2$-adic lower bound $\ord_2(\Delta_n) \ge 5Bn$ (solid green) exceeds the Archimedean upper bound $\log_2|\Delta_n| < 3Bn + \tfrac{3}{2}B + 1$ (dashed red), forcing $\Delta_n = a_n b_{n+1} - a_{n+1} b_n = 0$, collinearity $(a_n,b_n) = g_n(a,b)$, and $\ord_2(a + b\alpha) \ge \tfrac{7}{2}Bn \to \infty$, so $\alpha = -a/b \in \QQ$.}
+\label{fig:short-graph}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dyadic-rat}]
+\emph{Dyadic Hodge invariance and $2$-adic integrality.}
+If $2p > 2\dim Y$, then $V_1 = V_2 = 0$ and the claim is trivial. If $p = 0$, we enlarge $F$ so that $H^0(Y)$ splits into a direct sum of unit objects (one per connected component), where the claim holds directly. Assume now that $0 < 2p \le 2\dim Y$.
+
+After a finite extension of $F$, we apply \cite[Lemma~8.1]{M} to embed $V = H^{2p}(Y)(p)$ into a Tate twist of top cohomology of a smooth affine variety. We thus view $V$ as a path-geometric (PG) system \cite[Definition~6.7]{Z} over the geometric point with arithmetic model over $F$ (a geometric variation carrying Betti, de~Rham, and $2$-adic realizations). We enlarge $F$ once more inside $k$ to trivialize the torsion-free integral lattice modulo~$4$, so we have the mod-$4$ arithmetic level of \cite[\S\S7.6, 15.2]{Z} at both embeddings. By \cite[Theorem~15.3]{Z}, the Zariski closure of the $\Gal(k/F)$-image in $\GL(H^{2p}_{\et}(Y_k, \QQ_2(p)))$ equals both
+\[
+  \comp_{Y_1, 2}\bigl(\MT(V_1)_{\QQ_2}\bigr)
+  \qquad\text{and}\qquad
+  \comp_{Y_2, 2}\bigl(\MT(V_2)_{\QQ_2}\bigr).
+\]
+Since $v \in \Hdg^p(Y_1, \ZZ)$, the group $\MT(V_1)$ fixes $v$, and hence $\Gal(k/F)$ fixes $v_{\et} = \comp_{Y_1, 2}(v)$. Since both $\comp_{Y_1, 2}$ and $\comp_{Y_2, 2}$ are integral isomorphisms on torsion-free $\ZZ_2$-lattices, we have
+\[
+  w \;=\; \tau_2(v) \;=\; \comp_{Y_2, 2}^{-1}(v_{\et}) \;\in\; \Lambda_2 \otimes_{\ZZ} \ZZ_2.
+\]
+Since $\Gal(k/F)$ fixes $v_{\et}$, its Zariski closure $\MT(V_2)_{\QQ_2}$ fixes $w$. Taking invariants commutes with flat base change $\QQ \hookrightarrow \QQ_2$, so we obtain
+\[
+  w \;\in\; \bigl(V_2^{\MT(V_2)}\bigr) \otimes_{\QQ} \QQ_2 \;=\; \Hdg^p(Y_2) \otimes_{\QQ} \QQ_2.
+\]
+At $\iota_2$, the $\Gal(k/F)$-image already lies inside $\MT(V_2)_{\QQ_2}$, so it fixes $\comp_{Y_2, 2}(\Hdg^p(Y_2))$ without any further extension of $F$.
+
+\emph{Separation by integral Hodge functionals.}
+Pick an ample line bundle on $Y/F$ with hyperplane class $L \in H^2_B(Y_2, \QQ)(1)$. On each connected component of $Y_2$ of dimension $d_Y$, the Lefschetz primitive decomposition $V_2 = \bigoplus_{t = \max(0, 2p - d_Y)}^{p} L^t V_{2, \prim}^{2p - 2t}$ gives the sign-twisted Lefschetz polarization
+\[
+  Q(x, y) \;:=\; (-1)^p \sum_{t = \max(0, 2p - d_Y)}^{p} (-1)^t \tr_{Y_2}\bigl(L^{d_Y - 2p + 2t} \cup x_{\prim, t} \cup y_{\prim, t}\bigr) \;\in\; \QQ,
+\]
+summed orthogonally over components. By the Hodge--Riemann bilinear relations, $Q(x, x) > 0$ for every nonzero $x \in \Hdg^p(Y_2)$; scaling $Q$ by a positive integer ensures $Q(\Lambda_2, \Lambda_2) \subseteq \ZZ$.
+
+Let $h_1, \dots, h_m$ be a $\ZZ$-basis of the saturated lattice $\Hdg^p(Y_2, \ZZ) = \Lambda_2 \cap \Hdg^p(Y_2)$. If $m = 0$, then $w = 0$ directly; otherwise, we define integral Hodge functionals $\ell_r : \Lambda_2 \to \ZZ$ by $\ell_r(x) := Q(h_r, x)$ for $1 \le r \le m$, so each $\ell_r : V_2 \to \QQ(0)$ preserves $F^\bullet$ and sends $\Lambda_2$ into $\ZZ$. We write $w = \sum_{r=1}^m \lambda_r h_r$ with $\lambda_r \in \QQ_2$. Since the positive-definite Gram matrix $G = (Q(h_r, h_s))_{1 \le r, s \le m} \in \Mat_{m \times m}(\ZZ)$ is invertible over $\QQ$, we have
+\[
+  (\lambda_1, \dots, \lambda_m)^{\mathsf{T}} \;=\; G^{-1}\bigl(\ell_1(w), \dots, \ell_m(w)\bigr)^{\mathsf{T}}.
+\]
+To prove $w \in \Hdg^p(Y_2)$, it suffices to show that $\alpha := \ell(w) \in \ZZ_2$ is rational for every integral Hodge functional $\ell : \Lambda_2 \to \ZZ$.
+
+\emph{Short-graph marker test and consecutive determinants.}
+We fix an integral Hodge functional $\ell : \Lambda_2 \to \ZZ$ and set $\alpha := \ell(w) \in \ZZ_2$. We choose a standard integer $B \ge \max(1, b_0)$ above the band threshold $b_0$ of \cite[Proposition~11.2]{Z} for $\one, V_1, V_2$. We claim that for every sufficiently large integer $n$, there exists a nonzero pair $(a_n, b_n) \in \ZZ^2$ satisfying
+\[
+  \max(|a_n|, |b_n|) < 2^{3Bn/2},
+  \qquad
+  a_n + b_n \alpha \equiv 0 \pmod{2^{5Bn}}.
+\]
+
+The mechanism behind the next step is Fourier-analytic. If $\alpha$ admitted no short linear relation modulo $2^{5Bn}$, then every nonzero character vanishing on the graph subgroup $H = \{(x, \alpha x)\}$ would have large norm, so $H$ would look equidistributed and its quotient residue would be ``hot'' of full size $10B$. Yet we can apply a shear map $\Psi$ to identify that quotient with $\one_{[-B, 4B]}$, whose size is only $8B < 10B$.
+
+Suppose for contradiction that an increasing sequence $(n_t)_{t \ge 1}$ admits no such pair. We pass to the nonstandard enlargement of \cite[\S\S7, 11]{Z}, pick by transfer an infinite integer $n$ in the enlarged bad-index set, and read $\alpha \in \ZZ_2$ modulo $2^{5Bn}$. We set $\kappa := 2^n$, $N := 1$ (so $\rho = n\log 2$), and $[a_*, b_*] := [-B, 4B]$. Each real wire of $\ZZ$ on $[-B, 4B]$ is $2^{-4Bn}\ZZ/2^{Bn}\ZZ \simeq \ZZ/2^{5Bn}\ZZ$, so the complex wire is $A_1 := (\ZZ/2^{5Bn}\ZZ)^{\oplus 2}$ of full hot size $s(A_1) = 10B$.
+
+We equip $\one$ and $V = H^{2p}(Y)(p)$ with ordinary Hodge filtrations in both active and dormant slots, and we fix Hodge gauges on $\one, V_1, V_2$. At $\iota_1$, the integral map $\phi_1 : \ZZ \to \Lambda_1$ ($1 \mapsto v$) respects both Hodge flags with $O(1)$ norm, so by \cite[Proposition~11.2(ii)]{Z} we know $\phi_1$ is an arrow $\one_{[-B, 4B]} \to (V_1)_{[-B, 4B]}$. Since $\Gal(k/F)$ fixes $v_{\et}$ and $w \in \Lambda_2 \otimes \ZZ_2$, the finite wire map $f : 1 \mapsto v_{\et} \pmod{2^{5Bn}}$ evaluates to $1 \mapsto v \pmod{2^{5Bn}}$ at $\iota_1$ and to $1 \mapsto w \pmod{2^{5Bn}}$ at $\iota_2$. As we verify in Appendix~\ref{subsec:app-spec-proof}, we may apply Theorem~\ref{thm:two-emb} to the arrow test \eqref{eq:Z11.1} for $f$ on $[-B, 4B]$ without assuming a rational Betti presentation of $w$ at $\iota_2$. We obtain simultaneous backgrounds at $\iota_1, \iota_2$ where $1 \mapsto w \pmod{2^{5Bn}}$ is an arrow $\one_{[-B, 4B]} \to (V_2)_{[-B, 4B]}$.
+
+Since $\ell : \Lambda_2 \to \ZZ$ preserves both Hodge flags and has $O(1)$ norm, by \cite[Proposition~11.2(ii)]{Z} it is an arrow $(V_2)_{[-B, 4B]} \to \one_{[-B, 4B]}$. Composing arrows (\cite[Proposition~11.1(i)]{Z}), we obtain an arrow
+\[
+  M_\alpha : \one_{[-B, 4B]} \;\longrightarrow\; \one_{[-B, 4B]}
+\]
+given by multiplication by $\alpha = \ell(w) \in \ZZ_2$ on both real copies of $A_1$. We form the orthogonal direct sum $\one_{[-B, 4B]} \oplus \one_{[-B, 4B]}$ on wire $A_1 \oplus A_1$. By the matrix rules of \cite[Proposition~11.1(i)]{Z}, the shear map and its inverse
+\[
+  \Psi := \begin{pmatrix} 1 & 0 \\ M_\alpha & 1 \end{pmatrix},
+  \qquad
+  \Psi^{-1} = \begin{pmatrix} 1 & 0 \\ -M_\alpha & 1 \end{pmatrix}
+\]
+are arrows on $\one_{[-B, 4B]} \oplus \one_{[-B, 4B]}$, so $\Psi$ identifies $\one_{[-B, 4B]} \oplus \one_{[-B, 4B]}$ with its transport along $\Psi$. Since $\Psi$ maps $A_1 \oplus 0$ onto the graph subgroup
+\[
+  H := \bigl\{(x, \alpha x) : x \in A_1\bigr\} \;\subset\; A_1 \oplus A_1,
+\]
+the quotient residue modulo $H$ equals the quotient residue modulo $A_1 \oplus 0$, namely $\one_{[-B, 4B]}$. On the unit lattice ($n_\Lambda = 1$, $h(F) = h(G) = 0$, $\covol(\ZZ) = 1$, $4B \ge b_0$), we compute from \eqref{eq:Z11.4} that
+\[
+  \size(\one_{[-B, 4B]}) \;=\; 2 \cdot 4B \;=\; 8B \;<\; 10B \;=\; s(A_1),
+\]
+so this quotient residue is not hot.
+
+On the other hand, a character $(\xi_1, \xi_2; \xi'_1, \xi'_2) \in (A_1 \oplus A_1)^\vee \simeq (\ZZ/2^{5Bn}\ZZ)^4$ vanishes on $H$ if and only if
+\[
+  \xi_1 + \alpha \xi_2 \equiv 0 \pmod{2^{5Bn}},
+  \qquad
+  \xi'_1 + \alpha \xi'_2 \equiv 0 \pmod{2^{5Bn}}.
+\]
+For any nonzero character vanishing on $H$, at least one real pair $(\xi_1, \xi_2)$ or $(\xi'_1, \xi'_2)$ is nonzero modulo $2^{5Bn}$. Because $n$ lies in the bad-index set, its shortest integer representative in $(-2^{5Bn-1}, 2^{5Bn-1}]$ has sup norm at least
+\[
+  2^{3Bn/2} \;=\; \kappa^{0 - (-B) + B/2} \;=\; \kappa^{w_{\markw} - a_* + \epsilon}
+\]
+with $w_{\markw} = 0$, $a_* = -B$, and $\epsilon = B/2 > 0$. By the marker test \cite[Proposition~11.2(v)]{Z} (via \cite[Lemma~12.8]{Z} with $L_i = \kappa^{B + o(1)}$ and $M = 1$), the quotient residue modulo $H$ is hot, contradicting $\size(\one_{[-B, 4B]}) = 8B < 10B$. Thus short pairs $(a_n, b_n)$ exist for all ordinary integers $n \ge n_0$.
+
+For each $n \ge n_0$, we pick a nonzero pair $(a_n, b_n) \in \ZZ^2$ with $\max(|a_n|, |b_n|) < 2^{3Bn/2}$ and $a_n + b_n \alpha \equiv 0 \pmod{2^{5Bn}}$. We set $\Delta_n := a_n b_{n+1} - a_{n+1} b_n \in \ZZ$. Then we have
+\[
+  \Delta_n \;=\; (a_n + b_n \alpha) b_{n+1} - (a_{n+1} + b_{n+1} \alpha) b_n \;\equiv\; 0 \pmod{2^{5Bn}},
+\]
+and by the triangle inequality,
+\[
+  |\Delta_n| \;\le\; |a_n||b_{n+1}| + |a_{n+1}||b_n| \;<\; 2 \cdot 2^{3Bn/2} \cdot 2^{3B(n+1)/2} \;=\; 2^{3Bn + 3B/2 + 1}.
+\]
+For every $n \ge \max(n_0, 2)$ and $B \ge 1$, we see that
+\[
+  5Bn - \Bigl(3Bn + \frac{3B}{2} + 1\Bigr) \;=\; 2Bn - \frac{3B}{2} - 1 \;\ge\; \frac{5B}{2} - 1 \;>\; 0.
+\]
+Since $2^{5Bn} \mid \Delta_n$, we must have $\Delta_n = 0$, so all pairs $(a_n, b_n)$ for $n \ge \max(n_0, 2)$ are collinear in $\QQ^2$. We also have $b_n \neq 0$, since $b_n = 0$ would imply $2^{5Bn} \mid a_n$ with $0 < |a_n| < 2^{3Bn/2}$, which is impossible. We divide by $\gcd(a_n, b_n)$ to obtain a single primitive pair $(a, b) \in \ZZ^2$ with $b > 0$ and integers $g_n$ obeying $(a_n, b_n) = g_n(a, b)$ and $0 < |g_n| \le |b_n| < 2^{3Bn/2}$ for all $n \ge \max(n_0, 2)$. Since $\ord_2(g_n) < 3Bn/2$ and $2^{5Bn} \mid g_n(a + b\alpha)$, we obtain
+\[
+  \ord_2(a + b\alpha) \;\ge\; 5Bn - \frac{3Bn}{2} \;=\; \frac{7Bn}{2} \;\longrightarrow\; \infty
+  \qquad (n \to \infty).
+\]
+Thus $a + b\alpha = 0$ in $\ZZ_2$, so $\alpha = -a/b \in \QQ$. From the Gram-matrix reduction above, we conclude that $w \in \Hdg^p(Y_2)$.
+\end{proof}
+
+\section{Active-Flag Comparison and Proofs of \texorpdfstring{Theorems~\ref{thm:abs-hodge}--\ref{thm:mt-conj}}{Theorems 1.1--1.4}}\label{sec:main-proofs}
+
+\subsection{Paired Flag Generation and De~Rham Matching}\label{subsec:dr-match}
+
+By Theorem~\ref{thm:dyadic-rat}, we know that $w = \tau_2(v)$ lies in $\Hdg^p(Y_2)$, yet we still need to identify its de~Rham image $c_2(w)$ with $\sigma u$, where $u := c_1(v)$. Since the ordinary Hodge filtration gives jump index~$0$ to every class in $\Hdg^p(Y_2)$, ordinary Hodge measurements cannot separate $c_2(w) = \sigma u$ from any other rational Hodge class. We therefore pass to $W := V \oplus \one$ and introduce an auxiliary algebraic \emph{active filtration} that isolates the line $F \cdot (u, 1) \subset V_{\dR} \oplus F$ simultaneously at $\iota_1$ and $\iota_2$. On the saturated rational graph line $L_2 = \QQ(w, 1) \subset V_2 \oplus \QQ$, this active flag has jump index~$1$ if and only if $c_2(w) = \sigma u$; we thus get a strict gap $+2\eta_1 > 0$ in residue size whenever $c_2(w) \neq \sigma u$.
+
+Since Theorem~\ref{thm:two-emb} transports only algebraically generated geometric filtrations, we cannot simply prescribe the line $F \cdot (u, 1)$ by fiat. In Proposition~\ref{prop:paired-flags}, we construct any algebraic de~Rham filtration simultaneously at $\iota_1$ and $\iota_2$, without identifying $V_1$ and $V_2$, by deforming along algebraic arcs with Griffiths transversality and a rational Kummer splitting at $\zeta = -1$. We give the complete proof in Appendix~\ref{app:paired-flags}.
+
+\begin{proposition}[Paired Flag Generation]\label{prop:paired-flags}
+Let $D$ be an object in the paired two-embedding geometric category over $k = \overline{\QQ}$ of Appendix~\ref{subsec:app-cat} \textup{(}built by finite sums, tensor products, Tate twists, and subquotients from smooth affine cohomology generators $H^m(U)(j)$ with compatible rational mixed Hodge structures at $\bar{\iota}_1, \bar{\iota}_2$ and a common $2$-adic \'etale space, without identifying the two rational Betti spaces\textup{)}. Then every decreasing, finite, exhaustive, separated integer flag on $D_{\dR}$ over $k$ is generated at $s = 0$ by a single finite algebraic diagram of horizontally transported arc flags, Laurent sums and subquotients, one specialization at $s = 0$, and central sums and subquotients in this paired category. Thus, for a flag defined over $F \supset K_0$, a single finite extension $F'/F$ supports a diagram producing the prescribed flag at $\iota_1$ and its coefficient conjugate at $\iota_2$.
+\end{proposition}
+
+\begin{theorem}[De~Rham Comparison Equality at the Conjugate Embedding]\label{thm:dr-match}
+Retain the notation and hypotheses of Theorem~\ref{thm:dyadic-rat}, with $v \in \Hdg^p(Y_1, \ZZ)$ and $w = \tau_2(v) \in \Hdg^p(Y_2) \cap (\Lambda_2 \otimes_{\ZZ} \ZZ_2)$. Then $u := c_1(v)$ lies in $V_{\dR}(\overline{\QQ})$. Enlarging $F$ finitely so that $u \in V_{\dR}(F)$ and writing $\sigma u := u \otimes_{F, \iota_2} 1 \in V_{\dR} \otimes_{F, \iota_2} \CC$, we have
+\[
+  c_2(w) \;=\; \sigma u.
+\]
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dr-match}]
+If $v = 0$, then $w = 0$ and $u = 0$, and the identity holds trivially. Assume $v \neq 0$, so $u \neq 0$ and $w \neq 0$.
+
+\emph{Algebraicity of $u = c_1(v)$.}
+Since $V = H^{2p}(Y)(p)$ is a PG system over the geometric point with arithmetic model over $F$ and $v \in \Lambda_1$ has fixed $O(1)$ norm in a Betti basis, \cite[Theorem~15.5]{Z} (quoted in Appendix~\ref{subsec:app-Z-summary}) implies that $u = c_1(v)$ has algebraic coordinates in a de~Rham basis of $V_{\dR}(F)$. Enlarging $F$ finitely inside $k$, we obtain $u \in V_{\dR}(F)$, while $\Gal(k/F)$ still fixes $v_{\et}$.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, >=Stealth, font=\small]
+  \draw[rounded corners=3.5pt, draw=grayOpenEdge, line width=0.55pt]
+    (0.0, 0.0) rectangle (15.8, 4.95);
+
+  \draw[grayOpenEdge, dashed, line width=0.8pt] (8.45, 0.78) -- (8.45, 4.45);
+  \node[below, font=\scriptsize, text=inkMuted] at (8.45, 0.72) {$2B_0$ (dormant $h(G)=0$, covol.\ $= o(1)$)};
+
+  \node[anchor=east, align=right, font=\scriptsize, text=inkDark] at (4.30, 3.80)
+    {\textbf{At $\iota_1$:} $\Lambda_{L_1} = \ZZ(v,1)$\\[-0.5pt]{\scriptsize $L_{1,\CC} = F_1^1 = \CC(v,1)$}};
+  \fill[greenPriorFill] (4.45, 3.44) rectangle (8.45, 4.16);
+  \fill[greenProved] (8.45, 3.44) rectangle (12.25, 4.16);
+  \draw[inkDark, line width=0.6pt] (4.45, 3.44) rectangle (12.25, 4.16);
+  \node[font=\scriptsize, text=greenProved] at (6.45, 3.80) {$2B_0$};
+  \node[font=\scriptsize\bfseries, text=white] at (10.35, 3.80) {$+\,2\eta_1 > 0$};
+  \node[anchor=west, font=\scriptsize\bfseries, text=greenProved] at (12.40, 3.80) {$\size = 2B_0 + 2\eta_1$};
+
+  \node[anchor=east, align=right, font=\scriptsize, text=inkDark] at (4.30, 2.55)
+    {\textbf{At $\iota_2$ if $c_2(w) \neq \sigma u$:}\\[-0.5pt]{\scriptsize $\Lambda_{L_2} = \ZZ(\widetilde{w}, d)$, $d$ odd}};
+  \fill[greenPriorFill] (4.45, 2.19) rectangle (8.45, 2.91);
+  \draw[inkDark, line width=0.6pt] (4.45, 2.19) rectangle (8.45, 2.91);
+  \fill[redExcludedFill!55] (8.45, 2.19) rectangle (12.25, 2.91);
+  \fill[pattern=north east lines, pattern color=redExcluded!50] (8.45, 2.19) rectangle (12.25, 2.91);
+  \draw[redExcluded, dashed, line width=0.85pt] (8.45, 2.19) rectangle (12.25, 2.91);
+  \node[font=\scriptsize, text=greenProved] at (6.45, 2.55) {$2B_0$ ($h(F_2|_{L_2}) = 0$)};
+  \node[font=\scriptsize\bfseries, text=redExcluded, fill=white, fill opacity=0.92, text opacity=1,
+        inner sep=1.8pt, rounded corners=1.5pt, align=center] at (10.35, 2.55)
+    {deficit $2\eta_1 > 0$\\[-1pt](excluded)};
+
+  \node[anchor=east, align=right, font=\scriptsize, text=inkDark] at (4.30, 1.30)
+    {\textbf{At $\iota_2$ when $c_2(w) = \sigma u$:}\\[-0.5pt]{\scriptsize $(w,1) \in F_2^1$ ($h(F_2|_{L_2})=1$)}};
+  \fill[greenPriorFill] (4.45, 0.94) rectangle (8.45, 1.66);
+  \fill[greenProved] (8.45, 0.94) rectangle (12.25, 1.66);
+  \draw[inkDark, line width=0.7pt] (4.45, 0.94) rectangle (12.25, 1.66);
+  \node[font=\scriptsize, text=greenProved] at (6.45, 1.30) {$2B_0$};
+  \node[font=\scriptsize\bfseries, text=white] at (10.35, 1.30) {$+\,2\eta_2 > 0$};
+  \node[anchor=west, font=\scriptsize\bfseries, text=greenProved] at (12.40, 1.30) {$\Rightarrow\; c_2(w) = \sigma u$};
+
+  \draw[greenProved, line width=1.15pt] (12.25, 0.82) -- (12.25, 4.35);
+  \node[above, font=\scriptsize\bfseries, text=greenProved] at (12.25, 4.36) {Equal residue size (Thm.~\ref{thm:two-emb})};
+\end{tikzpicture}
+\caption{Active-flag subgroup residue test on the saturated rational graph line $L_j \subset W_j = V_j \oplus \QQ$ over $[-B_0, B_0]$ (Theorem~\ref{thm:dr-match}). Because $d \in \ZZ_2^\times$ is odd, $\Lambda_{L_1} = \ZZ(v,1)$ and $\Lambda_{L_2} = \ZZ(\widetilde{w}, d)$ define the identical $2$-adic wire subgroup $A_L$, and the odd denominator adds only $O(1)/(n\log 2) = o(1)$ to covolume. Theorem~\ref{thm:two-emb} gives $2B_0 + 2\eta_1 = 2B_0 + 2\eta_2 \cdot \one_{c_2(w) = \sigma u}$; since $\eta_1 \ge 1 - \st\beta > 0$, the zero-jump branch (hatched red) is excluded and $c_2(w) = \sigma u$ follows without assuming $\eta_1 = \eta_2$.}
+\label{fig:active-flag}
+\end{figure}
+
+\emph{Saturated rational graph line and odd-denominator check.}
+Set $W := V \oplus \one$ over $F$, with Betti lattices $\Lambda_{W, j} := \Lambda_j \oplus \ZZ$ ($j = 1, 2$) and de~Rham space $W_{\dR} := V_{\dR} \oplus F$. At $\iota_1$, define
+\[
+  L_1 := \QQ \cdot (v, 1) \;\subset\; V_1 \oplus \QQ.
+\]
+Since the second coordinate is~$1$, we have $\Lambda_{L_1} := L_1 \cap \Lambda_{W, 1} = \ZZ(v, 1)$.
+
+At $\iota_2$, Theorem~\ref{thm:dyadic-rat} already gives $w \in \Hdg^p(Y_2) \cap (\Lambda_2 \otimes_{\ZZ} \ZZ_2)$. Let $d > 0$ be the least integer with $\widetilde{w} := d w \in \Lambda_2$. Since $w \in \Lambda_2 \otimes_{\ZZ} \ZZ_2$, we have $\ord_2(d) = 0$, so $d \in \ZZ_2^\times$ is odd. Set
+\[
+  L_2 := \QQ \cdot (w, 1) = \QQ \cdot (\widetilde{w}, d) \;\subset\; V_2 \oplus \QQ.
+\]
+By minimality of $d$, the vector $(\widetilde{w}, d)$ is primitive in $\Lambda_{W, 2} = \Lambda_2 \oplus \ZZ$, so $\Lambda_{L_2} := L_2 \cap \Lambda_{W, 2} = \ZZ(\widetilde{w}, d)$. Applying $\comp_{Y_j, 2} \oplus \id$ and using $d \in \ZZ_2^\times$, we obtain
+\[
+  (\comp_{Y_1, 2} \oplus \id)(\Lambda_{L_1} \otimes \ZZ_2)
+  \;=\; \ZZ_2 \cdot (v_{\et}, 1)
+  \;=\; d \cdot \ZZ_2 \cdot (v_{\et}, 1)
+  \;=\; (\comp_{Y_2, 2} \oplus \id)(\Lambda_{L_2} \otimes \ZZ_2).
+\]
+Thus $L_1$ and $L_2$ are fixed rational Betti lines at $\iota_1$ and $\iota_2$. On every band $[-B_0, B_0]$, their saturated lattices define the identical $\Gal(k/F)$-invariant arithmetic wire $A_L \subset A_W$.
+
+\emph{Active-flag residue comparison.}
+Equip $W_{\dR} = V_{\dR} \oplus F$ with the algebraic active filtration
+\[
+  P^0_{\dR} := W_{\dR}, \qquad P^1_{\dR} := F \cdot (u, 1), \qquad P^2_{\dR} := 0.
+\]
+By Proposition~\ref{prop:paired-flags} (proved in Appendix~\ref{app:paired-flags} with no input from $L_1$ or $L_2$), we obtain a finite extension $F'/F$ over $K_0 = \QQ(i)$ and a single finite algebraic diagram generating $P^\bullet_{\dR}$ at the center at both $\iota_1$ and $\iota_2$. Under comparison, we obtain
+\[
+  F_1^0 = W_{1, \CC}, \quad F_1^1 = \CC \cdot (c_1^{-1}(u), 1) = \CC \cdot (v, 1) = L_{1, \CC}, \quad F_1^2 = 0,
+\]
+and
+\[
+  F_2^0 = W_{2, \CC}, \quad F_2^1 = \CC \cdot (c_2^{-1}(\sigma u), 1), \quad F_2^2 = 0,
+\]
+while $G_1, G_2$ remain the ordinary weight-zero Hodge filtrations on $W_1, W_2$.
+
+Fix weight-zero Hodge gauges $g_1, g_2$ on $W_1, W_2$, scale $\kappa = 2^n$, and a standard band $[-B_0, B_0]$ above the threshold of \cite[Proposition~11.2]{Z} for $W_1, W_2, L_1, L_2$. As verified in Appendix~\ref{subsec:app-spec-proof}, since both $L_1$ and $L_2$ are already fixed rational lines, the residue rule \cite[Proposition~11.2(iii)]{Z} and Theorem~\ref{thm:two-emb} apply to the subgroup wire $A_L$ on $[-B_0, B_0]$ unconditionally in both cases $c_2(w) = \sigma u$ and $c_2(w) \neq \sigma u$. We compute both residue sizes from \eqref{eq:Z11.4} with $n_L = 1$ (Figure~\ref{fig:active-flag}):
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item At $\iota_1$, both $v$ and $1$ are weight-zero Hodge classes, so $h(G_1|_{L_1}) = 0$. For the active flag, $F_1^1 \cap L_{1, \CC} = L_{1, \CC}$ and $F_1^2 = 0$, giving $h(F_1|_{L_1}) = 1$. Since $\covol(\Lambda_{L_1}) = \|(v, 1)\|_{g_1} > 0$ is independent of $n$, we have $(\log \covol(\Lambda_{L_1}))/(n \log 2) = o(1)$. From \eqref{eq:Z11.4}, we obtain
+\[
+  \size\bigl(\Res_{L_1}(W_1)\bigr) \;=\; 2\bigl(B_0 + \eta_1 \cdot 1 + (1 - \eta_1) \cdot 0\bigr) \;=\; 2B_0 + 2\eta_1.
+\]
+\item At $\iota_2$, Theorem~\ref{thm:dyadic-rat} gives $w \in \Hdg^p(Y_2)$, so $h(G_2|_{L_2}) = 0$, and the fixed covolume $\covol(\Lambda_{L_2}) = \|(\widetilde{w}, d)\|_{g_2} > 0$ satisfies $(\log \covol(\Lambda_{L_2}))/(n \log 2) = o(1)$. Comparing second coordinates in $F_2^1 = \CC(c_2^{-1}(\sigma u), 1)$, we see that
+\[
+  (w, 1) \in F_2^1 \;\Longleftrightarrow\; c_2(w) = \sigma u.
+\]
+Thus $h(F_2|_{L_2}) = \one_{c_2(w) = \sigma u}$, and \eqref{eq:Z11.4} gives
+\[
+  \size\bigl(\Res_{L_2}(W_2)\bigr) \;=\; 2B_0 + 2\eta_2 \cdot \one_{c_2(w) = \sigma u}.
+\]
+\end{enumerate}
+
+Applying Theorem~\ref{thm:two-emb} to the subgroup-residue test along $A_L$ on $[-B_0, B_0]$, we equate the two sizes:
+\[
+  2B_0 + 2\eta_1 \;=\; 2B_0 + 2\eta_2 \cdot \one_{c_2(w) = \sigma u}.
+\]
+Since $\eta_1 \ge 1 - \st\beta > 0$, the left-hand side exceeds $2B_0$. Hence $\one_{c_2(w) = \sigma u} = 1$, giving $c_2(w) = \sigma u$ with no prior assumption that $\eta_1 = \eta_2$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:abs-hodge}}{Theorem 1.1}}\label{subsec:proof-thm1}
+
+\begin{proof}[Proof of Theorem~\ref{thm:abs-hodge}]
+By Propositions~\ref{prop:red-nf} and~\ref{prop:complex-conj}, it suffices to prove assertions~\textup{(1)} and~\textup{(2)} for a smooth projective variety $Y$ over a finite Galois number field $E \subset \CC$ containing $K_0 = \QQ(i)$, a class $w_0 \in \Hdg^p(Y_{\iota_1})$ (with $\iota_1 : E \hookrightarrow \CC$ the inclusion), and $\sigma \in \Aut(\CC/K_0)$.
+
+Pick an integer $N_0 > 0$ so that $N_0 w_0 \in \Lambda_1 = H^{2p}_B(Y_{\iota_1}, \ZZ)(p)/\tors$. Enlarge $E$ to a finite extension $F \subset k$ as in Theorems~\ref{thm:dyadic-rat} and~\ref{thm:dr-match}, restricting $\bar{\iota}_1 = \id|_k$ and $\bar{\iota}_2 = \sigma|_k$ to $F$. Applying Theorems~\ref{thm:dyadic-rat} and~\ref{thm:dr-match} to $N_0 w_0 \in \Hdg^p(Y_1, \ZZ)$, we obtain a class $\tau_2(N_0 w_0) \in \Hdg^p(Y_2)$ obeying
+\[
+  c_2\bigl(\tau_2(N_0 w_0)\bigr) = \sigma_{\dR}\bigl(c_1(N_0 w_0)\bigr),
+  \qquad
+  \comp_{Y_2, 2}\bigl(\tau_2(N_0 w_0)\bigr) = \sigma_{\et, 2}\bigl(\comp_{Y_1, 2}(N_0 w_0)\bigr).
+\]
+Set $w_0^\sigma := N_0^{-1} \tau_2(N_0 w_0) \in \Hdg^p(Y_2)$ and divide both identities by $N_0$. Since $c_2$ is injective, $w_0^\sigma$ is unique. Propositions~\ref{prop:red-nf} and~\ref{prop:complex-conj} then yield all assertions of Theorem~\ref{thm:abs-hodge}, including the arbitrary-subfield clause.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:tensors}}{Theorem 1.2}}\label{subsec:proof-thm2}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tensors}]
+Decomposing each $X_\nu$ into connected components and expanding tensor products over direct sums, we may assume each $X_\nu$ is connected of dimension $d_\nu := \dim X_\nu$. Consider
+\[
+  T \;=\; \biggl(\bigotimes_{a=1}^A H^{r_a}(X_{i_a}) \otimes \bigotimes_{b=1}^B H^{s_b}(X_{j_b})^\vee\biggr)(n),
+  \qquad
+  \sum_{a=1}^A r_a - \sum_{b=1}^B s_b = 2n,
+\]
+with $0 \le r_a \le 2 d_{i_a}$ and $0 \le s_b \le 2 d_{j_b}$ (else $T = 0$).
+
+For any smooth projective connected $X/\CC$ of dimension $d$, the trace map $\tr_X : H^{2d}(X)(d) \xrightarrow{\sim} \QQ(0)$ is dual to the class of a point, so it respects all three realizations and commutes with $\sigma \in \Aut(\CC)$. By Poincar\'e duality, we have canonical isomorphisms
+\[
+  H^s(X)^\vee \;\xrightarrow{\;\sim\;}\; H^{2d - s}(X)(d)
+\]
+in all three realizations, equivariant under $\sigma$. Substituting these into $T$, we obtain
+\[
+  T \;\xrightarrow{\;\sim\;}\; \Bigl(\bigotimes_{a=1}^A H^{r_a}(X_{i_a}) \otimes \bigotimes_{b=1}^B H^{2 d_{j_b} - s_b}(X_{j_b})\Bigr)(P),
+\]
+where $P := n + \sum_{b=1}^B d_{j_b}$ and the total degree is
+\[
+  R := \sum_{a=1}^A r_a + \sum_{b=1}^B (2 d_{j_b} - s_b)
+  = 2n + 2 \sum_{b=1}^B d_{j_b} = 2P \ge 0.
+\]
+Form the smooth projective product
+\[
+  Z \;:=\; \prod_{a=1}^A X_{i_a} \times \prod_{b=1}^B X_{j_b}.
+\]
+The K\"unneth isomorphism comes from pullbacks along projections and cup products, so it respects all three realizations and commutes with $\sigma$. Thus $T$ embeds as a K\"unneth direct summand of $H^{2P}(Z)(P)$, with $\sigma_{\dR}(T_{\dR}) = T^\sigma_{\dR}$ and $\sigma_{\et, 2}(T_{\et, 2}) = T^\sigma_{\et, 2}$.
+
+Fix $t \in T_B(\QQ) \cap F^0 T_{\dR}$ and $\sigma \in \Aut(\CC)$. Viewing $t$ inside $\Hdg^P(Z)$, we apply Theorem~\ref{thm:abs-hodge} to $(Z, P, t)$ and obtain a unique class $t^\sigma \in \Hdg^P(Z^\sigma)$ satisfying $c_{Z^\sigma}(t^\sigma) = \sigma(c_Z(t))$ and $\comp_{Z^\sigma, 2}(t^\sigma) = \sigma_{\et, 2}(\comp_{Z, 2}(t))$. Since $c_Z(t) \in T_{\dR}$, we have $c_{Z^\sigma}(t^\sigma) = \sigma(c_Z(t)) \in T^\sigma_{\dR}$, and because $c_{Z^\sigma}$ respects the K\"unneth direct-sum splitting of $H^{2P}(Z^\sigma)(P)$, we obtain $t^\sigma \in T^\sigma_B(\QQ) \cap F^0 T^\sigma_{\dR}$ with no assumption on the algebraicity of K\"unneth projectors. Both comparison identities restrict to $T$, and injectivity of $c_{T^\sigma}$ guarantees uniqueness.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:hodge-loci}}{Theorem 1.3}}\label{subsec:proof-thm3}
+
+We begin with a short field-theoretic lemma for descent over arbitrary subfields $k_0 \subset \CC$.
+
+\begin{lemma}[Countable $\Aut(\CC/k_0)$-Orbit Implies Algebraicity]\label{lem:countable-orbit}
+Let $k_0 \subset \CC$ be a subfield and let $x \in \CC$. If $\{\sigma(x) : \sigma \in \Aut(\CC/k_0)\}$ is at most countable, then $x$ is algebraic over $k_0$.
+\end{lemma}
+
+\begin{proof}
+Suppose $x \in \CC$ is transcendental over $k_0$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item If $k_0$ is uncountable, choose a transcendence basis $\mathcal{T}'$ of $\CC$ over $k_0(x)$. For each $c \in k_0$, the $k_0$-automorphism $x \mapsto x + c$ of $k_0(x)$ extends by the identity on $\mathcal{T}'$ to $\sigma_c \in \Aut(\CC/k_0)$. Then
+\[
+  x + k_0 \;\subseteq\; \{\sigma(x) : \sigma \in \Aut(\CC/k_0)\},
+\]
+so the orbit is uncountable.
+\item If $k_0$ is countable, pick a transcendence basis $\mathcal{T}$ of $\CC/k_0$ containing $x$. Then $|\mathcal{T}| = 2^{\aleph_0}$. Swapping $x$ with any $b \in \mathcal{T}$ extends to $\sigma_b \in \Aut(\CC/k_0)$, putting $\mathcal{T}$ inside the orbit.
+\end{enumerate}
+In both cases the orbit is uncountable.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hodge-loci}]
+Let $f : \mathcal{X} \to S$ be a smooth projective morphism of smooth complex algebraic varieties, and put $\mathcal{H} := \mathcal{H}^{2p}_{\dR}(\mathcal{X}/S)(p)$ with Gauss--Manin connection $\nabla$ and projection $\pi : \Tot(\mathcal{H}) \to S$. A relative ample line bundle induces the sign-twisted Lefschetz polarization $Q$ on $R^{2p} f_* \QQ(p)$ on each connected component of $S$; scaling by a positive integer makes $Q$ integral on the torsion-free integral Betti lattice everywhere. For integers $M, K \ge 1$, define $\HL_p(\mathcal{X}/S; M, K) \subset \Tot(\mathcal{H})$ as the set of pairs $(s, \alpha) \in \mathcal{H}_s$ with $\alpha = c_{\mathcal{X}_s}(v)$ for some $v \in \Hdg^p(\mathcal{X}_s)$ obeying
+\[
+  M v \in H^{2p}_B(\mathcal{X}_s, \ZZ)(p)/\tors,
+  \qquad
+  Q_s(v, v) \le K \iff Q_s(M v, M v) \le M^2 K.
+\]
+
+We check that $\HL_p(\mathcal{X}/S; M, K)$ is a closed algebraic subvariety of $\Tot(\mathcal{H})$ with finitely many irreducible components, each finite over its closed image in $S$. Since these assertions are Zariski-local on $S$, cover $S$ by finitely many smooth connected affine opens $S_\gamma$. On each $S_\gamma$, we apply \cite[Theorem~1.1]{CDK95} to integral Hodge classes $M v$ of norm at most $M^2 K$ and divide tautological sections by $M$. We obtain finitely many algebraic varieties $T_\nu$ with finite maps $\varphi_\nu : T_\nu \to S_\gamma$ and horizontal holomorphic sections $v_\nu$ of $\varphi_\nu^* \mathcal{H}^{\an}$. Pick a proper resolution of singularities $\widetilde{T}_\nu \to T_\nu$ with smooth source. By \cite[Chapter~II, Proposition~6.14 and Theorem~7.9]{Del70}, the pulled-back Gauss--Manin connection has regular singularities, so its flat sections $v_\nu$ have moderate growth at the boundary; Deligne's Riemann--Hilbert theorem \cite[Chapter~II, Theorem~5.9]{Del70} therefore upgrades $v_\nu$ to an algebraic morphism
+\[
+  \psi_\nu : \widetilde{T}_\nu \;\longrightarrow\; \Tot(\mathcal{H}|_{S_\gamma})
+\]
+over $S_\gamma$. Since $\widetilde{T}_\nu \to S_\gamma$ is proper and $\Tot(\mathcal{H}|_{S_\gamma}) \to S_\gamma$ is separated, $\psi_\nu$ is proper, so its reduced image $I_\nu \subset \Tot(\mathcal{H}|_{S_\gamma})$ is closed and algebraic. The map $I_\nu \to S_\gamma$ is then universally closed; since $\psi_\nu$ factors set-theoretically through the finite map $T_\nu \to S_\gamma$, the map $I_\nu \to S_\gamma$ is quasi-finite and therefore finite over its closed image. We glue across $\{S_\gamma\}$ to obtain the claim.
+
+Therefore the total rational Hodge locus
+\[
+  \HL_p(\mathcal{X}/S) \;:=\; \bigcup_{M, K \ge 1} \HL_p(\mathcal{X}/S; M, K) \;\subset\; \Tot(\mathcal{H})
+\]
+is a countable union of closed algebraic subvarieties. By Baire category, every maximal irreducible closed subvariety $W \subset \Tot(\mathcal{H})$ inside $\HL_p(\mathcal{X}/S)$ is an irreducible component of $\HL_p(\mathcal{X}/S; M, K)$ for some $(M, K)$. Hence $\HL_p(\mathcal{X}/S)$ has at most countably many irreducible components. For each component $W$, finiteness of $\pi|_W$ implies that $Z = \pi(W)$ is closed in $S$.
+
+\emph{$\Aut(\CC)$-equivariance of components.}
+Fix $\sigma \in \Aut(\CC)$ and an irreducible component $W$ of $\HL_p(\mathcal{X}/S)$, so that $W^\sigma \subset \Tot(\mathcal{H}^\sigma)$ is irreducible and closed with $\pi^\sigma(W^\sigma) = \pi(W)^\sigma$. For any $(s, \alpha) \in W(\CC)$, we write $\alpha = c_{\mathcal{X}_s}(v)$ with $v \in \Hdg^p(\mathcal{X}_s)$, and by Theorem~\ref{thm:abs-hodge} we obtain $v^\sigma \in \Hdg^p(\mathcal{X}^\sigma_{\sigma(s)})$ with $\sigma(\alpha) = c_{\mathcal{X}^\sigma_{\sigma(s)}}(v^\sigma)$, so
+\[
+  W^\sigma(\CC) \;\subseteq\; \HL_p(\mathcal{X}^\sigma/S^\sigma) \;=\; \bigcup_{M', K' \ge 1} \HL_p(\mathcal{X}^\sigma/S^\sigma; M', K').
+\]
+Since $W^\sigma$ is irreducible over $\CC$ and each $\HL_p(\mathcal{X}^\sigma/S^\sigma; M', K')$ is Zariski-closed, Baire category selects a pair $(M', K')$ such that
+\[
+  W^\sigma \;\subseteq\; \HL_p(\mathcal{X}^\sigma/S^\sigma; M', K') \;\subseteq\; \HL_p(\mathcal{X}^\sigma/S^\sigma).
+\]
+We need no bound on odd-prime denominators of $v^\sigma$. Repeating this argument for $\sigma^{-1}$ proves maximality: if $W^\sigma \subsetneq \widetilde{W} \subseteq \HL_p(\mathcal{X}^\sigma/S^\sigma)$ with $\widetilde{W}$ irreducible, then $W \subsetneq \widetilde{W}^{\sigma^{-1}} \subseteq \HL_p(\mathcal{X}/S)$, so $W \mapsto W^\sigma$ is a bijection between irreducible components with $\pi^\sigma(W^\sigma) = \pi(W)^\sigma$.
+
+\emph{Finiteness of orbits and $k_0$-descent.}
+Assume $f : \mathcal{X} \to S$ is defined over $k_0 \subset \CC$, so $\Tot(\mathcal{H})$ and $\pi$ descend to $k_0$. We keep the full base $S$ even if $S_{\CC}$ is disconnected, since $\Aut(\CC/k_0)$ can permute geometric components. By equivariance, each $\sigma \in \Aut(\CC/k_0)$ sends $W$ to another component $W^\sigma$, so the $\Aut(\CC/k_0)$-orbit of $W$ is at most countable.
+
+Cover $\Tot(\mathcal{H})$ by finitely many affine $k_0$-charts $U_\alpha = \Spec(k_0[x_1, \dots, x_{n_\alpha}]/I_\alpha)$, and fix a monomial order on each polynomial ring. On $U_{\alpha, \CC}$, the lifted radical ideal $J_\alpha \subset \CC[x_1, \dots, x_{n_\alpha}]$ (containing $I_\alpha \CC$) cutting out $W \cap U_{\alpha, \CC}$ has a unique reduced monic Gr\"obner basis $\mathcal{G}_\alpha(W)$. Because $I_\alpha$ is defined over $k_0$ and $\sigma \in \Aut(\CC/k_0)$ preserves the monomial order, we have
+\[
+  \mathcal{G}_\alpha(W^\sigma) \;=\; \sigma\bigl(\mathcal{G}_\alpha(W)\bigr)
+  \qquad (\forall \sigma \in \Aut(\CC/k_0)).
+\]
+Let $k_0(W) \subset \CC$ be the subfield generated over $k_0$ by all coefficients appearing in $\bigcup_\alpha \mathcal{G}_\alpha(W)$. Then
+\[
+  W^\sigma = W \;\Longleftrightarrow\; \sigma|_{k_0(W)} = \id_{k_0(W)}.
+\]
+Each generator $x$ of $k_0(W)/k_0$ has an at most countable $\Aut(\CC/k_0)$-orbit, so Lemma~\ref{lem:countable-orbit} shows that $x$ is algebraic over $k_0$. Since the Gr\"obner bases are finite, we obtain $[k_0(W) : k_0] < \infty$.
+
+We draw three consequences directly:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item Each component $W$ and its projection $Z = \pi(W)$ have finite $\Aut(\CC/k_0)$-orbits, so each descends to a finite algebraic extension of $k_0$ (a number field when $k_0 = \QQ$).
+\item Any finite $\Aut(\CC/k_0)$-stable union of components, such as $\bigcup_\sigma W^\sigma$ or $\bigcup_\sigma Z^\sigma \subseteq S$, descends to a closed $k_0$-subvariety. On each affine $k_0$-chart of $\Tot(\mathcal{H})$ or $S$, the reduced Gr\"obner basis of the union has $\Aut(\CC/k_0)$-fixed coefficients. Since $\operatorname{char} k_0 = 0$, we apply Lemma~\ref{lem:countable-orbit} and Galois descent to place these coefficients in $k_0$, and we glue the local closed $k_0$-subschemes by faithfully flat descent.
+\item For any weight-zero relative tensor construction $\mathcal{T}$, we embed $\mathcal{T}$ via relative Poincar\'e duality and K\"unneth (as in Theorem~\ref{thm:tensors}) as a direct summand of $R^{2P} f_{\mathcal{Z}, *}\QQ(P)$ for a relative fiber product $\mathcal{Z} \to S$, so $\HL_{\mathcal{T}}(\mathcal{X}/S; M, K) = \HL_P(\mathcal{Z}/S; M, K) \cap \Tot(\mathcal{T}_{\dR})$. Replacing Theorem~\ref{thm:abs-hodge} by Theorem~\ref{thm:tensors} in the proof above then gives the same equivariance and descent for all weight-zero relative tensor constructions over $S$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:mt-conj}}{Theorem 1.4}}\label{subsec:proof-thm4}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mt-conj}]
+Let $X/\CC$ be smooth projective of dimension $d$, and set
+\[
+  H_X \;:=\; \bigoplus_{j=0}^{2d} H^j(X) \oplus \QQ(1).
+\]
+Since the rational projections onto $H^j(X)$ and $\QQ(1)$ are morphisms of rational Hodge structures, $\MT(H_X)$ lies in the block-diagonal product
+\[
+  \mathcal{G}_X \;:=\; \prod_{j=0}^{2d} \GL\bigl(H^j_B(X, \QQ)\bigr) \times \GL\bigl(\QQ_B(1)\bigr) \;\subset\; \GL\bigl(H_{X, B}(\QQ)\bigr),
+\]
+and $\MT(X)_{\dR} := c_X \MT(H_X)_{\CC} c_X^{-1}$ lies in $\mathcal{G}_{X, \dR} \subset \GL(H_{X, \dR})$. Since the degree projections are algebraic, $\sigma_{\dR}$ maps them onto the degree projections of $H_{X^\sigma, \dR}$.
+
+Under $\mathcal{G}_X$, every mixed tensor space $H_X^{\otimes m} \otimes (H_X^\vee)^{\otimes n}$ decomposes into homogeneous summands
+\[
+  T_{\mathbf{r}, \mathbf{s}, q} \;:=\; \bigotimes_{a=1}^A H^{r_a}(X) \otimes \bigotimes_{b=1}^B H^{s_b}(X)^\vee \otimes \QQ(1)^{\otimes q}
+  \qquad (q \in \ZZ),
+\]
+where negative powers of $\QQ(1)$ come from $\QQ(1)^\vee = \QQ(-1) \subset H_X^\vee$. By the Tannakian characterization of Mumford--Tate groups (\cite[Chapter~I, Proposition~3.1(c)]{DMOS82}; \cite[Lemma~6.1, p.~17]{Z}), $\MT(X) \subset \mathcal{G}_X$ is the pointwise stabilizer of all weight-zero rational Hodge tensors in all weight-zero summands $T_{\mathbf{r}, \mathbf{s}, q}$ with $\sum_a r_a - \sum_b s_b = 2q$. We include the degree projections in $H_X \otimes H_X^\vee$ to get the same description inside $\GL(H_{X, B}(\QQ))$. Transporting along $c_X$, we see that $\MT(X)_{\dR} \subset \mathcal{G}_{X, \dR}$ is the pointwise stabilizer of $\{c_X(t)\}$ across all weight-zero rational Hodge tensors $t$ of $H_X$.
+
+Fix $\sigma \in \Aut(\CC)$. We apply $\sigma$ to the stabilizer equations and see that $\sigma(\MT(X)_{\dR}) \subset \mathcal{G}_{X^\sigma, \dR}$ is the pointwise stabilizer of $\{\sigma_{\dR}(c_X(t))\}$. We apply Theorem~\ref{thm:tensors} to each weight-zero summand for both $\sigma$ and $\sigma^{-1}$. The map $t \mapsto t^\sigma$ is then a bijection between the weight-zero rational Hodge tensors of $H_X$ and those of $H_{X^\sigma}$, with $\sigma_{\dR}(c_X(t)) = c_{X^\sigma}(t^\sigma)$. Thus $\sigma(\MT(X)_{\dR})$ and $\MT(X^\sigma)_{\dR}$ stabilize the exact same tensors in the tensor algebra of $H_{X^\sigma, \dR}$, so we have
+\[
+  \sigma\bigl(\MT(X)_{\dR}\bigr) \;=\; \MT(X^\sigma)_{\dR}.
+\]
+We immediately get $\dim \MT(X^\sigma) = \dim \MT(X)$. We choose rational Betti bases of $H_{X, B}(\QQ)$ and $H_{X^\sigma, B}(\QQ)$ together with $\sigma$-matching de~Rham bases of $H_{X, \dR}$ and $H_{X^\sigma, \dR}$, and we denote their comparison matrices by $C_X$ and $C_{X^\sigma}$. Since $\MT(H_X)$ is defined over $\QQ$, entrywise $\sigma$ fixes $\MT(H_X)_{\CC}$, and we have
+\[
+  \sigma(C_X) \MT(H_X)_{\CC} \sigma(C_X)^{-1}
+  \;=\; \sigma\bigl(\MT(X)_{\dR}\bigr)
+  \;=\; \MT(X^\sigma)_{\dR}
+  \;=\; C_{X^\sigma} \MT(H_{X^\sigma})_{\CC} C_{X^\sigma}^{-1}.
+\]
+We conjugate by $C_{X^\sigma}^{-1} \sigma(C_X)$ to obtain a $\CC$-isomorphism
+\[
+  \MT(H_X)_{\CC} \;\xrightarrow{\;\sim\;}\; \MT(H_{X^\sigma})_{\CC}.
+\]
+
+On the $2$-adic side, tensor stabilizers commute with flat base change $\QQ \hookrightarrow \QQ_2$. Therefore $\comp_{X, 2} \cdot \MT(H_X)_{\QQ_2} \cdot \comp_{X, 2}^{-1} \subset \mathcal{G}_{X, \et, 2}$ is the pointwise stabilizer of $\{\comp_{X, 2}(t)\}$ over all weight-zero rational Hodge tensors $t$, and the same holds for $X^\sigma$. By Theorem~\ref{thm:tensors} for $\sigma$ and $\sigma^{-1}$, the map $\sigma_{\et, 2}$ preserves the degree splitting and maps $\{\comp_{X, 2}(t)\}$ bijectively onto $\{\comp_{X^\sigma, 2}(t^\sigma)\}$. We conjugate by $\sigma_{\et, 2}$ and obtain an isomorphism
+\[
+  \MT(H_X)_{\QQ_2} \;\xrightarrow{\;\sim\;}\; \MT(H_{X^\sigma})_{\QQ_2}.
+\]
+By minimality of the Mumford--Tate group, the projection from $\mathcal{G}_X$ onto $\GL(H^j(X))$ maps $\MT(H_X)$ onto $\MT(H^j(X))$, so all three claims pass to $\MT(H^j(X))$ for every $j$.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+In Theorems~\ref{thm:abs-hodge}--\ref{thm:mt-conj}, we establish the arithmetic half of the Hodge Conjecture in the algebraic de~Rham and $2$-adic realizations. We extend Deligne's theorem \cite{DMOS82} from abelian varieties and Zhang--Yang's $\Aut(\CC/\overline{\QQ})$ theorem \cite{ZY26} to all smooth projective complex varieties and all field automorphisms of $\CC$ (see \cite{Des26,LL26} for related period applications to K3 surfaces and mixed Nori motives).
+
+Since \cite{Z} works on dyadic wires at $\ell = 2$, our Theorem~\ref{thm:abs-hodge}(2) settles \cite[Remark~11]{CS11} at the prime~$2$, while compatibility at odd primes is still open:
+
+\begin{openquestion}[Simultaneous Compatibility at Odd Primes $\ell > 2$]\label{oq:odd-primes}
+Let $X/\CC$ be smooth projective, let $v \in \Hdg^p(X)$, let $\sigma \in \Aut(\CC)$, and let $\ell > 2$ be an odd prime. Does the unique rational Hodge class $v^\sigma \in \Hdg^p(X^\sigma)$ of Theorem~\ref{thm:abs-hodge} satisfy
+\[
+  \comp_{X^\sigma, \ell}(v^\sigma) \;=\; \sigma_{\et, \ell}\bigl(\comp_{X, \ell}(v)\bigr)
+  \;\in\; H^{2p}_{\et}(X^\sigma, \QQ_\ell(p))?
+\]
+Equivalently, is every rational Hodge class absolute Hodge in the full adelic sense of Deligne \cite{DMOS82} across all primes at once?
+\end{openquestion}
+
+In Theorem~\ref{thm:hodge-loci}(2), we prove that every component $W$ of $\HL_p(\mathcal{X}/S)$ for a family over $\QQ$ has finite $\Aut(\CC/\QQ)$-orbit and descends to a number field. Since we argue by Baire category and Gr\"obner bases, we do not get effective bounds:
+
+\begin{openquestion}[Effective Degree and Height Bounds for Hodge-Locus Descent]\label{oq:effective-descent}
+For a smooth projective family $f : \mathcal{X} \to S$ over $\QQ$, can one bound effectively the degree $[\QQ(W) : \QQ]$ and arithmetic height of an irreducible component $W$ of $\HL_p(\mathcal{X}/S; M, K)$ in terms of $M$, $K$, and geometric invariants of $f$?
+\end{openquestion}
+
+Finally, we have resolved Conjecture~25 in Charles and Schnell's decomposition of the Hodge Conjecture, and in Theorem~\ref{thm:mt-conj} we showed that $\MT(X)_{\CC} \cong \MT(X^\sigma)_{\CC}$ and $\MT(X)_{\QQ_2} \cong \MT(X^\sigma)_{\QQ_2}$. Constructing algebraic cycles from absolute Hodge classes remains Charles--Schnell Conjecture~26 \cite[\S2.5]{CS11}:
+
+\begin{conjecture}[Algebraicity of Absolute Hodge Classes \textup{\cite[Conjecture~26]{CS11}}]\label{conj:alg}
+Every rational Hodge class on a smooth projective complex variety $X/\CC$ is a rational linear combination of cohomology classes of algebraic cycles on $X$.
+\end{conjecture}
+
+\appendix
+
+\section{Paired Realizations and Flag Generation \texorpdfstring{\protect\\* (Proof of Proposition~\ref{prop:paired-flags})}{(Proof of Proposition 5.1)}}\label{app:paired-flags}
+
+We prove Proposition~\ref{prop:paired-flags}, which supplies the active-flag generation theorem used in Sections~\ref{sec:comparison} and~\ref{sec:main-proofs}. Because an algebraic de~Rham line need not come with a known Betti description at the second embedding, we generate it from a single finite algebraic diagram acting at both embeddings at once. We specialize \cite[Theorem~10.11 and Lemmas~10.10, 10.12--10.13]{Z} to the unit anchor over a point inside this paired category.
+
+\subsection{The Paired Category and Allowed Flags}\label{subsec:app-cat}
+
+We set $k := \overline{\QQ}$, $A := k[[s]]$, and $L := k((s))$. We fix global embeddings $\bar{\iota}_1, \bar{\iota}_2 : k \hookrightarrow \CC$ over $K_0$, with $\bar{\iota}_1$ the inclusion, and we write $\iota_1, \iota_2$ for their restrictions to any finite number field $F \subset k$. As generators, we take the Tate objects and the cohomology groups
+\[
+  H^m(U)(j)
+\]
+of smooth affine $m$-folds $U/k$. On each generator, we have a filtered de~Rham space over $k$, a geometric $2$-adic \'etale space with a Galois action over a number field, and a rational mixed Hodge structure at $\bar{\iota}_1$ and $\bar{\iota}_2$, linked by both comparison maps. We close this collection under finite direct sums, tensor products, and subquotients. Every subobject and morphism respects both comparisons, acts as a morphism of mixed Hodge structures at each embedding, and is Galois-equivariant after a finite extension. By exactness of scalar extension and strictness of mixed Hodge morphisms, we keep kernels, images, graphs, and quotients inside a small category of representatives. We can descend any finite diagram to a finite extension without ever identifying the two rational Betti spaces.
+
+By K\"unneth and affine vanishing above the dimension, products of smooth affine generators stay of this form. Smooth projective cohomology also belongs to the category: using the affine-bundle and general-section steps of \cite[Lemma~8.1]{M}, we embed $H^r(Y)(j)$ into top cohomology of a smooth affine variety by the same geometric maps at both embeddings, while degree~$0$ comes from $\one$ and disjoint sums. For finite quotients, we take saturated lattice intersections on subobjects and induced torsion-free quotients, and we handle fixed rational isogenies by \cite[Corollary~11.3(i)]{Z}.
+
+For any object $V$, we write
+\[
+  V_A := V_{\dR} \otimes_k A,
+  \qquad
+  V_L := V_{\dR} \otimes_k L.
+\]
+We work with algebraic arcs, \'etale locally at $s = 0$, of smooth affine generators equipped with the two seed presentations of Section~\ref{sec:comparison}; we define every step over $k$ so that it holds at both embeddings. Once we identify the center in the category, the formal differential equation with identity initial condition puts all Taylor coefficients of horizontal Hodge transport in $k$. At the Laurent stage, we start from these arc flags and close under direct sums and induced flags on subobjects and quotients. From constant arcs and subquotients we obtain ordinary Hodge flags; from products over a common arc we obtain convolution tensor products. At $s = 0$, we define the specialized flag by
+\[
+  \spmap(P)^j \;=\; \im\bigl(P^j\cap V_A\longrightarrow V_A/sV_A\bigr),
+\]
+and we close once more under sums and induced flags. Using diagonal and addition maps, we form intersections and sums of steps at either stage. In an adapted basis over the discrete valuation ring $A$, coefficient conjugation along $\bar{\iota}_2$ commutes with specialization. We note that generated flags need not come from subobjects.
+
+\subsection{Scalar Graphs at a Rational Kummer Center}\label{subsec:app-kummer}
+
+Let $P_y$ be the Kummer path extension of $\one$ by $\QQ(1)$ from \cite[\S10.1, p.~47]{Z}, realized cohomologically via $H^1(\GG_m, \{1, y\})(1)$ and its affine-suspension presentation from \cite[\S10.1]{Z} and \cite[Lemma~8.9]{M}. Since that presentation comes from maps of pairs and K\"unneth, $P_y$ lies in our paired category at both embeddings. We work near $\zeta = -1$. Since the generic seed open locus on the $y$-line may miss finitely many points, we shift around them as follows.
+
+We pick $c_0 \in \QQ^\times \setminus \{\pm 1\}$ so that both $c_0$ and $-c_0$ lie in the open locus. Near $y = -1$, we lift $P_{c_0 y}$ and the constant object $P_{c_0}$ through the presenting covers after a finite extension. We take pairs of equal endpoint multiplicity and quotient by the diagonal loop line, so we obtain
+\[
+  P_y \;\simeq\; \ker\bigl(\partial_1 : P_{c_0 y} \oplus P_{c_0} \to \one\bigr) / \Delta_{\mathrm{loop}}.
+\]
+In relative homology (and dually in relative cohomology for $\{1, c_0, c_0 y\}$), we subtract the two paths to cancel the boundary at~$1$, leaving a relative class for $\{c_0, c_0 y\}$. We then scale by $x \mapsto x/c_0$; this fixes endpoint multiplicities and takes differences of loop coefficients, so we identify the subquotient with $P_y$ through the relative exact sequences. Since the two-endpoint inclusion has image equal to $\ker(\partial_1)$, we use only images and inverse isomorphisms of geometric maps, and the factorization respects both de~Rham and \'etale realizations. We shrink around $-1$ so all three points stay distinct; from horizontal maps and fiberwise strictness, we obtain the Laurent flag by allowed operations on the two central objects.
+
+At $y = -1$, we halve the squaring map $(\GG_m, \{1, -1\}) \to (\GG_m, \{1\})$ on relative cohomology (equivalently relative homology) to retract onto the loop line \cite[Lemma~8.9]{M}. We thereby split the center over $\QQ$ at both embeddings with no cyclotomic extension. Along the arc
+\[
+  y \;=\; -(1+u),
+  \qquad
+  u \in s\,k[s],
+\]
+step~$0$ has slope $-\log(1+u)$ from $\one$ to $\QQ(1)$, while step~$-1$ is full and step~$1$ is zero. We set $u = s$ and restrict to $\one$ to get a single jump at~$-1$; we project to $\QQ(1)$ and twist by $\QQ(-1)$ to get a single jump at~$1$ on $\one$, and we thus generate all integer shifts. Next we equate the Tate outputs for $u$ and $s$, project onto the inputs, and shift; we obtain a flag on $\one \oplus \one$ that is full at step~$0$, zero at step~$2$, and equal at step~$1$ to
+\[
+  L(1, a),
+  \qquad
+  a \;=\; \frac{\log(1+u)}{\log(1+s)} \;\in\; A.
+\]
+Setting $u = s^2$ gives us a uniformizer, and setting $u = cs$ ($c \in k$) hits every residue. By successive approximation, we generate a dense subring of $A$.
+
+\subsection{Detection and a Single Jump on Any Object}\label{subsec:app-detect}
+
+Given a generator $V$, we apply \cite[Lemma~10.6]{Z} to embed $V \oplus \one$ as a subquotient of $Z' = H^d(U)(j)$ with $d \ge 3$ odd and $2j - d$ as large as desired. We then apply \cite[Lemma~10.10, pp.~58--60]{Z} with the unit anchor (one trivial coefficient block). Its family is the top cohomology
+\[
+  E_t \;=\; H^{d+1}\bigl(\{(u,x,y) \in U \times \AAsp^2 : xy = f_t(u)\}\bigr)(j+1)
+\]
+of the smooth affine suspension over a nonempty open set in the $M$-dimensional affine space of sections $f_t$ of $\mathcal{O}(a D_0)$ with fixed general boundary restriction. From restriction to $x \neq 0$, K\"unneth, and affine vanishing, we obtain the surjection
+\[
+  E_t \;\twoheadrightarrow\; Z'.
+\]
+Both objects and this surjection are algebraic over $k$, so they lie in our paired category at both embeddings. The remaining claims of \cite[Lemma~10.10]{Z} are complex-analytic in the $\bar{\iota}_1$-fiber, proved via Picard--Lefschetz vanishing spheres around one-node sections, irreducibility of the vanishing-cycle subvariation $H$, the translation subgroup $1 + A$ in algebraic monodromy, and $[A, [A, D]] = -2ACA$. From them, we get an integer $h \le (d-1)/2 - j$ such that, in a flat chart at $\bar{\iota}_1$,
+\[
+  \bigcap_t F_t^{h+1} E \;=\; 0,
+  \qquad
+  \bigcap_t F_t^h E \;\twoheadrightarrow\; F^h Z'.
+\]
+Also, if a constant endomorphism $D$ of the complex fiber obeys $D F_t^{j'} E \subset F_t^{j'-m} E$ for all $t, j'$ ($m \ge 0$) and descends to $Z'$, then $D$ acts as a scalar on $F^{h+1+m} Z'$.
+
+We pick an algebraic center $t_0$ in the open locus of $E$, fix its lift, and take all rational-direction lines $t_0 + \lambda s$ ($\lambda \in \QQ^M$) through $t_0$. In flat coordinates, we intersect their Laurent steps to get the scalar extension of the ball intersection at $\bar{\iota}_1$. To see this, let analytic rows $B(t-t_0)$ cut out the step, and expand $B(\lambda s) = \sum_{r \ge 0} B_r(\lambda) s^r$ with $B_r$ homogeneous of degree $r$ in $\lambda$. We test $\sum_l v_l s^l$ and obtain, in each degree $q$,
+\[
+  \sum_{l+r=q} B_r(\lambda) v_l \;=\; 0
+  \qquad (\forall \lambda \in \QQ^M).
+\]
+Since distinct $\lambda$-degrees separate the summands, every $v_l$ satisfies the relation across the ball. Since the Taylor equations have coefficients in $k$, we descend both the intersection and surjection claims by finite-dimensional linear algebra, together with the scalar-action statement for step-preserving endomorphisms.
+
+Since the space is finite-dimensional with bounded index range, we already realize the intersection over $L$ with finitely many arc flags. We pass to $Z'$ and then to $V \oplus \one$; for $h$ small enough, step $h+1$ vanishes and step $h$ is full on $V \oplus \one$. We obtain a single jump on $V$, and by shifts, sums, and subquotients we extend it to all objects. Although we checked detection at $\bar{\iota}_1$, the finite diagram itself acts at both embeddings.
+
+\subsection{Rigidity of Natural Operators}\label{subsec:app-rigidity}
+
+Let $T_V : V_A \to V_A$ be a natural $\QQ$-linear family of operators in our category. We say $T$ has \emph{loss at most $m$} when
+\[
+  T_V(P^j\cap V_A) \;\subset\; P^{j-m}\cap V_A
+\]
+for every generated Laurent flag $P$ and every $j \in \ZZ$. If $m < 0$, we apply single-jump flags to get $T = 0$. For $m \ge 0$, we show that $T$ acts on every object as one differential operator
+\[
+  \sum_{r=0}^m c_r(s)\partial_s^r,
+  \qquad
+  c_r(s) \in A,
+\]
+specializing \cite[Lemma~10.13]{Z} without base derivatives.
+
+We take any graph scalar $a$ from Section~\ref{subsec:app-kummer} and tensor its graph flag with $P$. At step $j+1$ we have
+\[
+  (P^{j+1}\oplus P^{j+1}) + \bigl\{(v, av) : v \in P^j\bigr\}.
+\]
+We apply $T$ to $(v, av)$ for $v \in P^j \cap V_A$ and use naturality on both projections, so we obtain
+\[
+  [T, a]v \;\in\; P^{j+1-m} \cap V_A.
+\]
+Hence $[T, a]$ has loss at most $m-1$. When $m = 0$, $T$ commutes with every graph scalar. For general $m$, every $(m+1)$-fold commutator vanishes on the graph scalars and, by the product rule, on the subring they generate. We pick a uniformizer $\pi$ among these scalars and commute $\pi$ past $T$, so we obtain
+\[
+  T(\pi^n v) \;\in\; \pi^{n-m} V_A
+  \qquad (n \ge m),
+\]
+which shows that $T$ is continuous. By density, all $(m+1)$-fold commutators vanish on $A$.
+
+Suppose first that $T$ is $A$-linear of loss at most $m$. On the central fiber of $E$, we expand $T(s) = \sum_{l \ge 0} T_l s^l$. Clearing denominators, we see that the loss bound holds on the Laurent steps of each line $t_0 + \lambda s$ ($\lambda \in \QQ^M$). Let analytic rows $B(\lambda s)$ annihilate $F_{t_0 + \lambda s}^{j'-m}$ and columns $C(\lambda s)$ span $F_{t_0 + \lambda s}^{j'}$. Then $T(s) F_{t_0 + \lambda s}^{j'} \subset F_{t_0 + \lambda s}^{j'-m}$ reads
+\[
+  B(\lambda s)\, T(s)\, C(\lambda s) \;=\; 0,
+  \qquad
+  \sum_{r+l+u=q} B_r(\lambda)\, T_l\, C_u(\lambda) \;=\; 0
+\]
+for every degree $q$. We compare homogeneous degree $q - l$ in $\lambda$ to isolate each $l$, so every $T_l$ obeys the loss bound on the ball at $\bar{\iota}_1$. By naturality, $T_l$ descends to $Z'$. We choose $h$ small enough that $F^{h+1+m}$ is full on $V \oplus \one$; by detection and strictness, $T_l$ acts as a scalar on $V \oplus \one$ agreeing with its action on $\one$. Thus $T$ acts as multiplication by a single series in $A$ on every generator and hence on every object.
+
+Next we check that $\partial_s$ lowers every generated Laurent flag $P$ by at most one step:
+\[
+  \partial_s(P^j \cap V_A) \;\subset\; P^{j-1} \cap V_A.
+\]
+On each initial seed arc, horizontal Hodge transport obeys Griffiths transversality $\partial_s P^j \subset P^{j-1}$. By the Leibniz rule, this inclusion is preserved by direct sums and convolution tensor products. Every central map $\phi : V \to W$ is constant in $s$, so we have $\partial_s(\phi(v)) = \phi(\partial_s v)$ on $V_L \to W_L$. Over $L = k((s))$, the inclusion $\partial_s P^j \subset P^{j-1}$ therefore passes through sums, convolution tensors, kernels, images, and preimages along constant maps. We intersect with the $\partial_s$-stable lattice $W_A$ to finish the induction on Section~\ref{subsec:app-cat}, and we obtain
+\[
+  \partial_s^r(P^j \cap V_A) \;\subset\; P^{j-r} \cap V_A \;\subset\; P^{j-m} \cap V_A
+  \qquad (1 \le r \le m).
+\]
+
+Now assume all $(r+1)$-fold commutators vanish for some $1 \le r \le m$. Then every $r$-fold commutator is $A$-linear of loss at most $m$, since scalar multiplication preserves $P^j \cap V_A$. By the $A$-linear case, each acts as multiplication by one series in $A$. We evaluate on $\one$ to get a continuous symmetric multiderivation over $\QQ$. By separability, it vanishes on algebraic constants in $k$ in every slot, so continuity determines it from its value $c \in A$ at $(s, \dots, s)$. Since the $r$-fold commutator of $\partial_s^r$ with $(s, \dots, s)$ equals $r!$, we subtract $(c/r!)\partial_s^r$ to kill all $r$-fold commutators while keeping loss at most $m$. We conclude by descending induction on $r$.
+
+\subsection{Forcing a Prescribed Step and Completion of the Proof}\label{subsec:app-forcing}
+
+We fix a nonzero vector $z \in D_{\dR}$, an integer $j$, and an integer $m \ge -1$. We claim that
+\[
+  \bigcap_{\substack{P\text{ generated}\\ z \in P^j}} P^{j-m} \;=\; kz
+\]
+for $m \ge 0$, and equals $0$ when $m = -1$. Take $w$ in this intersection. We look for a natural operator $T$ of loss at most $m$ satisfying
+\[
+  T_D(z) \bmod s \;=\; w
+\]
+on the constant lift of $z$, where we treat the output series coefficients on each input as unknowns. Rational linearity, naturality, reduction modulo $s$, and the loss bounds (expressed coefficientwise by Laurent rows killing the target step) form a finitely supported $k$-linear system. We extend a linear functional from the row span to obtain a global solution once every finite subsystem has one.
+
+Given a finite subsystem, we collect its inputs into a direct sum $W_A$ starting with $z$. Each linearity and naturality equation becomes a categorical map on $W$ vanishing on that tuple. For each loss bound, we pull the flag back along projection to its input and shift so input and output sit at steps $j$ and $j-m$; for vanishing bounds, we place shifted single-jump flags jumping at $\min(j, j-m) - 1$ on targets and at $\max(j, j-m)$ on $W$, so they vanish at both $j$ and $j-m$ on targets and are full at both steps on $W$. We restrict the direct sum of these flags to the graph of the maps and call the resulting Laurent flag $Q$ on $W$; the input tuple then sits in Laurent step $Q^j$, and every tuple in $Q^{j-m}$ satisfies all output equations.
+
+We specialize $Q$ on $W$ before projecting along $\pi_1 : W \twoheadrightarrow D$, obtaining the generated flag $P_D := \pi_1(\spmap(Q))$ on $D_{\dR}$ with
+\[
+  z \in P_D^j \quad\Longrightarrow\quad w \in P_D^{j-m}.
+\]
+By definition of specialization and projection, some $s$-integral tuple in Laurent step $Q^{j-m}$ reduces in its first coordinate to $w$. We thus solve the finite subsystem and obtain $T$. Since positive derivatives kill the constant lift of $z$, we conclude from Section~\ref{subsec:app-rigidity} that $w \in kz$ for $m \ge 0$ and $w = 0$ for $m = -1$.
+
+We pick a basis adapted to the target flag on $D_{\dR}$, and for each basis vector $z$ we let $j$ be the top step containing $z$. By finite dimension at each index, we intersect finitely many witnessing flags to obtain a generated flag vanishing at step $j+1$ and equaling $kz$ from step $j$ down to the lowest jump. Each witnessing flag lies inside the target flag everywhere, so we sum over the basis to rebuild the full flag. Only finitely many arcs, central maps, and subquotients enter. Since all charts and arcs are finitely presented and formal recursion keeps transport Taylor coefficients in the base field, a single compositum $F'/F$ supports the entire diagram. We have proved Proposition~\ref{prop:paired-flags}.
+
+For $W = V \oplus \one$, we prescribe
+\[
+  P^0 = W_{\dR},
+  \qquad
+  P^1 = F \cdot (u, 1),
+  \qquad
+  P^2 = 0
+\]
+over $F$. We extend $\iota_1$ and $\iota_2$ to $F'$ and obtain this flag at $\iota_1$ and the conjugate line's flag at $\iota_2$, without assuming any comparison between rational Hodge classes.
+
+\section{Summary of \texorpdfstring{\cite{Z}}{[Z]} and Verification of Two-Embedding Specialization \texorpdfstring{\protect\\* (Proof of Theorem~\ref{thm:two-emb})}{(Proof of Theorem 3.2)}}\label{app:Z-spec}
+
+This appendix records the exact definitions and theorem statements imported from \cite{Z} (December~11, 2026 edition), verifies every hypothesis of \cite[Theorem~12.12]{Z} to complete the proof of Theorem~\ref{thm:two-emb}, and collects the stage-separation and admissibility verifications for Theorems~\ref{thm:dyadic-rat} and~\ref{thm:dr-match}.
+
+\subsection{Summary of Definitions and Results Used from \texorpdfstring{\cite{Z}}{[Z]}}\label{subsec:app-Z-summary}
+
+Write $\kappa$ for the infinite integer measurement scale of \cite{Z} and $k := \overline{\QQ} \subset \CC$. Every application in this paper has multiplicity $N = 1$, so $\rho = \log\kappa$ in \cite[\S11.1]{Z}.
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Wires, bands, objects, sizes, and arrows \textup{(\cite[\S11.1, pp.~72--74]{Z})}.}
+A \emph{wire} is an internally finite abelian $2$-group $A$ with generator rank $O(1)$ and $\log|A| = O(\log\kappa)$, of normalized entropy
+\[
+  s(A) \;:=\; \st\!\left(\frac{\log|A|}{\log\kappa}\right) \;\in\; \RR_{\ge 0}.
+\]
+Given a finite-rank lattice $\Lambda$ and a bounded digit band $[a, b]$ with $i = \lfloor a\log_2\kappa\rfloor$ and $j = \lfloor b\log_2\kappa\rfloor$, the complex wire is two real copies of
+\[
+  2^{-j}\Lambda / 2^{-i}\Lambda \;\simeq\; \Lambda / 2^{j-i}\Lambda.
+\]
+Each object $x$ on $A$ carries a metric state space with $\size(x) \in [0, s(A)]$ and $\cosize(x) = s(A) - \size(x)$, bounded by the cold anchor $\cold_A$ (size~$0$) and hot anchor $\hot_A$ (size $s(A)$). We call a homomorphism $f : A \to B$ an arrow $f : x \to y$ when its character shear shifts $x \otimes y$ by $o(\sqrt{\log\kappa})$ before normalization, and we write $x \le y$ when $\id_A : x \to y$ is an arrow. By a positive-primitive (pp) operation, we mean a bounded composition of wire isomorphisms, products $x \otimes y$, cold/hot anchors, and grading along a subgroup $A' \le A$, which produces the subgroup residue on $A'$ and quotient residue on $A/A'$.
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Wire calculus \textup{(\cite[Proposition~11.1]{Z})}:} \textup{(i)} Arrows compose, add, and negate. Zero maps, maps out of cold or into hot, and product inclusions or projections are arrows. Wire isomorphisms identify objects with their transports, a matrix on a bounded product is an arrow iff each entry is, and product sizes add. \textup{(ii)} Grading preserves total size, order, and cold/hot anchors, and it commutes across bounded filtrations. A map into $A'$ is an arrow to the subgroup residue iff its composition with $A' \hookrightarrow A$ is an arrow, and dually for quotients. \textup{(iii)} On each wire, the order is a modular lattice with strictly increasing valuation $\size$, and we compute its meets and joins by pp operations.
+\item \emph{Arrow test \textup{(\cite[(11.1)]{Z})}:} For $f : A \to B$ and $f_! x$ the quotient residue of $x \otimes \cold_B$ along $[f, 1]$, we have the criterion \eqref{eq:Z11.1}.
+\item \emph{Isogeny rule \textup{(\cite[Corollary~11.3(i)]{Z})}:} An integral injection identifying flags rationally and gauges up to $\kappa^{o(1)}$ with $\log$-index $o(\log\kappa)$ sends the source object to the target by $f_!$ on every band.
+\end{itemize}
+
+\item \emph{Flag measurements, gauges, and markers \textup{(\cite[\S11.2, pp.~74--76; Lemma~12.8, p.~93]{Z})}.}
+We take a based lattice $\Lambda$ of rank $n_\Lambda$ with a Euclidean gauge on $\Lambda_{\RR}$ within $\kappa^{O(1)}$ of the basis norm, together with two decreasing exhaustive separated integer filtrations $F$ (active) and $G$ (dormant) on $\Lambda_{\CC}$ having jumps in $[-P, P]$. We set
+\[
+  h(F) := \sum_q q \dim \Gr_F^q,
+  \qquad
+  t := \exp(-\kappa^\beta),
+  \qquad
+  1 - \beta_* \le \eta \le 1,
+\]
+where $0 < \beta_* := \st\beta < 1$. By \cite[Proposition~11.2]{Z}, for generic $\beta$ and a fixed measurement background, we have a band-compatible object $L(\Lambda; F, G)$ obeying \eqref{eq:Z11.4} whenever $[a, b] \supseteq [-b_0, b_0]$, together with four rules:
+\begin{itemize}[leftmargin=1.5em]
+\item \textup{(i)}~\emph{Stability:} $L(\Lambda; F, G)$ is unchanged under $\kappa^{o(1)}$ gauge rescaling, $t^\epsilon$-perturbation of $G$, or $\exp(-C\kappa)$-perturbation of $F$.
+\item \textup{(ii)}~\emph{Maps and products:} An integral map preserving $F, G$ with norm $\le \kappa^{o(1)}$ defines an arrow on every band, and orthogonal direct sums correspond to products.
+\item \textup{(iii)}~\emph{Residues:} If $U \subset \Lambda_{\QQ}$ becomes coordinate after an integral basis change bounded with inverse by $\kappa^{O(1)}$, and admits simultaneous frames adapted to $(U_{\CC}, F)$ within $t^{-O(1)}$ and to $(U_{\CC}, G)$ within $\kappa^{O(1)}$, then on $[a, b] \supseteq [-b_0, b_0]$ the subgroup and quotient residues for $U \cap \Lambda$ are the measurements on $U \cap \Lambda$ and $\Lambda/(U \cap \Lambda)$.
+\item \textup{(v)}~\emph{Markers:} A rank-$1$ lattice with $F, G$ concentrated at index~$0$ and generator length $\kappa^{w_{\markw}}$ is cold strictly left of $w_{\markw}$ and hot strictly right of $w_{\markw}$. On $a < w_{\markw} < b$, the quotient of a bounded orthogonal sum of such markers (common $w_{\markw}$) by a wire subgroup $H$ is hot whenever every nonzero character killing $H$ has shortest residue representative of sup norm at least $\kappa^{w_{\markw} - a + \epsilon}$ for fixed $\epsilon > 0$ (\cite[Lemma~12.8]{Z}).
+\end{itemize}
+
+\item \emph{Seeds, bridges, and arithmetic specialization \textup{(\cite[Definition~10.7, Theorem~10.8, Lemma~10.17, \S12.8, Proposition~12.10, Lemma~12.11, Theorem~12.12]{Z})}.}
+In \cite[Definition~10.7, p.~52]{Z}, a \emph{seed} is a polarized pure variation of Hodge structure of weight~$0$ on a smooth connected base over $\overline{\QQ}$ with a $2$-adic realization and stable lattice. It has an algebraic checkpoint carrying finitely many integral Hodge vectors fixed dyadically over a number field, whose monodromy translates along finitely many punctured rational lines (\emph{shuttles}) through the checkpoint span the fiber. A \emph{bridge} is an algebraic family of maps from punctured rational lines into the seed base sending~$1$ to the checkpoint, with unipotent monodromy at~$0$ and disjoint marked puncture sections (including $\infty$). Theorem~10.8 of \cite[p.~53]{Z} realizes every PG system \cite[Definition~6.7]{Z}, after shrinking and a finite cover, as a subquotient $U_1/U_0$ of the nearby limit at $w = 0$ of a bridge to a seed, with trivial inertia on the quotient and compatible realizations.
+
+As in \cite[\S12.8 \& Theorem~12.12, pp.~100--101]{Z}, fix finitely many bridge families over smooth affine charts $T \to \mathcal{B} \times \AAsp^1_s$, with $\mathcal{B}$ smooth affine and a section over $s = 0$, all defined over a common fixed number field $K_0 \subset \CC$ containing $i$. Each seed call selects one family and $b \in \mathcal{B}(\overline{\QQ})$. Take a data field $K' \supset K_0$ with boundedly many nonempty packets of embeddings $K' \hookrightarrow \CC$ fixing $K_0$, of minimum packet mass $\delta = \min |\text{packet}|/[K':\QQ]$, obeying the height budget \cite[(11.6)]{Z}:
+\begin{equation}\label{eq:Z11.6}
+  1 + \log\kappa + \sum_{\text{distinct calls}} \bigl(1 + \log\kappa + h(b)\bigr) \;\le\; \delta \kappa^\alpha
+\end{equation}
+for $0 < \alpha < 1$, with depths $\le \kappa^\gamma$ ($\alpha < \gamma < 1$) and $[\beta_-, \beta_+] \subset (\max\{\gamma, 7/10, (1+\alpha)/2\}, 1)$. Diagrams proceed in three stages: \textup{(i)} take a product of $O(N)$ seed states on $|s| = e^{-\kappa^\beta}, |w| = e^{-C\kappa}$ with anchors and form one subquotient residue $Y_{\samp}(s, w)$; \textup{(ii)} pass to a specializing $W$-disk $Y(s)$ on $|s| \le e^{-4\kappa^\beta/5}$ (\cite[Proposition~12.10, Lemma~10.17, Lemma~12.11]{Z}) obeying
+\[
+  \sup_{\substack{|s|=e^{-\kappa^\beta}\\ |w|=e^{-C\kappa}}} d_{\mathrm{sig}}\bigl(Y(s), Y_{\samp}(s, w)\bigr) = o(1),
+  \qquad
+  \sup_{|s|\le e^{-C'\kappa}} d_{\mathrm{sig}}\bigl(Y(s), Y(0)\bigr) = o(1);
+\]
+\textup{(iii)} measure a prescribed arithmetic residue of $Y(0)$.
+
+For finite-level wire instructions, \cite[\S11.3, p.~77]{Z} states verbatim: \emph{``At every required finite dyadic level we use the arithmetic realization to identify the wires, with both real copies. One may extend the data field to trivialize these finite fibers and use the resulting abstract groups. The test then specifies subgroups, homomorphisms and identifications in these groups, and may also use auxiliary wires fixed across the embeddings. All instructions are given before the embeddings are selected. They may depend on the internal data and need not descend to a smaller number field. This convention allows, for example, a single row on the arithmetic fiber whose expressions in the Betti markings at two embeddings are different.''} Theorem~12.12 of \cite[p.~101]{Z} states verbatim: \emph{``For the preceding data and prescribed diagrams one can choose one embedding in each packet, one measurement background \textup{(}thermal data and grid\textup{)} at each selected embedding, and a single exponent $\beta \in [\beta_-, \beta_+]$ whose standard part is generic for all selected grids as in Section~12.3, with the following property. For a given diagram, any two specializing disks at selected embeddings give the same measured size, even if the embeddings coincide.''}
+
+\item \emph{Pointwise dyadic monodromy and de~Rham algebraicity \textup{(\cite[Theorems~15.3 and~15.5, pp.~136--139]{Z})}.}
+Theorem~15.3 of \cite[p.~136]{Z} states verbatim: \emph{``In ordinary mathematics, let $V$ be a PG system on level with arithmetic level as above. On any smooth irreducible base of definition, the Zariski closure of the dyadic arithmetic image is the scalar extension to $\QQ_2$ of the generic Mumford--Tate group. This holds also after restriction to smooth irreducible subvarieties over $\overline{\QQ}$, with the field of definition enlarged accordingly.''} Applied to $V = H^{2p}(Y)(p)$ for $Y/F$ over $\Spec F$ (via \cite[Lemma~8.1]{M} with mod-$4$ level as in \cite[\S\S7.6, 15.2]{Z}; see Theorem~\ref{thm:dyadic-rat}), this yields
+\[
+  \overline{\im\bigl(\Gal(k/F) \to \GL(V_{\et, 2})\bigr)}^{\mathrm{Zar}} \;=\; \comp_{Y_j, 2}\bigl(\MT(V_j)_{\QQ_2}\bigr).
+\]
+Theorem~15.5 of \cite[p.~139]{Z} states verbatim: \emph{``Use the low regime of Section~7.4 with subpower degree and length bounds. Let $x \in S$ be low and choose a fixed regular de~Rham frame over $\overline{\QQ}$ on a neighborhood of $x$. For any Hodge vector $v$ of size $u^{O(1)}$ in the sector marking at $x$, the de~Rham coordinates of $c_x(v)$ are low.''} Its closing corollary on \cite[p.~140]{Z} states verbatim: \emph{``In particular a Hodge vector at an ordinary algebraic point has algebraic de~Rham coordinates.''}
+\end{enumerate}
+
+\subsection{The Common \texorpdfstring{$\QQ$}{Q}-Defined Seed Family and Fixed-Shuttle Verification}\label{subsec:app-Q-seed}
+
+We verify that every seed, checkpoint, generating cycle vector, and shuttle from \cite[Theorem~10.8]{Z} for our unit-anchor point systems descends to $\QQ \subset K_0$.
+
+By \cite[Lemma~10.6]{Z}, every affine generator is a subquotient and Tate twist of $H^d(U)(q_0)$ for a principal open
+\[
+  U \;=\; \AAsp^d \setminus \{f = 0\} \;\subset\; \AAsp^d
+\]
+of even dimension $d = 2q_0 > 0$. Padding by $\GG_m$ and $(\PP^1 \times \PP^1) \setminus \Delta$, closed affine embeddings, blowup residues, affine bundles, and general linear sections all act algebraically at both embeddings. For a non-constant algebraic arc (such as $E_{t_0 + \lambda s}$ in Section~\ref{subsec:app-detect}), we choose the auxiliary data of \cite[Lemma~10.6]{Z} generically at the smooth center $s = 0$ so the reduction spreads out over an \'etale neighborhood of $s = 0$.
+
+In \cite[Theorem~10.8, pp.~53--56]{Z}, we take the ambient space $Z = \PP^d \times \PP^1$ over $\QQ$. We choose $D \ge 2$ above $m = \deg f$ meeting the ampleness bounds of \cite[pp.~54--55]{Z}, and we write
+\[
+  \mathcal{P}^\circ \;\subset\; \bigl|\mathcal{O}_{\PP^d \times \PP^1}(D, D)\bigr|_{\QQ}
+\]
+for the $\QQ$-open locus of smooth hypersurfaces. The seed is the variable part of $H^d(Y)(q_0)$ over $\mathcal{P}^\circ$, namely the orthogonal complement of $H^d(\PP^d \times \PP^1)(q_0)$. By Weak and Hard Lefschetz, the $2 \times 2$ intersection matrix on $H^d(\PP^d \times \PP^1)$ has determinant $-D^2 \neq 0$, so both the pairing and the splitting descend to $\QQ$. We intersect with integral cohomology modulo torsion and obtain a $2$-adically stable lattice with an integral signed polarization after scaling.
+
+We fix a $\QQ$-rational plane $\PP^{q_0} \subset \PP^d$ and distinct points $q_1, q_2 \in \PP^1(\QQ)$. Containing $\PP^{q_0} \times \{q_1, q_2\}$ is a $\QQ$-linear condition on $|\mathcal{O}(D, D)|$. Hence the nonempty open set of smooth members in $\mathcal{P}^\circ$ containing both planes (\cite[pp.~54--55]{Z}) is $\QQ$-defined and contains a rational point $Y_{\chk} \in \mathcal{P}^\circ(\QQ)$. We clear denominators from
+\[
+  [\PP^{q_0} \times \{q_1\}] - [\PP^{q_0} \times \{q_2\}]
+\]
+and obtain an integral Hodge vector fixed in the $2$-adic \'etale lattice by $\Gal(k/\QQ)$, whose monodromy translates span the seed fiber (\cite[p.~55]{Z}). The nonempty open set of directions through $Y_{\chk}$ that give a generating shuttle (\cite[p.~55]{Z}) also has a $\QQ$-point, so we obtain a $\QQ$-rational shuttle $L_{\sh} \cong \PP^1_{\QQ} \to |\mathcal{O}(D, D)|_{\QQ}$ meeting $Y_{\chk}$ at $1$ with $\QQ$-defined reduced discriminant $\Delta_{\sh} \subset \PP^1_{\QQ}$. We add finitely many $\QQ$-points including $\infty$ so that $L_{\sh} \setminus \Delta_{\sh}$ is hyperbolic.
+
+Following \cite[pp.~55--56]{Z}, we multiply $x_0^{D-m}$ times the degree-$m$ homogenization of $f$ by a square-free binary form split over $\QQ$:
+\[
+  \prod_{i=1}^D (y - a_i x)
+  \qquad (a_1, \dots, a_D \in \QQ \text{ distinct}).
+\]
+Since $D - m \ge 1$, the hyperplane $x_0 = 0$ enters with positive multiplicity. The singular member $Y_0$ holds $D \ge 2$ horizontal copies $U^{(1)}, \dots, U^{(D)}$ of $U$ whose labels lie over $\QQ$ and agree at both embeddings, while each copy inherits the field of definition of $U$. The differences $r_i - r_1$ in \cite[(10.1)]{Z} come from nearby-cycle restriction to smooth loci over $U$, so \cite[Lemma~10.5]{Z} compares them by the same \'etale maps at both embeddings with no one-embedding rational splitting. Tate twists come from $H^2(\GG_m^2)(1)$ and its dual (\cite[p.~56]{Z}), and sums and products use products of these $\QQ$-seeds and one shuttle factor at a time (\cite[p.~53]{Z}), reparametrizing while fixing $0$ and $1$ to keep punctures disjoint.
+
+For the $\QQ$-shuttle $L_{\sh}$, the divisor $\Delta_{\sh} \subset \PP^1_{\QQ}$ is $\QQ$-defined while its geometric points split over a finite Galois extension $K_{\disc}/K_0$. (Definition~10.7 of \cite[p.~52]{Z} requires only $\overline{\QQ}$-markings and marks only the checkpoint on shuttles; the fixed-field assumption enters in \cite[\S12.8 and \S13.3]{Z}.) Splitting $\Delta_{\sh}$ in the data field and taking all lifts of both packets keeps packet masses and normalized place weights fixed:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item Since $\Delta_{\sh}$ is defined over $\QQ \subset K_0$ and every packet embedding fixes $K_0$, the complex set $\Delta_{\sh}(\CC) \subset \PP^1(\CC)$ is identical across both packets. Hence $L_{\sh}(\CC) \setminus \Delta_{\sh}(\CC)$, its hyperbolic metric, the frame covering, and the two-hole bounds of \cite[Lemma~12.9]{Z} match at every embedding.
+\item In \cite[Lemma~13.2, p.~108]{Z}, the group-algebra frame $F_*$ on $L_{\sh} \setminus \Delta_{\sh}$ descends to a finite extension of the coefficient field. Trivializing a vector bundle over a PID never requires ordering $\Delta_{\sh}$.
+\item In \cite[\S13.3, pp.~108--109]{Z}, shuttle loops through $Y_{\chk}$ subdivide at $K_0$-vertices into steps with flat disks of radius $> 4$ avoiding $\Delta_{\sh}(\CC)$. Since both $K_0$-vertices and $\Delta_{\sh}(\CC)$ match at all embeddings, one fixed set of loops, subdivisions, and disks works for both packets. At $Y_{\chk}$, the checkpoint shear uses the $\Gal(k/\QQ)$-fixed cycle vector, and analytic monodromy translates checking spanning need no common arithmetic coordinates (\cite[p.~109]{Z}).
+\item In \cite[Proposition~13.3, pp.~111--112]{Z} and \cite[\S\S13.4--13.6]{Z}, shuttle jet matrices are independent of $(s, w)$ (\cite[Lemma~13.4, p.~112]{Z}), shuttle-frame bounds add $O(1 + \log\kappa)$ to slopes with field-extension-invariant weights (\cite[p.~112]{Z}), and neither \cite[(13.10)]{Z} nor the volume tests of \cite[Proposition~13.6]{Z} order $\Delta_{\sh}$.
+\end{enumerate}
+Meanwhile, all moving punctures stay pairwise disjoint marked sections over $T$ below, matching \cite[Definition~10.7]{Z}.
+
+\subsection{Non-Connected Base Verification and Packet Budget}\label{subsec:app-spec-F}
+
+Over a single number field $F \supset K_0$, we carry out Section~\ref{subsec:app-Q-seed} for each seed presentation (using constant arcs for constant calls) and apply the power substitution $w \mapsto w^e$ with
+\[
+  e \;:=\; \lcm\{m \ge 1 : \varphi(m) \le R_{\seed}\}
+\]
+so local monodromy at $w = 0$ is unipotent (\cite[p.~56]{Z}). We then pass to a smooth affine \'etale chart $T_F \to \AAsp^1_{s, F}$ carrying $t_0 \in T_F(F)$ over $s = 0$ where all moving punctures ($e$-th root preimages, $0$, $\infty$, all disjoint from $1$) are disjoint marked sections ($\mu_e \subset F$). After a finite enlargement of $F$, every central map is defined over $F$ and every prescribed fixed arithmetic vector is $\Gal(k/F)$-invariant. For non-constant arcs, the general $\QQ$-checkpoint and pencil choice (\cite[p.~55]{Z}) with the stratification of \cite[\S12.8, p.~101]{Z} keeps punctures at $s = 0$ distinct, nonzero, and away from $1$, so the splitting cover is \'etale at $s = 0$ and acquires $t_0 \in T_F(F)$ finitely.
+
+Regarding $\mathcal{B} = \Spec F$ and $T = T_F \to \mathcal{B} \times_{K_0} \AAsp^1_{K_0}$ as smooth affine schemes over $K_0 = \QQ(i)$, we check directly against \cite[\S12.8 and \S\S13.2--13.6]{Z} that $\mathcal{B}_{\CC}$ need not be connected:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item In \cite[\S12.8, p.~100]{Z}, the sole scheme hypotheses are that $\mathcal{B}$ is smooth affine and $T$ is smooth affine \'etale over $\mathcal{B} \times \AAsp^1_s$ with a section over $s = 0$. Connectedness of $\mathcal{B}_{\CC}$ is never used (compare \cite[Theorem~11.4, p.~77]{Z}).
+\item In \cite[Lemma~13.2, p.~108]{Z}, fixing $b$ yields the smooth affine curve $T_b$, treated component by component. In \cite[\S13.3, p.~109]{Z}, the pencil step is an exact algebraic identity requiring no path between endpoints.
+\item In \cite[Proposition~13.3, pp.~110--112]{Z} and \cite[\S\S13.4--13.6]{Z}, local frame radii and slope bounds \cite[(13.6)]{Z} are proved per call center $b$ and place $v$. The adelic volume test \cite[Proposition~13.6, p.~123]{Z} compares each packet against the common deterministic target $E_\infty$, averaging shortfalls across all places before conditioning on each packet.
+\end{enumerate}
+
+We form two packets of embeddings of the data field consisting of all lifts of $\iota_1$ and $\iota_2$. At every subsequent extension (splitting $\Delta_{\sh}$, trivializing finite $2$-adic fibers at the $\kappa$-dependent level, defining frames in \cite[Lemma~13.2]{Z}, and adjoining $\sqrt{2}$ in \cite[Proposition~13.6]{Z}), we take all lifts of both packets. We thus keep the packet mass fixed at
+\[
+  \delta \;=\; \frac{1}{[F : \QQ]} \;>\; 0,
+\]
+independent of $\kappa$. Since we make boundedly many calls of height $h(b) = O(1)$ and depth $O(1)$, we satisfy the budget \eqref{eq:Z11.6} with $\alpha = 1/3$ and depth bound $\gamma = 1/2$, so any closed interval $[\beta_-, \beta_+] \subset (7/10, 1)$ of positive length meets \cite[\S12.8]{Z}.
+
+\subsection{Proof of Theorem~\ref{thm:two-emb} and Admissibility of the Wire Tests}\label{subsec:app-spec-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two-emb}]
+Before we choose embeddings or measurement backgrounds, we fix a standard flag range $[-P, P]$, a bounded band containing all requested bands and strictly containing $[-b_0, b_0]$ from \cite[Proposition~11.2]{Z}, and a large constant $C$ for \cite[Proposition~12.10]{Z}. On the sampling circles
+\[
+  |s| \;=\; e^{-S},
+  \qquad
+  |w| \;=\; e^{-C\kappa}
+  \qquad (S = \kappa^\beta),
+\]
+we grade the seed states along the presentation chains of \cite[Theorem~10.8]{Z}, and we obtain the Hodge objects of the arcs for every turn in $w$ (\cite[Proposition~12.10]{Z}). In the flat $s$-marking, by \cite[Lemma~10.17, p.~71]{Z} each arc gauge stays boundedly equivalent to the central gauge, while the dormant flag moves by $O(e^{-S}) = O(t)$, which beats $t^{1/2}$ and is absorbed by dormant stability \cite[Proposition~11.2(i)]{Z}.
+
+At the Laurent stage, we realize sums and subquotients by products and residues along the common arithmetic instructions. Since the entries and nonzero minors of analytic transport matrices are convergent germs at $z_j$, each nonzero minor has finite vanishing order at $s = 0$. We therefore get adapted frames for active flags and subquotients of norm and inverse norm $O(|s|^{-m_0}) \le t^{-O(1)}$ on $|s| = e^{-S}$, while our central dormant frames have norm $O(1) \le \kappa^{O(1)}$. Saturated lattice intersections commute with $2$-adic completion. After we clear fixed denominators, we handle any rational isogeny $f$ by \cite[Corollary~11.3(i)]{Z} using a cold factor and quotient along $[f, 1]$.
+
+We extend each generated Laurent flag holomorphically across $s = 0$ to its Grassmannian limit $\spmap(P)$ by dividing its Pl\"ucker coordinates by their common $s$-valuation and evaluating at a surviving minor. By continuity of $\langle \lambda(s), \partial_s v(s) \rangle = 0$ in a central flat frame, Griffiths transversality extends from $0 < |s| < \varepsilon$ to $s = 0$. Since derivatives stay bounded on a smaller fixed disk, we obtain from \cite[Lemma~12.11]{Z} specializing disks $Y(s)$ satisfying both the sampling-circle and inner-disk bounds of \cite[\S12.8]{Z}.
+
+Finally, we perform the central sums, subquotients, band gradings, and prescribed pp wire tests. On each side of specialization, we collapse the bounded steps into one product and one subquotient matching \cite[\S12.8]{Z}: we duplicate reused inputs, form sum chains, pull back along quotients, apply transitivity of grading \cite[Proposition~11.1(ii)]{Z}, and multiply specializing disks by constant anchor disks. We fix every finite-level instruction before selecting embeddings and evaluate it on all lifts of both packets. From Sections~\ref{subsec:app-Q-seed}--\ref{subsec:app-spec-F} and \cite[Theorem~12.12]{Z}, we obtain simultaneous measurement backgrounds at $\iota_1$ and $\iota_2$ obeying \cite[Propositions~11.1--11.2 and Lemma~12.8]{Z}, with $\eta_1, \eta_2 \ge 1 - \st\beta > 0$, on which every prescribed test has equal size at both embeddings.
+\end{proof}
+
+We record explicitly why the two applications of Theorem~\ref{thm:two-emb} in Sections~\ref{sec:short-graph} and~\ref{sec:main-proofs} satisfy every hypothesis of \cite[\S12.8]{Z} without circularity:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Arrow transport in Theorem~\ref{thm:dyadic-rat}.} In Stages~\textup{(i)}--\textup{(ii)} of \cite[\S12.8]{Z}, we call only the constant-arc systems $\one$ and $V = H^{2p}(Y)(p)$ from seeds, whose rational Betti presentations are $H^{2p}_B(Y_1, \QQ)(p)$ and $H^{2p}_B(Y_2, \QQ)(p)$ with $O(1)$ call heights/depths and constant packet mass $\delta = 1/[F:\QQ]$. The $\kappa$-dependent wire map $f : 1 \mapsto v_{\et} \pmod{2^{5Bn}}$ enters strictly at Stage~\textup{(iii)} on the trivialized finite \'etale fiber $H^{2p}_{\et}(Y_k, (\ZZ/2^{5Bn}\ZZ)(p))/\tors$ over a finite Galois extension $K' \supset F$. Taking all lifts of both packets leaves $\delta = 1/[F:\QQ]$, the height budget \eqref{eq:Z11.6}, and the slope budget \cite[Proposition~13.3, p.~110]{Z} unchanged, with unbounded trivializing degree permitted by \cite[\S13.3, p.~109]{Z}. Because $\Gal(k/F)$ fixes $v_{\et}$ and $w \in \Lambda_2 \otimes \ZZ_2$, $f$ evaluates to $1 \mapsto v \pmod{2^{5Bn}}$ on the $\iota_1$-packet and to $1 \mapsto w \pmod{2^{5Bn}}$ on the $\iota_2$-packet, matching the arrow-transport mechanism of \cite[Theorem~15.3, p.~137]{Z} across two embeddings as permitted by \cite[\S11.3, p.~77; \S12.8, p.~100]{Z}. At $\iota_2$, Theorem~\ref{thm:dyadic-rat} relies solely on \eqref{eq:Z11.1}, \cite[Proposition~11.2(ii)]{Z} for $\ell$, \cite[Proposition~11.1(i)]{Z}, and \cite[Proposition~11.2(v)]{Z}, never \cite[Proposition~11.2(iii)]{Z}.
+\item \emph{Subgroup residue in Theorem~\ref{thm:dr-match}.} Over the extension $F'/F$ of Proposition~\ref{prop:paired-flags}, the paired active-flag diagram for $W = V \oplus \one$ uses finitely many seed calls of $O(1)$ height and depth with constant packet mass $\delta = 1/[F':\QQ]$, yielding specializing disks at both selected embeddings. Because Theorem~\ref{thm:dyadic-rat} has already proved rationality of $L_2 = \QQ(w, 1)$, both $L_1 = \QQ(v, 1)$ and $L_2 = \QQ(\widetilde{w}, d)$ are fixed rational lines with primitive generators $(v, 1)$ and $(\widetilde{w}, d)$. Integral basis changes putting $L_j$ in coordinate position have fixed $O(1) \le \kappa^{O(1)}$ norm and inverse norm, and simultaneous frames adapted to $L_{j, \CC}$ and either $F_j$ or $G_j$ have fixed $O(1) \le \kappa^{O(1)} \le t^{-O(1)}$ norm unconditionally in both cases $c_2(w) = \sigma u$ and $c_2(w) \neq \sigma u$. Hence \cite[Proposition~11.2(iii)]{Z} applies on $[-B_0, B_0]$ at both embeddings without assuming $c_2(w) = \sigma u$.
+\end{enumerate}
+
+\section{Complex Conjugation Signs and Arbitrary-Subfield Reduction \texorpdfstring{\protect\\* (Proof of Proposition~\ref{prop:complex-conj})}{(Proof of Proposition 2.2)}}\label{app:complex-conj}
+
+\begin{proof}[Proof of Proposition~\ref{prop:complex-conj}]
+Let $c_\infty : \CC \to \CC$ be complex conjugation, and let $F_\infty : X^{c_\infty}(\CC) \xrightarrow{\;\sim\;} X(\CC)$ be the antiholomorphic diffeomorphism induced by $\tilde{c}_\infty : X^{c_\infty} \to X$ over $\Spec c_\infty$. On singular cohomology, $F_\infty^*$ maps $H^{2p}(X(\CC), \QQ)$ isomorphically onto $H^{2p}(X^{c_\infty}(\CC), \QQ)$ and swaps $H^{a,b}(X(\CC))$ with $H^{b,a}(X^{c_\infty}(\CC))$. Write $v \in \Hdg^p(X)$ as $v = (2\pi i)^p v_0$ with $v_0 \in H^{2p}(X(\CC), \QQ)$, and set
+\[
+  v^{c_\infty} \;:=\; (-1)^p (2\pi i)^p F_\infty^*(v_0) \;=\; (-2\pi i)^p F_\infty^*(v_0) \;\in\; H^{2p}_B(X^{c_\infty}, \QQ)(p).
+\]
+Since $F_\infty^*$ maps $H^{p,p}(X(\CC))$ onto $H^{p,p}(X^{c_\infty}(\CC))$, we have $v^{c_\infty} \in \Hdg^p(X^{c_\infty})$. We check both comparison identities:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{De~Rham comparison.} Compute $H^{2p}_{\dR}(X/\CC)$ from the smooth complex de~Rham complex $\mathcal{A}^\bullet_{X(\CC)}$. For a local holomorphic coordinate $f$ on $X$, the conjugate coordinate on $X^{c_\infty}$ is $f^{c_\infty} := \overline{f \circ F_\infty}$, so $c_{\infty, \dR}(df) = df^{c_\infty} = \overline{F_\infty^*(df)}$. Hence $c_{\infty, \dR}$ sends any smooth $2p$-form $\omega$ to $\overline{F_\infty^* \omega}$. Represent $v_0$ by a real closed $2p$-form $\eta_0$ (with $\overline{\eta_0} = \eta_0$). Then $(2\pi i)^p \eta_0$ represents $c_X(v)$, and its conjugate is
+\[
+  \overline{F_\infty^*\bigl((2\pi i)^p \eta_0\bigr)} \;=\; (-2\pi i)^p F_\infty^*(\eta_0),
+\]
+which represents $c_{X^{c_\infty}}(v^{c_\infty})$.
+
+\item \emph{$2$-adic \'etale comparison.} For each $n \ge 1$, the morphism $\tilde{c}_\infty : X^{c_\infty} \to X$ induces the pullback $F_\infty^*$ on $H^{2p}(-, \ZZ/2^n\ZZ)$ and the sheaf map $\tilde{c}_\infty^* \mu_{2^n, X} \xrightarrow{\sim} \mu_{2^n, X^{c_\infty}}$ acting on $\mu_{2^n}(\CC)$ by $\zeta \mapsto \zeta^{-1}$. On $\mu_{2^n}^{\otimes p}$, this multiplies $\exp(2\pi i / 2^n)^{\otimes p}$ by $(-1)^p$. Passing to the inverse limit over $n$ and inverting $2$, we obtain
+\[
+  c_{\infty, \et, 2}\bigl(\comp_{X, 2}(v)\bigr) \;=\; \comp_{X^{c_\infty}, 2}\bigl((-1)^p (2\pi i)^p F_\infty^*(v_0)\bigr) \;=\; \comp_{X^{c_\infty}, 2}(v^{c_\infty}).
+\]
+\end{enumerate}
+
+For any $\sigma \in \Aut(\CC)$, either $\sigma(i) = i$ or $(c_\infty \circ \sigma)(i) = i$. By functoriality, we have
+\[
+  (c_\infty \circ \sigma)_{\dR} = c_{\infty, \dR} \circ \sigma_{\dR},
+  \qquad
+  (c_\infty \circ \sigma)_{\et, 2} = c_{\infty, \et, 2} \circ \sigma_{\et, 2}.
+\]
+The case of $c_\infty$ thus reduces Theorem~\ref{thm:abs-hodge} for $\sigma$ on $Y/E$ to $c_\infty \circ \sigma$, which fixes~$i$. Replacing $E$ by the Galois closure of $E(i)/\QQ$ finishes this reduction.
+
+Now suppose assertions~\textup{(1)} and~\textup{(2)} of Theorem~\ref{thm:abs-hodge} hold for all $\sigma \in \Aut(\CC)$. Take any subfield $E \subset \CC$, a class $u \in H^{2p}_{\dR}(X/E)(p)$ Hodge at $\iota_1 : E \hookrightarrow \CC$, and a second embedding $\iota_2 : E \hookrightarrow \CC$ with extensions $\bar{\iota}_1, \bar{\iota}_2 : \overline{E} \hookrightarrow \CC$. We descend $X$ and $u$ to a finitely generated subfield $E_0 \subset E$, obtaining $u_0 \in H^{2p}_{\dR}(X_0/E_0)(p)$ pulling back to $u$. Both $\bar{\iota}_1(\overline{E_0})$ and $\bar{\iota}_2(\overline{E_0})$ are countable subfields of $\CC$ of transcendence codimension $2^{\aleph_0}$. Extending $\bar{\iota}_2|_{\overline{E_0}} \circ (\bar{\iota}_1|_{\overline{E_0}})^{-1}$ by a bijection of transcendence bases produces $\sigma \in \Aut(\CC)$ with $\sigma \circ \bar{\iota}_1|_{\overline{E_0}} = \bar{\iota}_2|_{\overline{E_0}}$. We apply Theorem~\ref{thm:abs-hodge} to $v = c_{X_{0, \iota_1}}^{-1}(\iota_1(u_0))$ on $X_{0, \iota_1}$ and $\sigma$. That yields the de~Rham comparison on $X_{\iota_2} \cong (X_{0, \iota_1})^\sigma$. Smooth proper base change for \'etale cohomology between algebraically closed fields,
+\[
+  H^{2p}_{\et}(X_{0, \overline{E_0}}, \QQ_2(p)) \;\xrightarrow{\;\sim\;}\; H^{2p}_{\et}(X_{\overline{E}}, \QQ_2(p)),
+\]
+matches the $2$-adic comparison classes on the nose, and by injectivity of $c_{X_{\iota_1}}$ the resulting class in $H^{2p}_{\et}(X_{\overline{E}}, \QQ_2(p))$ is independent of the choice of extension $\bar{\iota}_1$ of $\iota_1$ (fixing $\iota_2 = \iota_1$ across all extensions).
+\end{proof}
+
+\section*{Acknowledgments}
+
+This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness. Additionally, the main results have been verified through multi-kernel machine-checked formalization (Lean 4, Comparator, and nanoda).
+
+\begingroup\raggedright
+\begin{thebibliography}{DMOS82}
+
+\bibitem[And96]{And96}
+Y.~Andr\'e, \emph{Pour une th\'eorie inconditionnelle des motifs}, Publ.\ Math.\ IH\'ES \textbf{83} (1996), 5--49. \href{https://doi.org/10.1007/BF02698643}{doi:10.1007/BF02698643}
+
+\bibitem[SGA4]{SGA4}
+M.~Artin, A.~Grothendieck, and J.-L.~Verdier, \emph{Th\'eorie des topos et cohomologie \'etale des sch\'emas \textup{(}SGA~4\textup{)}}, Lecture Notes in Mathematics \textbf{269, 270, 305}, Springer-Verlag, 1972--1973.
+
+\bibitem[CDK95]{CDK95}
+E.~Cattani, P.~Deligne, and A.~Kaplan, \emph{On the locus of Hodge classes}, J.\ Amer.\ Math.\ Soc.\ \textbf{8} (1995), 483--506. \href{https://doi.org/10.1090/S0894-0347-1995-1273413-2}{doi:10.1090/S0894-0347-1995-1273413-2}
+
+\bibitem[CS11]{CS11}
+F.~Charles and C.~Schnell, \emph{Notes on absolute Hodge classes}, in \emph{Hodge Theory} (E.~Cattani, F.~El~Zein, P.~A.~Griffiths, and L\^e D\~ung Tr\'ang, eds.), Mathematical Notes \textbf{49}, Princeton Univ.\ Press, 2014, pp.~469--530. \href{https://doi.org/10.1515/9781400851478.469}{doi:10.1515/9781400851478.469} (\href{https://arxiv.org/abs/1101.3647}{arXiv:1101.3647})
+
+\bibitem[Del70]{Del70}
+P.~Deligne, \emph{\'Equations diff\'erentielles \`a points singuliers r\'eguliers}, Lecture Notes in Mathematics \textbf{163}, Springer-Verlag, 1970. \href{https://doi.org/10.1007/BFb0061194}{doi:10.1007/BFb0061194}
+
+\bibitem[Del71]{Del71}
+P.~Deligne, \emph{Th\'eorie de Hodge, II}, Publ.\ Math.\ IH\'ES \textbf{40} (1971), 5--57. \href{https://doi.org/10.1007/BF02684692}{doi:10.1007/BF02684692}
+
+\bibitem[Del72]{Del72}
+P.~Deligne, \emph{La conjecture de Weil pour les surfaces K3}, Invent.\ Math.\ \textbf{15} (1972), 206--226. \href{https://doi.org/10.1007/BF01404126}{doi:10.1007/BF01404126}
+
+\bibitem[DMOS82]{DMOS82}
+P.~Deligne, J.~S.~Milne, A.~Ogus, and K.-y.~Shih, \emph{Hodge Cycles, Motives, and Shimura Varieties}, Lecture Notes in Mathematics \textbf{900}, Springer-Verlag, 1982 (including Ch.~I, P.~Deligne, \emph{Hodge cycles on abelian varieties}, notes by J.~S.~Milne, pp.~9--100). \href{https://doi.org/10.1007/978-3-540-38955-2}{doi:10.1007/978-3-540-38955-2}
+
+\bibitem[Des26]{Des26}
+A.~Desai, \emph{Algebraic relations among periods of K3 surfaces}, Hexagon preprint 2612.01676v1, December 2026 (\url{https://hexagonmath.org/2612.01676}).
+
+\bibitem[Gro66]{Gro66}
+A.~Grothendieck, \emph{On the de~Rham cohomology of algebraic varieties}, Publ.\ Math.\ IH\'ES \textbf{29} (1966), 95--103. \href{https://doi.org/10.1007/BF02684807}{doi:10.1007/BF02684807}
+
+\bibitem[KOU23]{KOU23}
+B.~Klingler, A.~Otwinowska, and D.~Urbanik, \emph{On the fields of definition of Hodge loci}, Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ (4) \textbf{56} (2023), 1299--1312. \href{https://doi.org/10.24033/asens.2555}{doi:10.24033/asens.2555}
+
+\bibitem[LL26]{LL26}
+C.~D.~Long and A.-A.~Le~Blanc, \emph{A relative Grothendieck--Andr\'e period theorem for arbitrary mixed Nori motives}, Hexagon preprint 2612.01663v1, December 2026 (\url{https://hexagonmath.org/2612.01663}).
+
+\bibitem[M]{M}
+OpenAI, \emph{Monodromy and algebraic relations among periods}, preprint, December~9, 2026 (December~11, 2026 edition; \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{github.com/openai/math}).
+
+\bibitem[Z]{Z}
+OpenAI, \emph{Effective Zilber--Pink for mixed Shimura varieties}, preprint, December~11, 2026 (\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{github.com/openai/math}).
+
+\bibitem[Voi07]{Voi07}
+C.~Voisin, \emph{Hodge loci and absolute Hodge classes}, Compos.\ Math.\ \textbf{143} (2007), 945--958. \href{https://doi.org/10.1112/S0010437X07002837}{doi:10.1112/S0010437X07002837}
+
+\bibitem[Voi13]{Voi13}
+C.~Voisin, \emph{Hodge loci}, in \emph{Handbook of Moduli}, Vol.~III (G.~Farkas and I.~Morrison, eds.), Adv.\ Lect.\ Math.\ \textbf{26}, Int.\ Press, 2013, pp.~507--546.
+
+\bibitem[ZY26]{ZY26}
+Y.~Zhang and Y.~Yang, \emph{Period loci, Hodge classes and dyadic monodromy: A conditional comparison of the Tate and Hodge conjectures}, Hexagon preprint 2612.01726v1, December 2026 (\url{https://hexagonmath.org/2612.01726}).
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

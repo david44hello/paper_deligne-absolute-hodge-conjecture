@@ -1,21 +1,70 @@
 # Deligne's Absolute Hodge Conjecture Holds for All Smooth Projective Complex Varieties
 
-**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
+**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v2.00` (with Lean 4 formalization)
 
 **Preprint links:**
-- Zenodo DOI (all versions): https://doi.org/10.5281/zenodo.25167382 (v1.01: https://doi.org/10.5281/zenodo.25167383)
-- Hexagon: https://hexagonmath.org/2612.01812 (`hexagon:2612.01812`)
+- Zenodo Concept DOI (all versions): [https://doi.org/10.5281/zenodo.25167382](https://doi.org/10.5281/zenodo.25167382)
+- HexagonMath: [https://hexagonmath.org/2612.01812](https://hexagonmath.org/2612.01812) (`hexagon:2612.01812`)
 
 ## Abstract
 
-We prove Deligne's Absolute Hodge Conjecture (Charles–Schnell Conjecture 25) for every smooth projective complex variety, together with simultaneous 2-adic étale compatibility. For every smooth projective variety X/C, every rational Hodge class on X, and every field automorphism sigma in Aut(C), the algebraic de Rham conjugate is the de Rham realization of a unique rational Hodge class on the conjugate variety X^sigma, which simultaneously coincides with the 2-adic étale conjugate. The theorem extends to all weight-zero rational Hodge tensors. As consequences, we establish full Aut(C)-equivariance and arbitrary-subfield descent of projected and total Hodge loci over every subfield k_0 of C (including k_0 = Q, settling Charles–Schnell Corollary 49), and prove Aut(C)-conjugation of algebraic de Rham Mumford–Tate groups together with 2-adic isomorphism.
+We prove Deligne's Absolute Hodge Conjecture in its algebraic de Rham formulation (Charles–Schnell Conjecture 25) for every smooth projective complex variety, with simultaneous `2`-adic étale compatibility. Earlier results covered abelian varieties, motivated cycles, and automorphisms fixing `ℚ̄`; arbitrary automorphisms of `ℂ` on general varieties remained open. For any smooth projective variety `X/ℂ`, rational Hodge class `v` on `X`, and `σ ∈ Aut(ℂ)`, we show that the algebraic de Rham conjugate of `v` comes from a unique rational Hodge class on the conjugate variety `X^σ` matching its `2`-adic étale conjugate (odd primes remain open). Our proof combines the arithmetic specialization and dyadic group comparison theorems of OpenAI (December 11, 2026) with a two-embedding comparison over `ℚ(i)`. We extend this to all weight-zero Hodge tensors, deduce Hodge-locus descent over every subfield `k₀ ⊂ ℂ` including `ℚ` (Charles–Schnell Corollary 49), and prove `Aut(ℂ)`-conjugation of algebraic de Rham Mumford–Tate groups.
 
-## Files (`v1.01`)
+---
 
-- `P_121A_v1.01.pdf` — First-version manuscript (31 pages, 4 figures; MD5 `700c31430c44aa66db53ecf6fdc8fe8e`).
-- `P_121A_v1.01.tex` — Complete standalone LaTeX source (all 4 TikZ figures embedded inline; MD5 `06ba599e4c9130206119d75533e7ca15`).
-- `cover_letter_121A_v1.00.pdf` — Sample 1-page cover letter (MD5 `d352dce3c62da31e1f3f83df6de8f93b`).
+## Preprint (`paper/`)
 
-## Rights
+- [`paper/P_121A_v2.05.pdf`](paper/P_121A_v2.05.pdf) — Frozen `v2.00` manuscript PDF (`30` pages, 4 inline TikZ figures).
+- [`paper/deligne_absolute_hodge_v2.00.tex`](paper/deligne_absolute_hodge_v2.00.tex) — Complete standalone LaTeX source (all 4 TikZ figures embedded inline; compiles directly with zero external image files).
 
-All rights reserved. Copyright (C) 2026 Dave Goel.
+---
+
+## Lean 4 Formalization (`lean/` & `comparator/`)
+
+The Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) formalization under `lean/` and `comparator/` verifies **30 mapped Lean 4 declarations** (`lean/CLAIM_MAP.tsv`) checked with `lake comparator` using `nanoda 0.4.32`, with **zero `sorry`**, **zero custom axioms**, and only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`):
+
+- **20 unconditional pure-Mathlib theorems** across Sections 2–5 and Appendix A (`Proofs/Section2Reduction.lean`, `Proofs/Section4DyadicRat.lean`, `Proofs/Section5ActiveFlag.lean`, `Proofs/Section5LociMT.lean`, `Proofs/AppendixPairedFlags.lean`).
+- **5 concrete non-vacuity witnesses (`nv_*`)** inhabiting all 5 explicit input structures (`AbsoluteHodgeInput`, `HodgeTensorInput`, `HodgeLociInput`, `MumfordTateInput`, `PairedFlagInput`).
+- **5 conditional headline deductions** (`thm_1_1`–`thm_1_4`, `prop_5_1`) deducing Theorems 1.1–1.4 and Proposition 5.1 from their explicit typed input records in `lean/AbsoluteHodge/Defs/Inputs.lean`.
+- **Scope boundary:** External geometric realizations and imported analytic specialization theorems remain proved in the paper (see [lean/README.md](lean/README.md) and [lean/CLAIM_MAP.tsv](lean/CLAIM_MAP.tsv) for full per-declaration disclosure).
+
+> **Version & anchor notes:**
+> 1. **`v2.00` anchor crosswalk:** `lean/` and `comparator/` are preserved byte-for-byte from the verified `30/30` statement lock; in `v2.00`, the height-budget equation cited as Section 3.3 / Eq. (3.3) in `lean/CLAIM_MAP.tsv` appears in Appendix B (`\eqref{eq:Z11.6}`).
+> 2. **Pre-existing tag `v2.01`:** Release tag `v2.00` on `main` ships the `v2.00` preprint together with the full `30/30` Lean 4 formalization (`lean/` & `comparator/`); the pre-existing standalone `v2.01` tag (isolating the dyadic-sampling theorem `DyadicSampling.sharp_dyadic_sampling`) remains preserved untouched in git history.
+
+---
+
+## How to Verify
+
+From the repository root:
+
+```bash
+sha256sum -c SHA256SUMS && (
+  cd lean &&
+  sha256sum -c FROZEN_STATEMENTS_SHA256SUMS &&
+  ./scripts/check.sh
+)
+```
+
+For independent statement comparison against `comparator/Challenge.lean`, see [comparator/README.md](comparator/README.md).
+
+---
+
+## Repository Layout
+
+| Path | Role |
+|---|---|
+| `paper/` | Frozen `v2.00` preprint PDF (`P_121A_v2.05.pdf`, `30` pages) and standalone LaTeX source (`deligne_absolute_hodge_v2.00.tex`) |
+| `lean/` | Lean 4.35.0 formalization (`AbsoluteHodge`, `30/30` declarations), `CLAIM_MAP.tsv`, `FROZEN_STATEMENTS_SHA256SUMS`, `AUDIT.md`, `scripts/check.sh`, `LICENSE` |
+| `comparator/` | Lake Comparator challenge (`Challenge.lean`, `comparator.json`, `lakefile.toml`, `README.md`) |
+| `SHA256SUMS` | Root SHA-256 manifest for preprint, metadata, and `lean/FROZEN_STATEMENTS_SHA256SUMS` |
+| `CITATION.cff` | Citation metadata (`v2.00`, Zenodo Concept DOI `10.5281/zenodo.25167382`) |
+| `LICENSE` | Dual-scope license (`All rights reserved` for `paper/`; Apache License 2.0 for `lean/` & `comparator/`) |
+
+---
+
+## License
+
+- **Preprint manuscript (`paper/`):** All rights reserved. Copyright © 2026 Dave Goel (see [LICENSE](LICENSE)).
+- **Lean 4 formalization and Lake Comparator files (`lean/`, `comparator/`):** Copyright © Dave Goel 2026–now. Licensed under the Apache License, Version 2.0 (see [lean/LICENSE](lean/LICENSE)).

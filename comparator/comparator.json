@@ -1,0 +1,42 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "AbsoluteHodge",
+  "definition_names": [],
+  "theorem_names": [
+    "AbsoluteHodge.pullback_reduction_from_number_field",
+    "AbsoluteHodge.complex_conjugation_tate_twist_and_K0_reduction",
+    "AbsoluteHodge.wire_size_and_arrow_test_calculus",
+    "AbsoluteHodge.seed_intersection_det_and_height_budget",
+    "AbsoluteHodge.hodge_riemann_gram_rationality_criterion",
+    "AbsoluteHodge.shear_matrix_graph_isomorphism",
+    "AbsoluteHodge.short_graph_marker_threshold_arithmetic",
+    "AbsoluteHodge.dyadic_consecutive_determinant_rationality",
+    "AbsoluteHodge.odd_denominator_saturated_line_and_dr_lock",
+    "AbsoluteHodge.poincare_kunneth_weight_zero_tensor_bookkeeping",
+    "AbsoluteHodge.countable_orbit_implies_algebraic",
+    "AbsoluteHodge.hodge_locus_baire_maximality_bijection",
+    "AbsoluteHodge.finite_orbit_and_char0_galois_descent",
+    "AbsoluteHodge.mumford_tate_stabilizer_conjugation",
+    "AbsoluteHodge.block_diagonal_mt_factor_projection",
+    "AbsoluteHodge.kummer_path_difference_and_splitting",
+    "AbsoluteHodge.homogeneous_degree_taylor_separation",
+    "AbsoluteHodge.differential_operator_commutator_rigidity",
+    "AbsoluteHodge.griffiths_transversality_closure",
+    "AbsoluteHodge.specialization_and_flag_forcing_reconstruction",
+    "AbsoluteHodge.nv_absolute_hodge_input",
+    "AbsoluteHodge.nv_hodge_tensor_input",
+    "AbsoluteHodge.nv_hodge_loci_input",
+    "AbsoluteHodge.nv_mumford_tate_input",
+    "AbsoluteHodge.nv_paired_flag_input",
+    "AbsoluteHodge.thm_1_1_absolute_hodge_and_2adic",
+    "AbsoluteHodge.thm_1_2_weight_zero_hodge_tensors",
+    "AbsoluteHodge.thm_1_3_hodge_loci_equivariance_and_descent",
+    "AbsoluteHodge.thm_1_4_mumford_tate_conjugation",
+    "AbsoluteHodge.prop_5_1_paired_flag_generation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

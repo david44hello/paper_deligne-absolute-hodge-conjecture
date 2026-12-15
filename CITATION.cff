@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you cite this preprint or Lean 4 formalization, please use the metadata below."
+type: article
+title: "Deligne's Absolute Hodge Conjecture Holds for All Smooth Projective Complex Varieties"
+authors:
+  - family-names: "Goel"
+    given-names: "Dave"
+    orcid: "https://orcid.org/0009-0008-7568-1943"
+date-released: "2026-12-15"
+version: "2.00"
+doi: "10.5281/zenodo.25167382"
+url: "https://github.com/david44hello/paper_deligne-absolute-hodge-conjecture"
+keywords:
+  - "absolute Hodge classes"
+  - "Hodge conjecture"
+  - "Hodge loci"
+  - "Mumford-Tate groups"
+  - "arithmetic specialization"
+  - "Galois conjugation"
+  - "Lean 4 formalization"
