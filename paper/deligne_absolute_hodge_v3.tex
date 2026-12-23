@@ -104,19 +104,29 @@
 \newcommand{\one}{\mathbf{1}}
 
 \title[Deligne's Absolute Hodge Conjecture]{Deligne's Absolute Hodge Conjecture Holds for All Smooth Projective Complex Varieties}
-\author[Dave Goel]{Dave Goel\\[6pt]\normalfont\footnotesize\NoCaseChange{First version: December 13, 2026. This version: December 15, 2026.}}
+\author[Dave Goel]{Dave Goel\\[4pt]\normalfont\footnotesize\NoCaseChange{\href{https://doi.org/10.5281/zenodo.25167383}{December 13, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/HLRMB.YHBXF}{mathpreprints.org/HLRMB.YHBXF}}}
 \subjclass[2020]{Primary 14C30; Secondary 14D07, 14F20, 14F40, 11G35}
 \keywords{absolute Hodge classes, Hodge conjecture, Hodge loci, Mumford--Tate groups, arithmetic specialization, Galois conjugation}
 
+\usepackage{xurl}
+\dimen\footins=9.2in
 \begin{document}
 
 \begin{abstract}
-We prove Deligne's Absolute Hodge Conjecture in its algebraic de~Rham formulation (Charles--Schnell Conjecture~25) for every smooth projective complex variety, with simultaneous $2$-adic \'etale compatibility. Earlier results covered abelian varieties, motivated cycles, and automorphisms fixing $\overline{\QQ}$; arbitrary automorphisms of $\CC$ on general varieties remained open. For any smooth projective variety $X/\CC$, rational Hodge class $v$ on $X$, and $\sigma \in \Aut(\CC)$, we show that the algebraic de~Rham conjugate of $v$ comes from a unique rational Hodge class on the conjugate variety $X^\sigma$ matching its $2$-adic \'etale conjugate (odd primes remain open). Our proof combines the arithmetic specialization and dyadic group comparison theorems of OpenAI (December~11, 2026) with a two-embedding comparison over $\QQ(i)$. We extend this to all weight-zero Hodge tensors, deduce Hodge-locus descent over every subfield $k_0 \subset \CC$ including $\QQ$ (Charles--Schnell Corollary~49), and prove $\Aut(\CC)$-conjugation of algebraic de~Rham Mumford--Tate groups. To the extent permitted by Lean~4 (Mathlib), these results are formalized in Lean~4.\footnotemark[1]
+We prove Deligne's Absolute Hodge Conjecture in its algebraic de~Rham formulation (Charles--Schnell Conjecture~25) for every smooth projective complex variety, with simultaneous $2$-adic \'etale compatibility. Earlier results covered abelian varieties, motivated cycles, and automorphisms fixing $\overline{\QQ}$; arbitrary automorphisms of $\CC$ on general varieties remained open. For any smooth projective variety $X/\CC$, rational Hodge class $v$ on $X$, and $\sigma \in \Aut(\CC)$, we show that the algebraic de~Rham conjugate of $v$ comes from a unique rational Hodge class on the conjugate variety $X^\sigma$ matching its $2$-adic \'etale conjugate (odd primes remain open). Our proof combines the arithmetic specialization and dyadic group comparison theorems of OpenAI (December~11, 2026) with a two-embedding comparison over $\QQ(i)$. We extend this to all weight-zero Hodge tensors, deduce Hodge-locus descent over every subfield $k_0 \subset \CC$ including $\QQ$ (Charles--Schnell Corollary~49), and prove $\Aut(\CC)$-conjugation of algebraic de~Rham Mumford--Tate groups.\footnotemark[2]
 \end{abstract}
 
 \maketitle
-\setcounter{footnote}{1}
-\footnotetext[1]{Twenty supporting algebraic, dyadic, and Hodge-theoretic theorems, five consistency witnesses, and the five conditional headline deductions for Theorems~\ref{thm:abs-hodge}--\ref{thm:mt-conj} and Proposition~\ref{prop:paired-flags} are proved in Lean~4 (Mathlib), while the external geometric realizations and imported analytic specialization theorems remain proved in this paper. Checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32. Lean source:\\\url{https://github.com/david44hello/paper_deligne-absolute-hodge-conjecture}}
+{\renewcommand{\footnotesize}{\fontsize{6.6}{7.5}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_deligne-absolute-hodge-conjecture/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}\raggedright
+\item \textbf{2026-12-13, 21:48 UTC} --- v1.01: \href{https://doi.org/10.5281/zenodo.25167383}{doi:10.5281/zenodo.25167383} (latest \href{https://doi.org/10.5281/zenodo.25167382}{25167382}) $\cdot$ \href{https://hexagonmath.org/2612.01812}{Hexagon 2612.01812}
+\item \textbf{2026-12-15, 19:42 UTC} --- v2.00: \href{https://doi.org/10.5281/zenodo.25252506}{doi:10.5281/zenodo.25252506} $\cdot$ \href{https://github.com/david44hello/paper_deligne-absolute-hodge-conjecture/tree/v2.00}{GitHub v2.00}
+\item \textbf{2026-12-23, 16:37 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25574650}{doi:10.5281/zenodo.25574650} $\cdot$ \href{https://github.com/david44hello/paper_deligne-absolute-hodge-conjecture/tree/v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_deligne-absolute-hodge-conjecture/tree/v2.00/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-12-18-000023} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000023&version=1} registers 1 selected statement, the scalar dyadic-sampling threshold for~Theorem~4.1, on tag \url{https://github.com/david44hello/paper_deligne-absolute-hodge-conjecture/tree/v2.01/lean} ). 9 of 30 checked statements are proved unconditionally (four supporting algebraic, graph-isomorphism, countability, and Kummer-path lemmas of~Sections~3--5 and~Appendix~A and five abstract input-record consistency witnesses), and 21 (sixteen supporting reduction, dyadic-rationality, Hodge-locus, stabilizer, and flag-closure lemmas of~Sections~2--5 and~Appendix~A together with the five headline deductions for~Theorems~1.1--1.4 and~Proposition~5.1) are proved from cited results of Grothendieck, SGA~4, Zhou--Yin, and OpenAI on arithmetic specialization and dyadic comparison together with unformalized own steps of this paper across~Propositions~2.1--2.2, Theorems~3.2, 4.1, and~5.2, Sections~5.3--5.5, and~Appendices~A--C, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). The unconditional geometric statements of~Theorems~1.1--1.4 and~Proposition~5.1, the construction of the five geometric input interfaces, and the analytic specialization and Mumford--Tate realizations are not formalized as stated.}
+}
+\setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:intro}
 
@@ -1474,7 +1484,7 @@ matches the $2$-adic comparison classes on the nose, and by injectivity of $c_{X
 
 \section*{Acknowledgments}
 
-This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness. Additionally, the main results have been verified through multi-kernel machine-checked formalization (Lean 4, Comparator, and nanoda).
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begingroup\raggedright
 \begin{thebibliography}{DMOS82}

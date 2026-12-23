@@ -6,8 +6,8 @@ authors:
   - family-names: "Goel"
     given-names: "Dave"
     orcid: "https://orcid.org/0009-0008-7568-1943"
-date-released: "2026-12-15"
-version: "2.00"
+date-released: "2026-12-23"
+version: "v3"
 doi: "10.5281/zenodo.25167382"
 url: "https://github.com/david44hello/paper_deligne-absolute-hodge-conjecture"
 keywords:
@@ -17,4 +17,3 @@ keywords:
   - "Mumford-Tate groups"
   - "arithmetic specialization"
   - "Galois conjugation"
-  - "Lean 4 formalization"

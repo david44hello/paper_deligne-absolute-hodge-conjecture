@@ -1,11 +1,11 @@
 # Deligne's Absolute Hodge Conjecture Holds for All Smooth Projective Complex Varieties
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2.00` (with Lean 4 formalization)
-
-**Preprint links:**
-- Zenodo Concept DOI (all versions): [https://doi.org/10.5281/zenodo.25167382](https://doi.org/10.5281/zenodo.25167382)
-- HexagonMath: [https://hexagonmath.org/2612.01812](https://hexagonmath.org/2612.01812) (`hexagon:2612.01812`)
+**Version:** v3  
+**Permanent record:** https://mathpreprints.org/HLRMB.YHBXF  
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25574650  
+**Zenodo (all versions):** https://doi.org/10.5281/zenodo.25167382  
+**Hexagon:** https://hexagonmath.org/2612.01812  
 
 ## Abstract
 
@@ -15,54 +15,13 @@ We prove Deligne's Absolute Hodge Conjecture in its algebraic de Rham formulatio
 
 ## Preprint (`paper/`)
 
-- [`paper/P_121A_v2.05.pdf`](paper/P_121A_v2.05.pdf) — Frozen `v2.00` manuscript PDF (`30` pages, 4 inline TikZ figures).
-- [`paper/deligne_absolute_hodge_v2.00.tex`](paper/deligne_absolute_hodge_v2.00.tex) — Complete standalone LaTeX source (all 4 TikZ figures embedded inline; compiles directly with zero external image files).
+- `paper/deligne_absolute_hodge_v3.pdf` — Frozen `v3` manuscript PDF (30 pages, 4 inline TikZ figures).
+- `paper/deligne_absolute_hodge_v3.tex` — Complete standalone LaTeX source (all 4 TikZ figures embedded inline).
+- `lean/`, `comparator/` — Verified Lean 4 formalization companion (pinned at tag [`v2.00`](https://github.com/david44hello/paper_deligne-absolute-hodge-conjecture/tree/v2.00/lean); Palomar subset at tag [`v2.01`](https://github.com/david44hello/paper_deligne-absolute-hodge-conjecture/tree/v2.01/lean), Apache License 2.0).
 
----
+## Lean 4 Verification
 
-## Lean 4 Formalization (`lean/` & `comparator/`)
-
-The Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) formalization under `lean/` and `comparator/` verifies **30 mapped Lean 4 declarations** (`lean/CLAIM_MAP.tsv`) checked with `lake comparator` using `nanoda 0.4.32`, with **zero `sorry`**, **zero custom axioms**, and only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`):
-
-- **20 unconditional pure-Mathlib theorems** across Sections 2–5 and Appendix A (`Proofs/Section2Reduction.lean`, `Proofs/Section4DyadicRat.lean`, `Proofs/Section5ActiveFlag.lean`, `Proofs/Section5LociMT.lean`, `Proofs/AppendixPairedFlags.lean`).
-- **5 concrete non-vacuity witnesses (`nv_*`)** inhabiting all 5 explicit input structures (`AbsoluteHodgeInput`, `HodgeTensorInput`, `HodgeLociInput`, `MumfordTateInput`, `PairedFlagInput`).
-- **5 conditional headline deductions** (`thm_1_1`–`thm_1_4`, `prop_5_1`) deducing Theorems 1.1–1.4 and Proposition 5.1 from their explicit typed input records in `lean/AbsoluteHodge/Defs/Inputs.lean`.
-- **Scope boundary:** External geometric realizations and imported analytic specialization theorems remain proved in the paper (see [lean/README.md](lean/README.md) and [lean/CLAIM_MAP.tsv](lean/CLAIM_MAP.tsv) for full per-declaration disclosure).
-
-> **Version & anchor notes:**
-> 1. **`v2.00` anchor crosswalk:** `lean/` and `comparator/` are preserved byte-for-byte from the verified `30/30` statement lock; in `v2.00`, the height-budget equation cited as Section 3.3 / Eq. (3.3) in `lean/CLAIM_MAP.tsv` appears in Appendix B (`\eqref{eq:Z11.6}`).
-> 2. **Pre-existing tag `v2.01`:** Release tag `v2.00` on `main` ships the `v2.00` preprint together with the full `30/30` Lean 4 formalization (`lean/` & `comparator/`); the pre-existing standalone `v2.01` tag (isolating the dyadic-sampling theorem `DyadicSampling.sharp_dyadic_sampling`) remains preserved untouched in git history.
-
----
-
-## How to Verify
-
-From the repository root:
-
-```bash
-sha256sum -c SHA256SUMS && (
-  cd lean &&
-  sha256sum -c FROZEN_STATEMENTS_SHA256SUMS &&
-  ./scripts/check.sh
-)
-```
-
-For independent statement comparison against `comparator/Challenge.lean`, see [comparator/README.md](comparator/README.md).
-
----
-
-## Repository Layout
-
-| Path | Role |
-|---|---|
-| `paper/` | Frozen `v2.00` preprint PDF (`P_121A_v2.05.pdf`, `30` pages) and standalone LaTeX source (`deligne_absolute_hodge_v2.00.tex`) |
-| `lean/` | Lean 4.35.0 formalization (`AbsoluteHodge`, `30/30` declarations), `CLAIM_MAP.tsv`, `FROZEN_STATEMENTS_SHA256SUMS`, `AUDIT.md`, `scripts/check.sh`, `LICENSE` |
-| `comparator/` | Lake Comparator challenge (`Challenge.lean`, `comparator.json`, `lakefile.toml`, `README.md`) |
-| `SHA256SUMS` | Root SHA-256 manifest for preprint, metadata, and `lean/FROZEN_STATEMENTS_SHA256SUMS` |
-| `CITATION.cff` | Citation metadata (`v2.00`, Zenodo Concept DOI `10.5281/zenodo.25167382`) |
-| `LICENSE` | Dual-scope license (`All rights reserved` for `paper/`; Apache License 2.0 for `lean/` & `comparator/`) |
-
----
+Lean 4 source: https://github.com/david44hello/paper_deligne-absolute-hodge-conjecture/tree/v2.00/lean (checked with `lake comparator` using `nanoda` 0.4.32; Palomar entry `PALOMAR-2026-12-18-000023` v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000023&version=1 registers 1 selected statement, the scalar dyadic-sampling threshold for Theorem 4.1, on tag https://github.com/david44hello/paper_deligne-absolute-hodge-conjecture/tree/v2.01/lean ). 9 of 30 checked statements are proved unconditionally (four supporting algebraic, graph-isomorphism, countability, and Kummer-path lemmas of Sections 3–5 and Appendix A and five abstract input-record consistency witnesses), and 21 (sixteen supporting reduction, dyadic-rationality, Hodge-locus, stabilizer, and flag-closure lemmas of Sections 2–5 and Appendix A together with the five headline deductions for Theorems 1.1–1.4 and Proposition 5.1) are proved from cited results of Grothendieck, SGA 4, Zhou–Yin, and OpenAI on arithmetic specialization and dyadic comparison together with unformalized own steps of this paper across Propositions 2.1–2.2, Theorems 3.2, 4.1, and 5.2, Sections 5.3–5.5, and Appendices A–C, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). The unconditional geometric statements of Theorems 1.1–1.4 and Proposition 5.1, the construction of the five geometric input interfaces, and the analytic specialization and Mumford–Tate realizations are not formalized as stated.
 
 ## License
 
